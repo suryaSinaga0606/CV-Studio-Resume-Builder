@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Studio – Professional Resume Builder</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Aplikasi pembuat CV dan resume online profesional gratis tanpa login. Pilih template modern, live preview real-time, dan unduh PDF standar A4 dalam hitungan menit." />
+  <meta name="keywords" content="CV builder, resume generator, buat CV online, template CV ATS, curriculum vitae maker, export PDF CV" />
+  <meta name="author" content="CV Studio" />
+  <meta property="og:title" content="CV Studio – Professional Resume Builder" />
+  <meta property="og:description" content="Build Your Professional Resume in Minutes. 100% gratis, aman di browser Anda, dan langsung unduh format PDF." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/favicon.svg" />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  
+  <!-- Google Fonts Preconnect & Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@300;400;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- App Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/builder.css" />
+  <link rel="stylesheet" href="css/templates.css" />
+  <link rel="stylesheet" href="css/print.css" />
+
+  <!-- External Libraries: Lucide Icons & html2pdf -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       A. LANDING PAGE VIEW
+       ========================================================================= -->
+  <div id="landing-page" class="landing-wrapper">
+    <!-- Navbar -->
+    <header class="landing-navbar">
+      <div class="nav-container">
+        <a href="#" class="brand-logo">
+          <div class="brand-icon-box">
+            <i data-lucide="file-text"></i>
+          </div>
+          <span>CV<span class="brand-highlight">Studio</span></span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#landing-page" class="nav-link">Home</a></li>
+          <li><a href="#templates" class="nav-link">Templates</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">About</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-icon btn-theme-toggle" title="Ganti Mode Gelap/Terang" aria-label="Toggle Theme">
+            <i class="theme-icon" data-lucide="moon"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-open-builder">
+            <i data-lucide="sparkles"></i>
+            <span>Create My CV</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-glow-bg"></div>
+      <div class="hero-pill">
+        <span class="badge-pill">
+          <i data-lucide="zap"></i> Pembuat CV Online #1 Paling Cepat &amp; Elegan
+        </span>
+      </div>
+
+      <h1 class="hero-title">
+        Build Your Professional Resume in <span class="gradient-text">Minutes.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Create a professional resume that stands out. Choose a template, customize your information, and download your CV in minutes.
+      </p>
+
+      <div class="hero-cta-group">
+        <button type="button" class="btn btn-primary btn-open-builder" style="padding: 14px 32px; font-size: 1.05rem;">
+          <i data-lucide="edit-3"></i>
+          <span>Start Building — Gratis</span>
+        </button>
+        <a href="#templates" class="btn btn-secondary" style="padding: 14px 28px; font-size: 1.05rem;">
+          <i data-lucide="layout-template"></i>
+          <span>Lihat Pilihan Template</span>
+        </a>
+      </div>
+
+      <div class="hero-trust-badges">
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Tanpa Registrasi / Login</div>
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Standar Kertas A4 Internasional</div>
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Auto-Save LocalStorage Aman</div>
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Unduh PDF Seketika</div>
+      </div>
+
+      <!-- Live Mockup Preview Window -->
+      <div class="hero-preview-container">
+        <div class="mockup-header-bar">
+          <span class="mockup-dot red"></span>
+          <span class="mockup-dot yellow"></span>
+          <span class="mockup-dot green"></span>
+          <span class="mockup-window-title">CV Studio Interactive Builder — Live Editor Preview</span>
+        </div>
+        <div class="hero-mockup-inner">
+          <div class="mini-editor-sidebar">
+            <div class="mini-step-item active"><i data-lucide="user"></i> Informasi Pribadi</div>
+            <div class="mini-step-item"><i data-lucide="file-text"></i> Ringkasan Profesional</div>
+            <div class="mini-step-item"><i data-lucide="briefcase"></i> Pengalaman Kerja</div>
+            <div class="mini-step-item"><i data-lucide="graduation-cap"></i> Pendidikan</div>
+            <div class="mini-step-item"><i data-lucide="code"></i> Keahlian Teknis</div>
+            <div class="mini-step-item"><i data-lucide="award"></i> Proyek &amp; Sertifikasi</div>
+          </div>
+          <div class="mini-preview-sheet">
+            <div class="mini-cv-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #4f46e5; padding-bottom:12px; margin-bottom:14px;">
+                <div>
+                  <h3 style="font-size:1.3rem; font-weight:800; color:#0f172a;">Raja Surya Sinaga</h3>
+                  <p style="font-size:0.85rem; color:#4f46e5; font-weight:600;">Senior Full Stack Engineer</p>
+                </div>
+                <div style="font-size:0.75rem; color:#64748b; text-align:right;">
+                  <div>raja.sinaga@example.com</div>
+                  <div>Jakarta, Indonesia</div>
+                </div>
+              </div>
+              <div style="font-size:0.8rem; color:#475569; line-height:1.5; margin-bottom:12px;">
+                Software Engineer berpengalaman dalam arsitektur web modern, performa tinggi, dan aplikasi berskala besar.
+              </div>
+              <div style="background:#f1f5f9; padding:8px 12px; border-radius:6px; font-size:0.75rem; color:#334155;">
+                <strong>Teknologi:</strong> TypeScript • React.js • Next.js • Node.js • PostgreSQL • Docker
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="section-header-center">
+        <span class="section-tag">Keunggulan Aplikasi</span>
+        <h2 class="section-headline">Dirancang untuk Membantu Anda Lolos Seleksi Kerja</h2>
+        <p class="section-subheadline">
+          Nikmati kemudahan membuat resume profesional dengan fitur canggih yang intuitif, cepat, dan terstandarisasi.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="eye"></i></div>
+          <h3 class="feature-title">Live Preview Real-Time</h3>
+          <p class="feature-desc">Setiap huruf dan informasi yang Anda ketik langsung direfleksikan seketika di lembar preview A4 tanpa reload.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="layers"></i></div>
+          <h3 class="feature-title">4 Template Profesional</h3>
+          <p class="feature-desc">Mulai dari gaya Minimalist, Modern Split, Corporate Executive, hingga Creative Tech. Bebas ganti template tanpa kehilangan data.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="download"></i></div>
+          <h3 class="feature-title">Export PDF Standar A4</h3>
+          <p class="feature-desc">Hasilkan file PDF siap cetak dengan resolusi tinggi, ukuran kertas A4 presisi, dan penamaan file otomatis.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="shield-check"></i></div>
+          <h3 class="feature-title">100% Aman &amp; Privat</h3>
+          <p class="feature-desc">Data tersimpan secara lokal di browser Anda via LocalStorage. Tidak ada data pribadi yang dikirim ke server pihak ketiga.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="palette"></i></div>
+          <h3 class="feature-title">Warna &amp; Tipografi Kustom</h3>
+          <p class="feature-desc">Sesuaikan warna aksen brand Anda serta pilih berbagai font modern Google Fonts dengan satu klik.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="smartphone"></i></div>
+          <h3 class="feature-title">Responsif Semua Perangkat</h3>
+          <p class="feature-desc">Akses editor dengan nyaman dari desktop, laptop, tablet, hingga smartphone dengan mode toggle Form &amp; Preview yang praktis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="templates-section">
+      <div class="templates-inner">
+        <div class="section-header-center">
+          <span class="section-tag">Pilihan Desain</span>
+          <h2 class="section-headline">Template CV Standar Industri Global</h2>
+          <p class="section-subheadline">
+            Pilih tata letak yang paling sesuai dengan industri tujuan Anda. Anda selalu dapat mengganti gaya kapan saja.
+          </p>
+        </div>
+
+        <div class="templates-grid">
+          <!-- Template 1: Minimalist -->
+          <div class="template-card">
+            <div class="template-thumb-wrap">
+              <img src="assets/templates/minimalist.svg" alt="Template Minimalist Clean" loading="lazy" />
+              <span class="template-badge">Universal</span>
+            </div>
+            <div class="template-info">
+              <div>
+                <h3 class="template-name">Minimalist Clean</h3>
+                <p class="template-desc">Desain monokromatik bersih dan elegan dengan hierarki teks terstruktur untuk semua jenis profesi.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm btn-open-builder" data-template="minimalist">
+                Gunakan Template Ini &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Template 2: Modern -->
+          <div class="template-card">
+            <div class="template-thumb-wrap">
+              <img src="assets/templates/modern.svg" alt="Template Modern Split" loading="lazy" />
+              <span class="template-badge" style="background-color: #4f46e5;">Populer</span>
+            </div>
+            <div class="template-info">
+              <div>
+                <h3 class="template-name">Modern Split</h3>
+                <p class="template-desc">Layout dua kolom dengan sidebar kontras yang menonjolkan keahlian dan kontak secara visual.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm btn-open-builder" data-template="modern">
+                Gunakan Template Ini &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Template 3: Professional -->
+          <div class="template-card">
+            <div class="template-thumb-wrap">
+              <img src="assets/templates/professional.svg" alt="Template Corporate Executive" loading="lazy" />
+              <span class="template-badge">Formal</span>
+            </div>
+            <div class="template-info">
+              <div>
+                <h3 class="template-name">Corporate Executive</h3>
+                <p class="template-desc">Desain formal dengan header tegas, sangat disukai recruiter perusahaan multinasional dan BUMN.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm btn-open-builder" data-template="professional">
+                Gunakan Template Ini &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Template 4: Creative -->
+          <div class="template-card">
+            <div class="template-thumb-wrap">
+              <img src="assets/templates/creative.svg" alt="Template Creative Tech" loading="lazy" />
+              <span class="template-badge">Tech &amp; Design</span>
+            </div>
+            <div class="template-info">
+              <div>
+                <h3 class="template-name">Creative Tech</h3>
+                <p class="template-desc">Aksen border vertikal, chip teknologi, dan badge visual modern yang ideal untuk developer &amp; designer.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm btn-open-builder" data-template="creative">
+                Gunakan Template Ini &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="steps-section">
+      <div class="section-header-center">
+        <span class="section-tag">Cara Menggunakan</span>
+        <h2 class="section-headline">Hanya 3 Langkah Mudah Menuju CV Impian</h2>
+        <p class="section-subheadline">
+          Tanpa proses registrasi yang rumit, Anda langsung dapat mulai membuat resume berkualitas tinggi dalam hitungan detik.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Pilih Desain Template</h3>
+          <p>Tentukan salah satu dari 4 pilihan template profesional yang paling cocok dengan posisi atau industri yang Anda incar.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Isi Data &amp; Personalisasi</h3>
+          <p>Lengkapi pengalaman kerja, riwayat pendidikan, keterampilan, serta sesuaikan warna dan jenis font sesuai preferensi Anda.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Download PDF Siap Kirim</h3>
+          <p>Seketika unduh file PDF presisi A4 berkualitas tinggi dengan nama file profesional Anda, siap dilampirkan ke lamaran kerja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner Section -->
+    <section class="cta-banner-section">
+      <div class="cta-banner">
+        <h2>Siap Memulai Karier Baru Anda?</h2>
+        <p>Bergabunglah dengan ribuan pencari kerja yang berhasil menarik perhatian recruiter menggunakan CV Studio.</p>
+        <button type="button" class="btn btn-white btn-open-builder">
+          <i data-lucide="sparkles"></i>
+          <span>Buat CV Saya Sekarang — Gratis</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="brand-logo">
+              <div class="brand-icon-box">
+                <i data-lucide="file-text"></i>
+              </div>
+              <span>CV<span class="brand-highlight">Studio</span></span>
+            </a>
+            <p>
+              Platform pembuatan CV dan resume online profesional modern. Dibangun untuk kecepatan, estetika, dan kemudahan bagi setiap pencari kerja.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Templates</h4>
+            <ul>
+              <li><a href="#templates" class="btn-open-builder" data-template="minimalist">Minimalist Clean</a></li>
+              <li><a href="#templates" class="btn-open-builder" data-template="modern">Modern Split</a></li>
+              <li><a href="#templates" class="btn-open-builder" data-template="professional">Corporate Executive</a></li>
+              <li><a href="#templates" class="btn-open-builder" data-template="creative">Creative Tech</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Fitur</h4>
+            <ul>
+              <li><a href="#features">Real-Time Live Preview</a></li>
+              <li><a href="#features">Export PDF A4 Presisi</a></li>
+              <li><a href="#features">LocalStorage Auto-Save</a></li>
+              <li><a href="#features">Mode Gelap &amp; Terang</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Aplikasi</h4>
+            <ul>
+              <li><a href="#" class="btn-open-builder">Mulai Buat CV</a></li>
+              <li><a href="#how-it-works">Panduan Penggunaan</a></li>
+              <li><a href="https://github.com" target="_blank" rel="noopener">GitHub Repository</a></li>
+              <li><a href="https://netlify.com" target="_blank" rel="noopener">Hosted on Netlify</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>&copy; 2026 CV Studio – Professional Resume Builder. All rights reserved.</div>
+          <div>Dibuat dengan standar SaaS modern • HTML5, CSS3 &amp; Vanilla JavaScript</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- =========================================================================
+       B. CV BUILDER DASHBOARD VIEW (INTERACTIVE EDITOR & LIVE PREVIEW)
+       ========================================================================= -->
+  <div id="builder-dashboard" class="builder-wrapper hidden">
+    <!-- Builder Top Navbar -->
+    <header class="builder-navbar">
+      <div class="builder-nav-left">
+        <button type="button" class="btn btn-secondary btn-sm btn-back-home" title="Kembali ke Beranda">
+          <i data-lucide="arrow-left"></i>
+          <span>Beranda</span>
+        </button>
+        <a href="#" class="brand-logo" style="font-size: 1.1rem;">
+          <div class="brand-icon-box" style="width: 28px; height: 28px;">
+            <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
+          </div>
+          <span>CV<span class="brand-highlight">Studio</span></span>
+        </a>
+      </div>
+
+      <div class="builder-nav-center">
+        <span id="autosave-status" class="autosave-pill">
+          <i data-lucide="check"></i> <span>Tersimpan otomatis</span>
+        </span>
+      </div>
+
+      <div class="builder-nav-right">
+        <!-- Theme Toggle -->
+        <button type="button" class="btn-icon btn-theme-toggle" title="Ganti Mode Gelap/Terang" aria-label="Toggle Theme">
+          <i class="theme-icon" data-lucide="moon"></i>
+        </button>
+
+        <!-- Save Button -->
+        <button type="button" id="btn-save-cv" class="btn btn-secondary btn-sm" title="Simpan ke browser">
+          <i data-lucide="save"></i>
+          <span class="btn-save-text">Simpan</span>
+        </button>
+
+        <!-- Print Button -->
+        <button type="button" id="btn-print-cv" class="btn btn-secondary btn-sm" title="Cetak CV langsung">
+          <i data-lucide="printer"></i>
+        </button>
+
+        <!-- Download PDF Button -->
+        <button type="button" class="btn btn-primary btn-sm btn-download-pdf" title="Unduh format PDF A4">
+          <i data-lucide="download"></i>
+          <span class="btn-download-text">Download PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Builder Split Workspace -->
+    <div class="builder-workspace">
+      <!-- LEFT PANEL: FORMULIR CV LENGKAP -->
+      <aside class="builder-left-panel">
+        <div class="editor-header-bar">
+          <h2>Formulir CV</h2>
+          <div class="editor-quick-actions">
+            <button type="button" id="btn-load-demo" class="btn btn-secondary btn-sm" title="Isi dengan profil profesional contoh">
+              <i data-lucide="wand-2"></i> Contoh Data
+            </button>
+            <button type="button" id="btn-clear-cv" class="btn btn-secondary btn-sm" title="Kosongkan seluruh isian formulir">
+              <i data-lucide="trash-2"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-content-body">
+          <!-- Accordion 1: Personal Information -->
+          <div class="accordion-item active">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="user"></i></div>
+                <div>
+                  <h3>A. Informasi Pribadi</h3>
+                  <span>Nama, jabatan, kontak &amp; foto profil</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <!-- Profile Photo Upload -->
+              <div class="form-group">
+                <label>Foto Profil (Opsional)</label>
+                <div class="photo-uploader-box">
+                  <div class="avatar-preview-wrapper">
+                    <img id="photo-preview-img" src="" alt="Preview" class="hidden" />
+                    <i id="photo-placeholder" data-lucide="user"></i>
+                  </div>
+                  <div class="photo-uploader-actions">
+                    <input type="file" id="field-photo" accept="image/*" class="hidden" />
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('field-photo').click()">
+                      <i data-lucide="upload"></i> Unggah Foto
+                    </button>
+                    <button type="button" id="btn-remove-photo" class="btn btn-icon-danger btn-sm hidden">
+                      <i data-lucide="trash"></i> Hapus Foto
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="field-fullName">Nama Lengkap *</label>
+                  <input type="text" id="field-fullName" class="input-ctrl" placeholder="Cth: Raja Surya Sinaga" />
+                </div>
+                <div class="form-group">
+                  <label for="field-jobTitle">Profesi / Posisi yang Dilamar *</label>
+                  <input type="text" id="field-jobTitle" class="input-ctrl" placeholder="Cth: Senior Full Stack Engineer" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="field-email">Alamat Email *</label>
+                  <input type="email" id="field-email" class="input-ctrl" placeholder="raja.sinaga@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="field-phone">Nomor Telepon / WhatsApp *</label>
+                  <input type="tel" id="field-phone" class="input-ctrl" placeholder="+62 812-3456-7890" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="field-location">Lokasi (Kota, Negara)</label>
+                <input type="text" id="field-location" class="input-ctrl" placeholder="Jakarta, Indonesia" />
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="field-linkedin">LinkedIn URL</label>
+                  <input type="url" id="field-linkedin" class="input-ctrl" placeholder="https://linkedin.com/in/..." />
+                </div>
+                <div class="form-group">
+                  <label for="field-github">GitHub URL</label>
+                  <input type="url" id="field-github" class="input-ctrl" placeholder="https://github.com/..." />
+                </div>
+                <div class="form-group">
+                  <label for="field-website">Portfolio Website</label>
+                  <input type="url" id="field-website" class="input-ctrl" placeholder="https://mywebsite.dev" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Professional Summary -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="file-text"></i></div>
+                <div>
+                  <h3>B. Ringkasan Profesional</h3>
+                  <span>Rangkuman pengalaman &amp; keahlian Anda</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <div class="form-group">
+                <label for="field-summary">Deskripsi Singkat Profil</label>
+                <textarea id="field-summary" class="textarea-ctrl" rows="4" placeholder="Tuliskan 2-4 kalimat yang merangkum pengalaman, pencapaian kunci, serta spesialisasi bidang keahlian Anda..."></textarea>
+                <span class="hint">Tips: Soroti pencapaian terukur dan nilai tambah yang bisa Anda berikan kepada perusahaan.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 3: Work Experience -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="briefcase"></i></div>
+                <div>
+                  <h3>C. Pengalaman Kerja</h3>
+                  <span>Riwayat karier &amp; kontribusi pekerjaan</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <div id="experience-list"></div>
+              <button type="button" id="btn-add-experience" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 8px;">
+                <i data-lucide="plus"></i> Tambah Pengalaman Kerja
+              </button>
+            </div>
+          </div>
+
+          <!-- Accordion 4: Education -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="graduation-cap"></i></div>
+                <div>
+                  <h3>D. Pendidikan</h3>
+                  <span>Latar belakang pendidikan formal</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <div id="education-list"></div>
+              <button type="button" id="btn-add-education" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 8px;">
+                <i data-lucide="plus"></i> Tambah Pendidikan
+              </button>
+            </div>
+          </div>
+
+          <!-- Accordion 5: Technical Skills -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="code"></i></div>
+                <div>
+                  <h3>E. Keahlian &amp; Kompetensi</h3>
+                  <span>Keterampilan teknis &amp; tools kerja</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <div class="skills-add-bar">
+                <input type="text" id="quick-skill-name" class="input-ctrl" placeholder="Ketik keahlian (Cth: React.js)" />
+                <select id="quick-skill-level" class="select-ctrl" style="width: 130px;">
+                  <option value="Expert">Expert</option>
+                  <option value="Advanced" selected>Advanced</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Beginner">Beginner</option>
+                </select>
+                <button type="button" id="btn-add-skill" class="btn btn-primary btn-sm">
+                  <i data-lucide="plus"></i> Tambah
+                </button>
+              </div>
+              <div id="skills-chips-container" class="chips-container"></div>
+            </div>
+          </div>
+
+          <!-- Accordion 6: Projects -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="folder-git-2"></i></div>
+                <div>
+                  <h3>F. Proyek Unggulan</h3>
+                  <span>Portofolio karya &amp; kontribusi open-source</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <div id="projects-list"></div>
+              <button type="button" id="btn-add-project" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 8px;">
+                <i data-lucide="plus"></i> Tambah Proyek
+              </button>
+            </div>
+          </div>
+
+          <!-- Accordion 7: Certifications -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="award"></i></div>
+                <div>
+                  <h3>G. Sertifikasi &amp; Lisensi</h3>
+                  <span>Kredensial profesional terverifikasi</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <div id="certifications-list"></div>
+              <button type="button" id="btn-add-certification" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 8px;">
+                <i data-lucide="plus"></i> Tambah Sertifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Accordion 8: Languages -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-box">
+                <div class="accordion-icon"><i data-lucide="languages"></i></div>
+                <div>
+                  <h3>H. Bahasa</h3>
+                  <span>Bahasa yang dikuasai &amp; kefasihan</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+            <div class="accordion-body">
+              <div class="lang-add-bar">
+                <input type="text" id="quick-lang-name" class="input-ctrl" placeholder="Nama Bahasa (Cth: English)" />
+                <select id="quick-lang-level" class="select-ctrl" style="width: 160px;">
+                  <option value="Native / Bilingual">Native / Bilingual</option>
+                  <option value="Professional" selected>Professional</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Elementary">Elementary</option>
+                </select>
+                <button type="button" id="btn-add-language" class="btn btn-primary btn-sm">
+                  <i data-lucide="plus"></i> Tambah
+                </button>
+              </div>
+              <div id="languages-chips-container" class="chips-container"></div>
+            </div>
+          </div>
+
+          <!-- Data Backup & Restore -->
+          <div style="display: flex; gap: 10px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--border-light);">
+            <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm" style="flex: 1;">
+              <i data-lucide="download-cloud"></i> Export JSON
+            </button>
+            <input type="file" id="input-import-json" accept=".json" class="hidden" />
+            <button type="button" id="btn-import-json" class="btn btn-secondary btn-sm" style="flex: 1;">
+              <i data-lucide="upload-cloud"></i> Import JSON
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL: LIVE PREVIEW & TOOLBAR -->
+      <main class="builder-right-panel">
+        <!-- Live Preview Toolbar -->
+        <div class="preview-toolbar">
+          <div class="preview-toolbar-left">
+            <button type="button" class="btn btn-secondary btn-sm btn-open-template-modal">
+              <i data-lucide="layout-template"></i>
+              <span>Pilih Template</span>
+            </button>
+
+            <!-- Color Palette Bar -->
+            <div id="palette-picker-container" class="color-palette-bar" title="Ubah Warna Aksen"></div>
+
+            <!-- Font Family Select -->
+            <select id="font-family-select" class="select-ctrl" style="width: 165px; height: 32px; padding: 2px 8px; font-size: 0.8rem;" title="Ubah Jenis Font"></select>
+          </div>
+
+          <div class="preview-toolbar-right">
+            <!-- Page Indicator -->
+            <div id="preview-page-indicator"></div>
+
+            <!-- Zoom Controls -->
+            <div class="zoom-group">
+              <button type="button" id="btn-zoom-out" class="zoom-btn" title="Perkecil Preview"><i data-lucide="minus"></i></button>
+              <span id="zoom-percentage" class="zoom-label">100%</span>
+              <button type="button" id="btn-zoom-in" class="zoom-btn" title="Perbesar Preview"><i data-lucide="plus"></i></button>
+              <button type="button" id="btn-zoom-reset" class="zoom-btn" title="Reset Zoom"><i data-lucide="rotate-ccw"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable A4 Viewport -->
+        <div id="preview-viewport" class="preview-viewport">
+          <div id="cv-sheet" class="cv-sheet-container">
+            <!-- Dynamically rendered via js/preview.js & templates.js -->
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Navigation Tab Bar -->
+    <div class="mobile-view-tabs">
+      <button type="button" id="mobile-tab-form" class="mobile-tab-btn active">
+        <i data-lucide="edit"></i>
+        <span>Formulir</span>
+      </button>
+      <button type="button" id="mobile-tab-preview" class="mobile-tab-btn">
+        <i data-lucide="eye"></i>
+        <span>Live Preview</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALS & DIALOGS
+       ========================================================================= -->
+
+  <!-- Template Selector Modal -->
+  <div id="template-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Pilih Desain Template CV</h3>
+        <button type="button" id="btn-close-template-modal" class="btn-icon"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="template-modal-grid" class="template-modal-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('template-modal').classList.remove('open')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Konfirmasi Tindakan</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-msg" style="color: var(--text-secondary); line-height: 1.5;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-confirm" class="btn btn-secondary btn-sm">Batal</button>
+        <button type="button" id="btn-ok-confirm" class="btn btn-primary btn-sm">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Main Application Script (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* ==========================================================================
+   CV STUDIO - PRINT STYLESHEET (@media print)
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide everything except CV Preview */
+  .landing-wrapper,
+  .builder-navbar,
+  .builder-left-panel,
+  .preview-toolbar,
+  .mobile-view-tabs,
+  .modal-overlay,
+  #toast-container,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  .builder-wrapper,
+  .builder-workspace,
+  .builder-right-panel,
+  .preview-viewport {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    perspective: none !important;
+  }
+
+  .cv-sheet-container {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    page-break-after: auto;
+  }
+
+  /* Prevent awkward page splits inside entries */
+  .entry-item,
+  .timeline-item,
+  .prof-entry,
+  .creative-card,
+  .project-box,
+  .cv-section,
+  .prof-section,
+  .main-section,
+  .creative-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+}

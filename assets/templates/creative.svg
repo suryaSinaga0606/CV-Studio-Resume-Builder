@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cr-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+  </defs>
+  <rect width="210" height="297" fill="#ffffff" />
+  
+  <!-- Creative Header with accent bar and modern arrangement -->
+  <rect x="0" y="0" width="8" height="297" fill="url(#cr-grad)" />
+  <rect x="25" y="24" width="90" height="9" rx="2" fill="#1e1b4b" />
+  <rect x="25" y="37" width="60" height="4" rx="2" fill="url(#cr-grad)" />
+
+  <circle cx="165" cy="40" r="18" fill="#e0e7ff" />
+  <circle cx="165" cy="36" r="8" fill="#6366f1" />
+  <path d="M152 52 C152 46 158 45 165 45 C172 45 178 46 178 52 Z" fill="#6366f1"/>
+
+  <!-- Contact badges -->
+  <rect x="25" y="52" width="28" height="6" rx="3" fill="#f5f3ff" />
+  <rect x="56" y="52" width="32" height="6" rx="3" fill="#f5f3ff" />
+  <rect x="91" y="52" width="30" height="6" rx="3" fill="#f5f3ff" />
+
+  <!-- Summary -->
+  <rect x="25" y="70" width="3" height="12" rx="1.5" fill="#4f46e5" />
+  <rect x="33" y="73" width="50" height="5" rx="1.5" fill="#1e1b4b" />
+  <rect x="25" y="87" width="160" height="2.5" rx="1" fill="#64748b" />
+  <rect x="25" y="92" width="155" height="2.5" rx="1" fill="#64748b" />
+
+  <!-- Experience -->
+  <rect x="25" y="105" width="3" height="12" rx="1.5" fill="#4f46e5" />
+  <rect x="33" y="108" width="65" height="5" rx="1.5" fill="#1e1b4b" />
+  
+  <rect x="25" y="122" width="75" height="3.5" rx="1" fill="#1e293b" />
+  <rect x="140" y="122" width="45" height="5" rx="2.5" fill="#e0e7ff" />
+  <rect x="25" y="128" width="55" height="2.5" rx="1" fill="#6366f1" />
+  <rect x="25" y="134" width="160" height="2" rx="1" fill="#94a3b8" />
+  <rect x="25" y="139" width="150" height="2" rx="1" fill="#94a3b8" />
+
+  <rect x="25" y="150" width="70" height="3.5" rx="1" fill="#1e293b" />
+  <rect x="140" y="150" width="45" height="5" rx="2.5" fill="#e0e7ff" />
+  <rect x="25" y="156" width="50" height="2.5" rx="1" fill="#6366f1" />
+  <rect x="25" y="162" width="155" height="2" rx="1" fill="#94a3b8" />
+
+  <!-- Education -->
+  <rect x="25" y="176" width="3" height="12" rx="1.5" fill="#4f46e5" />
+  <rect x="33" y="179" width="50" height="5" rx="1.5" fill="#1e1b4b" />
+  <rect x="25" y="193" width="70" height="3.5" rx="1" fill="#1e293b" />
+  <rect x="25" y="199" width="50" height="2.5" rx="1" fill="#6366f1" />
+
+  <!-- Skills Chips -->
+  <rect x="25" y="213" width="3" height="12" rx="1.5" fill="#4f46e5" />
+  <rect x="33" y="216" width="45" height="5" rx="1.5" fill="#1e1b4b" />
+  
+  <rect x="25" y="230" width="38" height="7" rx="3.5" fill="#4f46e5" opacity="0.1" />
+  <rect x="29" y="232.5" width="30" height="2" fill="#4f46e5" />
+  <rect x="68" y="230" width="35" height="7" rx="3.5" fill="#4f46e5" opacity="0.1" />
+  <rect x="72" y="232.5" width="27" height="2" fill="#4f46e5" />
+  <rect x="108" y="230" width="42" height="7" rx="3.5" fill="#4f46e5" opacity="0.1" />
+  <rect x="112" y="232.5" width="34" height="2" fill="#4f46e5" />
+</svg>
