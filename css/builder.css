@@ -274,7 +274,9 @@
   line-height: 1.4;
 }
 
-.input-ctrl, .textarea-ctrl, .select-ctrl {
+.input-ctrl,
+.textarea-ctrl,
+.select-ctrl {
   width: 100%;
   padding: 8px 12px;
   font-size: 0.885rem;
@@ -293,7 +295,9 @@
   border-color: var(--border-subtle);
 }
 
-.input-ctrl:focus, .textarea-ctrl:focus, .select-ctrl:focus {
+.input-ctrl:focus,
+.textarea-ctrl:focus,
+.select-ctrl:focus {
   border-color: var(--brand-primary);
   box-shadow: 0 0 0 2px var(--brand-primary-light);
 }
@@ -457,7 +461,8 @@
 }
 
 /* Chips Container */
-.skills-add-bar, .lang-add-bar {
+.skills-add-bar,
+.lang-add-bar {
   display: flex;
   gap: 8px;
   margin-bottom: 12px;
@@ -539,7 +544,8 @@
   flex-shrink: 0;
 }
 
-.preview-toolbar-left, .preview-toolbar-right {
+.preview-toolbar-left,
+.preview-toolbar-right {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -702,8 +708,15 @@
 }
 
 @keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .modal-card {
@@ -896,9 +909,17 @@
   flex-shrink: 0;
 }
 
-.toast-success i { color: #10b981; }
-.toast-error i { color: #ef4444; }
-.toast-info i { color: #38bdf8; }
+.toast-success i {
+  color: #10b981;
+}
+
+.toast-error i {
+  color: #ef4444;
+}
+
+.toast-info i {
+  color: #38bdf8;
+}
 
 /* Responsive adjustments */
 @media (max-width: 992px) {
@@ -912,25 +933,31 @@
   .builder-workspace {
     flex-direction: column;
   }
+
   .builder-left-panel {
     width: 100%;
     min-width: unset;
     max-width: unset;
     height: calc(100vh - 60px - 52px);
   }
+
   .builder-right-panel {
     width: 100%;
     height: calc(100vh - 60px - 52px);
   }
+
   .mobile-view-tabs {
     display: grid;
   }
+
   .mobile-hidden {
     display: none !important;
   }
+
   .builder-nav-center {
     display: none;
   }
+
   .cv-sheet-container {
     transform: scale(0.48) !important;
     transform-origin: top center;
@@ -938,15 +965,21 @@
 }
 
 @media (max-width: 480px) {
-  .grid-2, .grid-3 {
+
+  .grid-2,
+  .grid-3 {
     grid-template-columns: 1fr;
   }
+
   .builder-navbar {
     padding: 0 10px;
   }
-  .btn-save-text, .btn-download-text {
+
+  .btn-save-text,
+  .btn-download-text {
     display: none;
   }
+
   .cv-sheet-container {
     transform: scale(0.42) !important;
   }

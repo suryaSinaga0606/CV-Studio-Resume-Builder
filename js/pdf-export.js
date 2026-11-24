@@ -22,26 +22,35 @@ export const pdfExporter = {
       onProgress(true, 'Menyiapkan layout dokumen A4...');
     }
 
-    // Save previous transform (zoom)
-    const originalTransform = element.style.transform;
-    element.style.transform = 'none';
+    // Save previous inline styles
+    const prevTransform = element.style.getPropertyValue('transform');
+    const prevTransformPriority = element.style.getPropertyPriority('transform');
+    const prevOrigin = element.style.transformOrigin;
+
+    // Apply strict export formatting
+    element.classList.add('is-exporting-pdf');
+    element.style.setProperty('transform', 'none', 'important');
+    element.style.transformOrigin = 'top left';
 
     try {
       // Configuration for html2pdf
       const opt = {
-        margin: [0, 0, 0, 0], // Margins handled inside CV templates for exact edge-to-edge layouts
+        margin: 0, // Zero margin; exact A4 margins handled inside templates
         filename: filename,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
           scale: 2, // 2x resolution for retina-sharp text and graphics
           useCORS: true,
           letterRendering: true,
-          scrollY: 0
+          scrollY: 0,
+          scrollX: 0,
+          windowWidth: 794 // Exact standard A4 width at 96 DPI
         },
         jsPDF: {
           unit: 'mm',
           format: 'a4',
-          orientation: 'portrait'
+          orientation: 'portrait',
+          compress: true
         },
         pagebreak: {
           mode: ['avoid-all', 'css', 'legacy']
@@ -66,8 +75,14 @@ export const pdfExporter = {
       }
       throw err;
     } finally {
-      // Restore zoom transform
-      element.style.transform = originalTransform;
+      // Restore view transforms
+      element.classList.remove('is-exporting-pdf');
+      if (prevTransform) {
+        element.style.setProperty('transform', prevTransform, prevTransformPriority);
+      } else {
+        element.style.removeProperty('transform');
+      }
+      element.style.transformOrigin = prevOrigin;
     }
   },
 

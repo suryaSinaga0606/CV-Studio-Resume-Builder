@@ -542,7 +542,7 @@ export const templates = {
   'corp-business'(data) {
     const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
     return `
-      <div class="cv-template tmpl-corp-biz">
+      <div class="cv-template tmpl-corp-biz tmpl-corp-business">
         <aside class="biz-sidebar">
           ${personal.photo ? `<div class="biz-avatar"><img src="${escapeHtml(personal.photo)}" alt="" /></div>` : ''}
           
@@ -645,7 +645,7 @@ export const templates = {
   'corp-modern'(data) {
     const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
     return `
-      <div class="cv-template tmpl-corp-mod">
+      <div class="cv-template tmpl-corp-mod tmpl-corp-modern">
         <header class="modcorp-header">
           <div class="modcorp-header-left">
             <h1 class="modcorp-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
@@ -1053,7 +1053,7 @@ export const templates = {
   'creative-contemporary'(data) {
     const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
     return `
-      <div class="cv-template tmpl-creative-contemp">
+      <div class="cv-template tmpl-creative-contemp tmpl-creative-contemporary">
         <aside class="contemp-sidebar">
           ${personal.photo ? `<div class="contemp-avatar"><img src="${escapeHtml(personal.photo)}" alt="" /></div>` : ''}
           <h2 class="contemp-side-head">CONTACT</h2>
@@ -1230,7 +1230,7 @@ export const templates = {
   'spec-engineering'(data) {
     const { personal, summary, experience, education, skills, projects, certifications } = data;
     return `
-      <div class="cv-template tmpl-spec-eng">
+      <div class="cv-template tmpl-spec-eng tmpl-spec-engineering">
         <header class="eng-header">
           <div class="eng-header-top">
             <div>
@@ -1325,7 +1325,7 @@ export const templates = {
   'spec-international'(data) {
     const { personal, summary, experience, education, languages, skills, certifications } = data;
     return `
-      <div class="cv-template tmpl-spec-intl">
+      <div class="cv-template tmpl-spec-intl tmpl-spec-international">
         <header class="intl-header">
           <div class="intl-title-block">
             <div class="intl-flag-text">GLOBAL MOBILITY RESUME</div>

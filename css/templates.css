@@ -552,12 +552,14 @@
 /* =========================================================================
    6. BUSINESS PROFESSIONAL TEMPLATE
    ========================================================================= */
-.tmpl-corp-biz {
+.tmpl-corp-biz,
+.tmpl-corp-business {
   display: flex;
   min-height: 1123px;
 }
 
-.tmpl-corp-biz .biz-sidebar {
+.tmpl-corp-biz .biz-sidebar,
+.tmpl-corp-business .biz-sidebar {
   width: 240px;
   background-color: #f8fafc;
   border-right: 1.5px solid var(--cv-border);
@@ -568,7 +570,8 @@
   gap: 20px;
 }
 
-.tmpl-corp-biz .biz-avatar {
+.tmpl-corp-biz .biz-avatar,
+.tmpl-corp-business .biz-avatar {
   width: 90px;
   height: 90px;
   border-radius: 4px;
@@ -577,13 +580,15 @@
   border: 2px solid var(--cv-accent);
 }
 
-.tmpl-corp-biz .biz-avatar img {
+.tmpl-corp-biz .biz-avatar img,
+.tmpl-corp-business .biz-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.tmpl-corp-biz .biz-side-title {
+.tmpl-corp-biz .biz-side-title,
+.tmpl-corp-business .biz-side-title {
   font-size: 0.825rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -593,7 +598,8 @@
   margin-bottom: 10px;
 }
 
-.tmpl-corp-biz .biz-contact-list {
+.tmpl-corp-biz .biz-contact-list,
+.tmpl-corp-business .biz-contact-list {
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -602,32 +608,39 @@
   color: #334155;
 }
 
-.tmpl-corp-biz .biz-contact-list li {
+.tmpl-corp-biz .biz-contact-list li,
+.tmpl-corp-business .biz-contact-list li {
   display: flex;
   align-items: center;
   gap: 6px;
   word-break: break-all;
 }
 
-.tmpl-corp-biz .biz-contact-list i {
+.tmpl-corp-biz .biz-contact-list i,
+.tmpl-corp-business .biz-contact-list i {
   width: 13px;
   height: 13px;
   color: var(--cv-accent);
 }
 
-.tmpl-corp-biz .biz-skill-list {
+.tmpl-corp-biz .biz-skill-list,
+.tmpl-corp-business .biz-skill-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-size: 0.8rem;
 }
 
-.tmpl-corp-biz .biz-skill-item {
+.tmpl-corp-biz .biz-skill-item,
+.tmpl-corp-business .biz-skill-item {
   display: flex;
   justify-content: space-between;
 }
 
-.tmpl-corp-biz .biz-lang-list, .tmpl-corp-biz .biz-cert-list {
+.tmpl-corp-biz .biz-lang-list,
+.tmpl-corp-biz .biz-cert-list,
+.tmpl-corp-business .biz-lang-list,
+.tmpl-corp-business .biz-cert-list {
   list-style: none;
   font-size: 0.8rem;
   display: flex;
@@ -635,34 +648,40 @@
   gap: 6px;
 }
 
-.tmpl-corp-biz .biz-main {
+.tmpl-corp-biz .biz-main,
+.tmpl-corp-business .biz-main {
   flex: 1;
   padding: 36px 36px;
 }
 
-.tmpl-corp-biz .biz-header {
+.tmpl-corp-biz .biz-header,
+.tmpl-corp-business .biz-header {
   border-bottom: 2px solid #0f172a;
   padding-bottom: 14px;
   margin-bottom: 20px;
 }
 
-.tmpl-corp-biz .biz-name {
+.tmpl-corp-biz .biz-name,
+.tmpl-corp-business .biz-name {
   font-size: 2.1rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-.tmpl-corp-biz .biz-title {
+.tmpl-corp-biz .biz-title,
+.tmpl-corp-business .biz-title {
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--cv-accent);
 }
 
-.tmpl-corp-biz .biz-sec {
+.tmpl-corp-biz .biz-sec,
+.tmpl-corp-business .biz-sec {
   margin-bottom: 20px;
 }
 
-.tmpl-corp-biz .biz-sec-title {
+.tmpl-corp-biz .biz-sec-title,
+.tmpl-corp-business .biz-sec-title {
   font-size: 0.925rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -672,17 +691,20 @@
   margin-bottom: 10px;
 }
 
-.tmpl-corp-biz .biz-entry {
+.tmpl-corp-biz .biz-entry,
+.tmpl-corp-business .biz-entry {
   margin-bottom: 12px;
 }
 
-.tmpl-corp-biz .biz-entry-header {
+.tmpl-corp-biz .biz-entry-header,
+.tmpl-corp-business .biz-entry-header {
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
 }
 
-.tmpl-corp-biz .biz-entry-co {
+.tmpl-corp-biz .biz-entry-co,
+.tmpl-corp-business .biz-entry-co {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--cv-accent);
@@ -692,11 +714,13 @@
 /* =========================================================================
    7. MODERN CORPORATE TEMPLATE
    ========================================================================= */
-.tmpl-corp-mod {
+.tmpl-corp-mod,
+.tmpl-corp-modern {
   padding: 40px 48px;
 }
 
-.tmpl-corp-mod .modcorp-header {
+.tmpl-corp-mod .modcorp-header,
+.tmpl-corp-modern .modcorp-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -705,19 +729,22 @@
   margin-bottom: 22px;
 }
 
-.tmpl-corp-mod .modcorp-name {
+.tmpl-corp-mod .modcorp-name,
+.tmpl-corp-modern .modcorp-name {
   font-size: 2.2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.tmpl-corp-mod .modcorp-title {
+.tmpl-corp-mod .modcorp-title,
+.tmpl-corp-modern .modcorp-title {
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--cv-accent);
 }
 
-.tmpl-corp-mod .modcorp-header-right {
+.tmpl-corp-mod .modcorp-header-right,
+.tmpl-corp-modern .modcorp-header-right {
   font-size: 0.8rem;
   color: #64748b;
   display: flex;
@@ -726,23 +753,27 @@
   text-align: right;
 }
 
-.tmpl-corp-mod .modcorp-header-right div {
+.tmpl-corp-mod .modcorp-header-right div,
+.tmpl-corp-modern .modcorp-header-right div {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   gap: 5px;
 }
 
-.tmpl-corp-mod .modcorp-header-right i {
+.tmpl-corp-mod .modcorp-header-right i,
+.tmpl-corp-modern .modcorp-header-right i {
   width: 12px;
   height: 12px;
 }
 
-.tmpl-corp-mod .modcorp-sec {
+.tmpl-corp-mod .modcorp-sec,
+.tmpl-corp-modern .modcorp-sec {
   margin-bottom: 20px;
 }
 
-.tmpl-corp-mod .modcorp-sec-head {
+.tmpl-corp-mod .modcorp-sec-head,
+.tmpl-corp-modern .modcorp-sec-head {
   font-size: 0.925rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -750,7 +781,8 @@
   margin-bottom: 12px;
 }
 
-.tmpl-corp-mod .modcorp-timeline {
+.tmpl-corp-mod .modcorp-timeline,
+.tmpl-corp-modern .modcorp-timeline {
   display: flex;
   flex-direction: column;
   border-left: 2px solid var(--cv-border-light);
@@ -759,11 +791,13 @@
   gap: 14px;
 }
 
-.tmpl-corp-mod .modcorp-item {
+.tmpl-corp-mod .modcorp-item,
+.tmpl-corp-modern .modcorp-item {
   position: relative;
 }
 
-.tmpl-corp-mod .modcorp-point {
+.tmpl-corp-mod .modcorp-point,
+.tmpl-corp-modern .modcorp-point {
   position: absolute;
   left: -23px;
   top: 4px;
@@ -773,27 +807,31 @@
   background-color: var(--cv-accent);
 }
 
-.tmpl-corp-mod .modcorp-top {
+.tmpl-corp-mod .modcorp-top,
+.tmpl-corp-modern .modcorp-top {
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
   font-weight: 700;
 }
 
-.tmpl-corp-mod .modcorp-co {
+.tmpl-corp-mod .modcorp-co,
+.tmpl-corp-modern .modcorp-co {
   font-size: 0.85rem;
   color: var(--cv-accent);
   font-weight: 600;
   margin-bottom: 3px;
 }
 
-.tmpl-corp-mod .modcorp-skills {
+.tmpl-corp-mod .modcorp-skills,
+.tmpl-corp-modern .modcorp-skills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.tmpl-corp-mod .modcorp-chip {
+.tmpl-corp-mod .modcorp-chip,
+.tmpl-corp-modern .modcorp-chip {
   font-size: 0.8rem;
   background-color: #f1f5f9;
   padding: 3px 8px;
@@ -1284,7 +1322,8 @@
 /* =========================================================================
    12. CONTEMPORARY TEMPLATE
    ========================================================================= */
-.tmpl-creative-contemp {
+.tmpl-creative-contemp,
+.tmpl-creative-contemporary {
   display: flex;
   min-height: 1123px;
 }
@@ -1485,7 +1524,8 @@
 /* =========================================================================
    14. ENGINEERING TEMPLATE
    ========================================================================= */
-.tmpl-spec-eng {
+.tmpl-spec-eng,
+.tmpl-spec-engineering {
   padding: 40px 48px;
 }
 
@@ -1597,7 +1637,8 @@
 /* =========================================================================
    15. INTERNATIONAL TEMPLATE
    ========================================================================= */
-.tmpl-spec-intl {
+.tmpl-spec-intl,
+.tmpl-spec-international {
   padding: 40px 48px;
 }
 
@@ -1787,3 +1828,45 @@
   padding: 3px 8px;
   border-radius: 3px;
 }
+
+/* =========================================================================
+   A4 PRINT & MULTI-PAGE PAGE-BREAK CONTROLS
+   Strict avoidance of breaks inside individual entries, items, and headings
+   ========================================================================= */
+.cv-template,
+.cv-document {
+  box-sizing: border-box;
+}
+
+.ats-entry, .ats-entry-row, .ats-mod-item, .ats-exec-item, .ats-grad-item,
+.elite-entry, .biz-entry, .modcorp-item, .senior-item,
+.edit-entry, .studio-item, .tech-card, .contemp-entry,
+.acad-entry, .eng-entry, .intl-entry, .entry-card-item,
+.ats-section-title, .ats-mod-sec-title, .ats-exec-heading, .ats-grad-sec-title,
+.elite-sec-title, .biz-sec-title, .modcorp-sec-title, .senior-sec-title,
+.edit-sec-title, .studio-sec-title, .tech-sec-title, .contemp-sec-title,
+.acad-sec-title, .eng-sec-bar, .intl-sec-title, .entry-sec-title,
+.section-title, .cv-section, .entry-item, .dynamic-card,
+.studio-proj-card, .tech-proj-box, .eng-proj-card, .acad-entry,
+.ats-bullet-list, .elite-bullet-list, .studio-list, .acad-ordered-list,
+.acad-bullet-list, .contemp-skill-item, .intl-lang-row, .eng-matrix {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+/* Headings should avoid orphan page breaks at the bottom of a page */
+.ats-section-title, .ats-mod-sec-title, .ats-exec-heading, .ats-grad-sec-title,
+.elite-sec-title, .biz-sec-title, .modcorp-sec-title, .senior-sec-title,
+.edit-sec-title, .studio-sec-title, .tech-sec-title, .contemp-sec-title,
+.acad-sec-title, .eng-sec-bar, .intl-sec-title, .entry-sec-title,
+.cv-section h2, .cv-section h3 {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+/* Ensure clean appearance during export */
+.is-exporting-pdf {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+

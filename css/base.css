@@ -11,18 +11,25 @@
   --border-light: #e2e8f0;
   --border-subtle: #cbd5e1;
   --border-focus: #1e3a8a;
-  
+
   /* Text Hierarchies */
-  --text-primary: #0f172a;       /* Deep Charcoal */
-  --text-secondary: #334155;     /* Slate Dark */
-  --text-muted: #64748b;         /* Slate Muted */
+  --text-primary: #0f172a;
+  /* Deep Charcoal */
+  --text-secondary: #334155;
+  /* Slate Dark */
+  --text-muted: #64748b;
+  /* Slate Muted */
   --text-inverted: #ffffff;
 
   /* Executive Brand Accents (Restrained & Purposeful) */
-  --brand-primary: #1e3a8a;       /* Deep Executive Navy */
-  --brand-primary-hover: #172554; /* Midnight Navy */
-  --brand-primary-light: #eff6ff; /* Soft Navy Mist */
-  --brand-accent: #2563eb;        /* Classic Royal Blue */
+  --brand-primary: #1e3a8a;
+  /* Deep Executive Navy */
+  --brand-primary-hover: #172554;
+  /* Midnight Navy */
+  --brand-primary-light: #eff6ff;
+  /* Soft Navy Mist */
+  --brand-accent: #2563eb;
+  /* Classic Royal Blue */
 
   /* Functional Status */
   --success: #059669;
@@ -73,7 +80,9 @@
 }
 
 /* Global Reset */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -100,7 +109,10 @@ a {
   text-decoration: none;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font-family: inherit;
   font-size: inherit;
 }
@@ -111,7 +123,8 @@ button {
   background: none;
 }
 
-img, svg {
+img,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -233,5 +246,7 @@ img, svg {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }

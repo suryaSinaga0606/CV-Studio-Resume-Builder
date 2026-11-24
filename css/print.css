@@ -58,7 +58,7 @@
     page-break-after: auto;
   }
 
-  /* Prevent awkward page splits inside entries */
+  /* Prevent awkward page splits inside entries across all 16 templates */
   .entry-item,
   .timeline-item,
   .prof-entry,
@@ -67,9 +67,29 @@
   .cv-section,
   .prof-section,
   .main-section,
-  .creative-section {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .creative-section,
+  .ats-entry, .ats-entry-row, .ats-mod-item, .ats-exec-item, .ats-grad-item,
+  .elite-entry, .biz-entry, .modcorp-item, .senior-item,
+  .edit-entry, .studio-item, .tech-card, .contemp-entry,
+  .acad-entry, .eng-entry, .intl-entry, .entry-card-item,
+  .ats-section-title, .ats-mod-sec-title, .ats-exec-heading, .ats-grad-sec-title,
+  .elite-sec-title, .biz-sec-title, .modcorp-sec-title, .senior-sec-title,
+  .edit-sec-title, .studio-sec-title, .tech-sec-title, .contemp-sec-title,
+  .acad-sec-title, .eng-sec-bar, .intl-sec-title, .entry-sec-title,
+  .studio-proj-card, .tech-proj-box, .eng-proj-card,
+  .ats-bullet-list, .elite-bullet-list, .studio-list, .acad-ordered-list,
+  .acad-bullet-list, .contemp-skill-item, .intl-lang-row, .eng-matrix {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ats-section-title, .ats-mod-sec-title, .ats-exec-heading, .ats-grad-sec-title,
+  .elite-sec-title, .biz-sec-title, .modcorp-sec-title, .senior-sec-title,
+  .edit-sec-title, .studio-sec-title, .tech-sec-title, .contemp-sec-title,
+  .acad-sec-title, .eng-sec-bar, .intl-sec-title, .entry-sec-title,
+  .cv-section h2, .cv-section h3 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
   }
 
   a {

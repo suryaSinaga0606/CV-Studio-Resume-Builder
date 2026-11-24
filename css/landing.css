@@ -178,9 +178,17 @@
   display: inline-block;
 }
 
-.mockup-dot.red { background-color: #ef4444; }
-.mockup-dot.yellow { background-color: #f59e0b; }
-.mockup-dot.green { background-color: #10b981; }
+.mockup-dot.red {
+  background-color: #ef4444;
+}
+
+.mockup-dot.yellow {
+  background-color: #f59e0b;
+}
+
+.mockup-dot.green {
+  background-color: #10b981;
+}
 
 .mockup-window-title {
   font-size: 0.75rem;
@@ -672,9 +680,11 @@
   .hero-mockup-inner {
     grid-template-columns: 1fr;
   }
+
   .mini-editor-sidebar {
     display: none;
   }
+
   .footer-top {
     grid-template-columns: 1fr 1fr;
   }
@@ -684,9 +694,11 @@
   .nav-links {
     display: none;
   }
+
   .footer-top {
     grid-template-columns: 1fr;
   }
+
   .hero-section {
     padding-top: 36px;
   }
