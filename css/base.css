@@ -1,68 +1,75 @@
 /* ==========================================================================
-   CV STUDIO - BASE DESIGN TOKENS & RESET
+   CV STUDIO - PROFESSIONAL SAAS & EDITORIAL DESIGN SYSTEM
    ========================================================================== */
 
 :root {
-  /* Color Palette - Light Mode */
+  /* Restrained Corporate & Editorial Color Palette - Light */
   --bg-primary: #f8fafc;
   --bg-surface: #ffffff;
   --bg-subtle: #f1f5f9;
   --bg-card: #ffffff;
   --border-light: #e2e8f0;
   --border-subtle: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --border-focus: #1e3a8a;
+  
+  /* Text Hierarchies */
+  --text-primary: #0f172a;       /* Deep Charcoal */
+  --text-secondary: #334155;     /* Slate Dark */
+  --text-muted: #64748b;         /* Slate Muted */
   --text-inverted: #ffffff;
 
-  /* Brand Accents */
-  --brand-primary: #4f46e5;
-  --brand-primary-hover: #4338ca;
-  --brand-primary-light: #eef2ff;
-  --brand-secondary: #06b6d4;
-  --brand-accent: #7c3aed;
+  /* Executive Brand Accents (Restrained & Purposeful) */
+  --brand-primary: #1e3a8a;       /* Deep Executive Navy */
+  --brand-primary-hover: #172554; /* Midnight Navy */
+  --brand-primary-light: #eff6ff; /* Soft Navy Mist */
+  --brand-accent: #2563eb;        /* Classic Royal Blue */
 
-  /* Feedback Colors */
-  --success: #10b981;
+  /* Functional Status */
+  --success: #059669;
   --success-bg: #ecfdf5;
-  --danger: #ef4444;
+  --danger: #dc2626;
   --danger-bg: #fef2f2;
-  --warning: #f59e0b;
+  --warning: #d97706;
   --warning-bg: #fffbeb;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --shadow-a4: 0 12px 35px -5px rgba(15, 23, 42, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+  /* Restrained Shadows (Crisp & Editorial, No Fuzzy Blur) */
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-a4: 0 8px 30px -4px rgba(15, 23, 42, 0.14), 0 2px 6px 0 rgba(15, 23, 42, 0.05);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: 'Plus Jakarta Sans', var(--font-sans);
+  --font-serif: 'Merriweather', Georgia, serif;
 
-  /* Layout */
+  /* Layout Spacing & Geometry (Consistent, Moderate Radii) */
+  --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-full: 9999px;
-  --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark Mode Tokens */
+/* Dark Mode Tokens (Deep Slate / Neutral, High Contrast, No Neon) */
 [data-theme="dark"] {
-  --bg-primary: #0b0f19;
-  --bg-surface: #111827;
-  --bg-subtle: #1f2937;
-  --bg-card: #151e32;
-  --border-light: #283548;
-  --border-subtle: #374151;
+  --bg-primary: #090d16;
+  --bg-surface: #0f172a;
+  --bg-subtle: #1e293b;
+  --bg-card: #141e33;
+  --border-light: #24324a;
+  --border-subtle: #334155;
+  --border-focus: #3b82f6;
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --brand-primary-light: #1e1b4b;
-  --shadow-a4: 0 12px 35px -5px rgba(0, 0, 0, 0.6);
+  --text-secondary: #cbd5e1;
+  --text-muted: #8292ab;
+  --brand-primary: #3b82f6;
+  --brand-primary-hover: #2563eb;
+  --brand-primary-light: #172554;
+  --shadow-a4: 0 12px 36px -4px rgba(0, 0, 0, 0.65);
 }
 
 /* Global Reset */
@@ -81,10 +88,10 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   min-height: 100vh;
 }
 
@@ -114,7 +121,7 @@ img, svg {
 }
 
 /* ==========================================================================
-   COMMON UI BUTTONS & BADGES
+   BUTTONS & CONTROLS (Editorial SaaS Tone)
    ========================================================================== */
 
 .btn {
@@ -123,23 +130,23 @@ img, svg {
   justify-content: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 0.925rem;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
   transition: var(--transition);
   white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .btn-primary {
   background-color: var(--brand-primary);
   color: var(--text-inverted);
-  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+  border: 1px solid transparent;
 }
 
 .btn-primary:hover {
   background-color: var(--brand-primary-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary {
@@ -156,26 +163,27 @@ img, svg {
 .btn-outline {
   background-color: transparent;
   color: var(--brand-primary);
-  border: 1.5px solid var(--brand-primary);
+  border: 1px solid var(--border-subtle);
 }
 
 .btn-outline:hover {
   background-color: var(--brand-primary-light);
+  border-color: var(--brand-primary);
 }
 
 .btn-sm {
   padding: 6px 12px;
-  font-size: 0.85rem;
-  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  border-radius: var(--radius-xs);
 }
 
 .btn-icon {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-light);
   background-color: var(--bg-surface);
   color: var(--text-secondary);
@@ -188,9 +196,9 @@ img, svg {
 }
 
 .btn-icon-danger {
-  padding: 6px;
+  padding: 5px;
   color: var(--text-muted);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   transition: var(--transition);
 }
 
@@ -207,13 +215,13 @@ img, svg {
   border-radius: var(--radius-full);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   background-color: var(--brand-primary-light);
   color: var(--brand-primary);
+  border: 1px solid var(--border-light);
 }
 
-/* Spinners */
+/* Spinner */
 .spinner-sm {
   width: 14px;
   height: 14px;

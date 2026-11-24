@@ -147,3 +147,4 @@ Aplikasi ini 100% siap dipublikasikan ke Netlify secara instan:
 
 ## 📄 Lisensi
 Dilisensikan di bawah **MIT License**. Bebas digunakan untuk keperluan pribadi maupun portofolio profesional.
+

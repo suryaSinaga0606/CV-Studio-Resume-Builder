@@ -1,18 +1,17 @@
 /* ==========================================================================
-   CV STUDIO - HIGH-PRECISION A4 TEMPLATE STYLES
+   CV STUDIO - 16 PROFESSIONAL TEMPLATES STYLING (STAGE 1 COMPREHENSIVE)
    ========================================================================== */
 
-/* Base CV Template Container Variables & Global Rules */
+/* Base Template Container Settings */
 .cv-template {
-  --cv-accent: #4f46e5;
-  --cv-accent-soft: rgba(79, 70, 229, 0.08);
-  --cv-accent-medium: rgba(79, 70, 229, 0.2);
-  --cv-text: #1e293b;
-  --cv-text-light: #64748b;
-  --cv-border: #e2e8f0;
-  
+  --cv-accent: #1e3a8a;
+  --cv-text: #0f172a;
+  --cv-text-light: #475569;
+  --cv-border: #cbd5e1;
+  --cv-border-light: #e2e8f0;
+
   width: 100%;
-  min-height: 1123px; /* standard A4 height */
+  min-height: 1123px;
   box-sizing: border-box;
   background-color: #ffffff;
   color: var(--cv-text);
@@ -21,1060 +20,1770 @@
   word-wrap: break-word;
 }
 
-/* Bullet list & descriptions */
 .desc-list {
-  margin: 6px 0 0 16px;
+  margin: 4px 0 0 16px;
   padding: 0;
   list-style-type: disc;
 }
 
 .desc-list li {
-  margin-bottom: 4px;
-  font-size: 0.9em;
+  margin-bottom: 3px;
+  font-size: 0.885em;
   color: var(--cv-text);
   line-height: 1.45;
 }
 
 .desc-text {
-  font-size: 0.9em;
+  font-size: 0.885em;
   color: var(--cv-text);
   line-height: 1.45;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
-/* ==========================================================================
-   1. MINIMALIST CLEAN TEMPLATE
-   ========================================================================== */
-.template-minimalist {
-  padding: 48px 52px;
+/* =========================================================================
+   1. ATS CLASSIC TEMPLATE
+   ========================================================================= */
+.tmpl-ats-classic {
+  padding: 44px 48px;
+  font-family: var(--font-sans);
 }
 
-.template-minimalist .cv-header {
-  border-bottom: 2px solid #0f172a;
-  padding-bottom: 20px;
-  margin-bottom: 24px;
+.tmpl-ats-classic .ats-header {
+  text-align: center;
+  border-bottom: 1.5px solid #0f172a;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
 }
 
-.template-minimalist .header-main {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: 14px;
-}
-
-.template-minimalist .cv-photo-container {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--cv-accent);
-  flex-shrink: 0;
-}
-
-.template-minimalist .cv-avatar {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.template-minimalist .cv-name {
-  font-size: 2.1rem;
+.tmpl-ats-classic .ats-name {
+  font-size: 1.95rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #0f172a;
-  line-height: 1.1;
-  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
 }
 
-.template-minimalist .cv-title {
-  font-size: 1.15rem;
+.tmpl-ats-classic .ats-title {
+  font-size: 1.05rem;
   font-weight: 600;
-  color: var(--cv-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: #334155;
+  margin-bottom: 6px;
 }
 
-.template-minimalist .cv-contact-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 0.85rem;
-  color: var(--cv-text-light);
-}
-
-.template-minimalist .contact-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.template-minimalist .contact-item i {
-  width: 14px;
-  height: 14px;
-  color: var(--cv-accent);
-}
-
-.template-minimalist .cv-section {
-  margin-bottom: 22px;
-}
-
-.template-minimalist .section-title {
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #0f172a;
-  border-bottom: 1px solid var(--cv-border);
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-}
-
-.template-minimalist .section-title span {
-  border-bottom: 2px solid var(--cv-accent);
-  padding-bottom: 6px;
-  margin-bottom: -1px;
-  display: inline-block;
-}
-
-.template-minimalist .section-paragraph {
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: var(--cv-text);
-}
-
-.template-minimalist .section-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.template-minimalist .entry-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 4px;
-}
-
-.template-minimalist .entry-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.template-minimalist .entry-subtitle {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--cv-accent);
-}
-
-.template-minimalist .entry-meta {
+.tmpl-ats-classic .ats-contact-line {
   font-size: 0.825rem;
-  color: var(--cv-text-light);
-  font-weight: 500;
-}
-
-.template-minimalist .entry-gpa {
-  font-size: 0.85rem;
-  color: var(--cv-text-light);
-  margin-bottom: 4px;
-}
-
-.template-minimalist .skills-wrap {
+  color: #475569;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.template-minimalist .skill-category-group {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.template-minimalist .category-name {
-  font-size: 0.875rem;
-  font-weight: 700;
-  min-width: 140px;
-  color: #0f172a;
-}
-
-.template-minimalist .skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.template-minimalist .skill-pill {
-  font-size: 0.825rem;
-  background-color: #f1f5f9;
-  padding: 3px 10px;
-  border-radius: 4px;
-  border: 1px solid #e2e8f0;
-}
-
-.template-minimalist .cv-grid-two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-
-.template-minimalist .cert-item {
-  margin-bottom: 8px;
-}
-
-.template-minimalist .cert-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.template-minimalist .cert-org {
-  font-size: 0.825rem;
-  color: var(--cv-text-light);
-}
-
-.template-minimalist .cert-link {
-  font-size: 0.775rem;
-  color: var(--cv-accent);
-}
-
-.template-minimalist .lang-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 0;
-  border-bottom: 1px dashed #e2e8f0;
-  font-size: 0.875rem;
-}
-
-.template-minimalist .project-links {
-  display: flex;
-  gap: 12px;
-}
-
-.template-minimalist .proj-link {
-  font-size: 0.8rem;
-  color: var(--cv-accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.template-minimalist .tech-stack-line {
-  font-size: 0.825rem;
-  color: var(--cv-text-light);
-  margin-top: 4px;
-}
-
-/* ==========================================================================
-   2. MODERN SPLIT TEMPLATE (Left Dark/Accent Sidebar, Right Content)
-   ========================================================================== */
-.template-modern {
-  display: flex;
-  min-height: 1123px;
-}
-
-.template-modern .modern-sidebar {
-  width: 250px;
-  background-color: #0f172a;
-  color: #f8fafc;
-  padding: 36px 24px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.template-modern .sidebar-avatar-wrap {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  overflow: hidden;
-  margin: 0 auto 12px;
-  border: 3px solid var(--cv-accent);
-}
-
-.template-modern .sidebar-avatar {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.template-modern .sidebar-avatar-wrap.placeholder {
-  background-color: #1e293b;
-  display: flex;
-  align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.template-modern .avatar-initials {
-  font-size: 2rem;
+.tmpl-ats-classic .ats-section {
+  margin-bottom: 18px;
+}
+
+.tmpl-ats-classic .ats-section-title {
+  font-size: 0.95rem;
   font-weight: 800;
-  color: #ffffff;
-}
-
-.template-modern .sidebar-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #94a3b8;
-  border-bottom: 1px solid #334155;
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-}
-
-.template-modern .sidebar-contact-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 0.8rem;
-  color: #cbd5e1;
-}
-
-.template-modern .sidebar-contact-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  word-break: break-all;
-}
-
-.template-modern .sidebar-contact-list i {
-  width: 14px;
-  height: 14px;
-  color: var(--cv-accent);
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-.template-modern .sidebar-skills-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.template-modern .sidebar-skill-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.template-modern .skill-label-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: #e2e8f0;
-}
-
-.template-modern .skill-bar-track {
-  height: 5px;
-  background-color: #334155;
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.template-modern .skill-bar-fill {
-  height: 100%;
-  background-color: var(--cv-accent);
-  border-radius: 3px;
-}
-
-.template-modern .sidebar-languages {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.template-modern .lang-title {
-  display: block;
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: #f1f5f9;
-}
-
-.template-modern .lang-sub {
-  font-size: 0.75rem;
-  color: #94a3b8;
-}
-
-.template-modern .sidebar-certs {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.template-modern .sidebar-cert-card .cert-title {
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: #f1f5f9;
-}
-
-.template-modern .sidebar-cert-card .cert-meta {
-  font-size: 0.75rem;
-  color: #94a3b8;
-}
-
-/* Modern Right Main */
-.template-modern .modern-main {
-  flex: 1;
-  padding: 40px 36px;
-  background-color: #ffffff;
-}
-
-.template-modern .main-header {
-  margin-bottom: 24px;
-  border-bottom: 2px solid var(--cv-border);
-  padding-bottom: 16px;
-}
-
-.template-modern .cv-name {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-bottom: 4px;
-}
-
-.template-modern .cv-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--cv-accent);
-  text-transform: uppercase;
   letter-spacing: 0.05em;
-}
-
-.template-modern .main-section {
-  margin-bottom: 24px;
-}
-
-.template-modern .main-section-title {
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--cv-accent);
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.template-modern .main-section-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background-color: var(--cv-border);
-}
-
-.template-modern .summary-paragraph {
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: var(--cv-text);
-}
-
-.template-modern .timeline-wrap {
-  display: flex;
-  flex-direction: column;
-  border-left: 2px solid var(--cv-border);
-  margin-left: 6px;
-  padding-left: 18px;
-  gap: 16px;
-}
-
-.template-modern .timeline-item {
-  position: relative;
-}
-
-.template-modern .timeline-dot {
-  position: absolute;
-  left: -24px;
-  top: 4px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--cv-accent);
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px var(--cv-border);
-}
-
-.template-modern .timeline-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 4px;
-}
-
-.template-modern .timeline-role {
-  font-size: 0.975rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.template-modern .timeline-company {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--cv-accent);
-}
-
-.template-modern .timeline-date {
-  font-size: 0.8rem;
-  color: var(--cv-text-light);
-  font-weight: 500;
-}
-
-.template-modern .timeline-gpa {
-  font-size: 0.85rem;
-  color: var(--cv-text-light);
-  margin-bottom: 4px;
-}
-
-.template-modern .project-box {
-  background-color: #f8fafc;
-  border: 1px solid var(--cv-border);
-  border-radius: 6px;
-  padding: 12px;
+  border-bottom: 1px solid #0f172a;
+  padding-bottom: 3px;
   margin-bottom: 10px;
 }
 
-.template-modern .project-header {
+.tmpl-ats-classic .ats-paragraph {
+  font-size: 0.885rem;
+  line-height: 1.55;
+}
+
+.tmpl-ats-classic .ats-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tmpl-ats-classic .ats-entry-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 4px;
+  align-items: baseline;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
 }
 
-.template-modern .proj-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.template-modern .proj-links {
-  display: flex;
-  gap: 10px;
-}
-
-.template-modern .proj-links a {
-  font-size: 0.775rem;
-  color: var(--cv-accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.template-modern .proj-desc {
-  font-size: 0.875rem;
-  color: var(--cv-text);
-  line-height: 1.45;
-}
-
-.template-modern .proj-tech {
+.tmpl-ats-classic .ats-meta {
   font-size: 0.8rem;
-  color: var(--cv-text-light);
-  margin-top: 6px;
+  color: #475569;
+  margin-top: 2px;
 }
 
-/* ==========================================================================
-   3. CORPORATE EXECUTIVE (PROFESSIONAL) TEMPLATE
-   ========================================================================== */
-.template-professional {
-  padding: 0;
+.tmpl-ats-classic .ats-skills-line {
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
-.template-professional .prof-header {
-  background-color: #0f172a;
-  color: #ffffff;
-  padding: 32px 48px;
-  border-bottom: 4px solid var(--cv-accent);
+.tmpl-ats-classic .ats-bullet-list {
+  margin-left: 18px;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
-.template-professional .prof-header-inner {
-  display: flex;
-  align-items: center;
-  gap: 24px;
+/* =========================================================================
+   2. ATS MODERN TEMPLATE
+   ========================================================================= */
+.tmpl-ats-modern {
+  padding: 44px 48px;
 }
 
-.template-professional .prof-photo-box {
-  width: 80px;
-  height: 80px;
-  border-radius: 4px;
-  overflow: hidden;
-  border: 2px solid #ffffff;
+.tmpl-ats-modern .ats-mod-header {
+  margin-bottom: 22px;
+  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 12px;
 }
 
-.template-professional .prof-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.template-professional .prof-name {
+.tmpl-ats-modern .ats-mod-name {
   font-size: 2.1rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  margin-bottom: 4px;
+  color: var(--cv-accent);
+  letter-spacing: -0.02em;
 }
 
-.template-professional .prof-title {
+.tmpl-ats-modern .ats-mod-title {
   font-size: 1.1rem;
-  font-weight: 500;
-  color: #94a3b8;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.template-professional .prof-contact-strip {
-  background-color: #f1f5f9;
-  border-bottom: 1px solid var(--cv-border);
-  padding: 10px 48px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  font-size: 0.825rem;
+  font-weight: 600;
   color: #334155;
+  margin-bottom: 6px;
 }
 
-.template-professional .prof-contact-strip span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.tmpl-ats-modern .ats-mod-contacts {
+  font-size: 0.825rem;
+  color: #64748b;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.template-professional .prof-contact-strip i {
-  width: 13px;
-  height: 13px;
+.tmpl-ats-modern .ats-mod-section {
+  margin-bottom: 18px;
+}
+
+.tmpl-ats-modern .ats-mod-sec-title {
+  font-size: 0.925rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   color: var(--cv-accent);
-}
-
-.template-professional .prof-body {
-  padding: 28px 48px 48px;
-}
-
-.template-professional .prof-section {
-  margin-bottom: 22px;
-}
-
-.template-professional .prof-section-header {
-  border-bottom: 1.5px solid #0f172a;
+  border-bottom: 1px solid var(--cv-border-light);
   padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+.tmpl-ats-modern .ats-mod-sec-title span {
+  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 4px;
+}
+
+.tmpl-ats-modern .ats-mod-item {
   margin-bottom: 12px;
 }
 
-.template-professional .prof-section-header.small {
-  margin-bottom: 8px;
-}
-
-.template-professional .prof-section-header h2 {
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #0f172a;
-}
-
-.template-professional .prof-summary-text {
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: var(--cv-text);
-}
-
-.template-professional .prof-entries {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.template-professional .prof-entry-top {
+.tmpl-ats-modern .ats-mod-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-}
-
-.template-professional .prof-entry-title {
-  font-size: 0.975rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.template-professional .prof-entry-dates {
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: #475569;
-}
-
-.template-professional .prof-entry-sub {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--cv-accent);
-  margin-bottom: 4px;
-}
-
-.template-professional .prof-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-
-.template-professional .prof-skill-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.template-professional .prof-skill-badge {
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 0.8rem;
-}
-
-.template-professional .prof-bullet-list {
-  margin-left: 18px;
-  font-size: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.template-professional .prof-lang-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.template-professional .prof-lang-pill {
-  font-size: 0.825rem;
-  background-color: #f1f5f9;
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
-.template-professional .prof-tech-badge {
-  font-size: 0.8rem;
-  color: var(--cv-text-light);
-  margin-top: 4px;
-}
-
-/* ==========================================================================
-   4. CREATIVE TECH TEMPLATE
-   ========================================================================== */
-.template-creative {
-  display: flex;
-  position: relative;
-}
-
-.template-creative .creative-accent-stripe {
-  width: 8px;
-  background: linear-gradient(180deg, var(--cv-accent) 0%, #7c3aed 100%);
-  flex-shrink: 0;
-}
-
-.template-creative .creative-content-wrapper {
-  flex: 1;
-  padding: 40px 48px;
-}
-
-.template-creative .creative-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 28px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--cv-border);
-}
-
-.template-creative .creative-status-badge {
-  display: inline-block;
-  font-size: 0.725rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 3px 10px;
-  border-radius: 20px;
-  background-color: var(--cv-accent-soft);
-  color: var(--cv-accent);
-  margin-bottom: 8px;
-}
-
-.template-creative .creative-name {
-  font-size: 2.3rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin-bottom: 6px;
-}
-
-.template-creative .creative-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--cv-accent);
-  margin-bottom: 14px;
-}
-
-.template-creative .creative-contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.template-creative .creative-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  color: var(--cv-text);
-}
-
-.template-creative .creative-chip i {
-  width: 13px;
-  height: 13px;
-  color: var(--cv-accent);
-}
-
-.template-creative .creative-avatar-box {
-  width: 90px;
-  height: 90px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 2px solid var(--cv-accent);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
-  flex-shrink: 0;
-}
-
-.template-creative .creative-avatar {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.template-creative .creative-section {
-  margin-bottom: 24px;
-}
-
-.template-creative .creative-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.template-creative .creative-heading.small {
-  margin-bottom: 8px;
-}
-
-.template-creative .heading-indicator {
-  width: 4px;
-  height: 16px;
-  border-radius: 2px;
-  background: var(--cv-accent);
-}
-
-.template-creative .creative-heading h2 {
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #0f172a;
-}
-
-.template-creative .creative-summary {
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: var(--cv-text);
-}
-
-.template-creative .creative-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.template-creative .creative-card {
-  background-color: #ffffff;
-  border: 1px solid var(--cv-border);
-  border-radius: 8px;
-  padding: 14px 18px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-.template-creative .card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
-
-.template-creative .card-title {
-  font-size: 0.975rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.template-creative .card-company {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--cv-accent);
-}
-
-.template-creative .card-badge {
-  font-size: 0.775rem;
-  font-weight: 600;
-  color: var(--cv-accent);
-  background-color: var(--cv-accent-soft);
-  padding: 3px 8px;
-  border-radius: 4px;
-}
-
-.template-creative .creative-projects-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.template-creative .creative-project-card {
-  border: 1px solid var(--cv-border);
-  border-radius: 8px;
-  padding: 12px;
-  background-color: #f8fafc;
-}
-
-.template-creative .proj-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.template-creative .proj-title {
   font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
+  margin-bottom: 3px;
 }
 
-.template-creative .proj-icons {
-  display: flex;
-  gap: 8px;
-}
-
-.template-creative .proj-icons a {
-  color: var(--cv-accent);
-}
-
-.template-creative .proj-icons i {
-  width: 14px;
-  height: 14px;
-}
-
-.template-creative .proj-desc {
+.tmpl-ats-modern .ats-mod-date {
   font-size: 0.825rem;
-  color: var(--cv-text);
-  line-height: 1.4;
-  margin-bottom: 8px;
+  color: #64748b;
 }
 
-.template-creative .creative-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.template-creative .tech-tag {
-  font-size: 0.7rem;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  padding: 1px 6px;
-  border-radius: 3px;
-  color: #475569;
-}
-
-.template-creative .creative-cards-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.template-creative .creative-mini-card {
-  border: 1px solid var(--cv-border);
-  border-radius: 6px;
-  padding: 10px 14px;
-}
-
-.template-creative .mini-desc {
-  font-size: 0.825rem;
-  color: var(--cv-text);
-  margin-top: 4px;
-}
-
-.template-creative .creative-skill-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.template-creative .creative-skill-badge {
-  display: inline-flex;
-  align-items: center;
+.tmpl-ats-modern .ats-mod-skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
-  background-color: var(--cv-accent-soft);
-  border: 1px solid var(--cv-accent-medium);
-  padding: 5px 12px;
-  border-radius: 20px;
+  font-size: 0.85rem;
 }
 
-.template-creative .creative-skill-badge .name {
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.template-creative .creative-skill-badge .level {
-  font-size: 0.725rem;
-  color: var(--cv-accent);
-  font-weight: 700;
-}
-
-.template-creative .creative-bottom-grid {
+.tmpl-ats-modern .ats-mod-two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
-.template-creative .creative-cert-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.tmpl-ats-modern .ats-mod-sub-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cv-accent);
+  margin-bottom: 6px;
 }
 
-.template-creative .creative-cert-item {
+.tmpl-ats-modern .ats-mod-list {
+  margin-left: 16px;
   font-size: 0.825rem;
 }
 
-.template-creative .creative-cert-item .c-title {
-  font-weight: 700;
-  display: block;
+/* =========================================================================
+   3. ATS EXECUTIVE TEMPLATE
+   ========================================================================= */
+.tmpl-ats-executive {
+  padding: 44px 50px;
 }
 
-.template-creative .creative-cert-item .c-sub {
-  color: var(--cv-text-light);
-  font-size: 0.775rem;
+.tmpl-ats-executive .ats-exec-header {
+  text-align: center;
+  border-top: 2px solid #0f172a;
+  border-bottom: 2px solid #0f172a;
+  padding: 14px 0;
+  margin-bottom: 20px;
 }
 
-.template-creative .creative-lang-list {
+.tmpl-ats-executive .ats-exec-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.tmpl-ats-executive .ats-exec-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.tmpl-ats-executive .ats-exec-contacts {
+  font-size: 0.825rem;
+  color: #475569;
+}
+
+.tmpl-ats-executive .ats-exec-sec {
+  margin-bottom: 18px;
+}
+
+.tmpl-ats-executive .ats-exec-heading {
+  font-size: 0.925rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background-color: #f1f5f9;
+  padding: 4px 8px;
+  margin-bottom: 10px;
+  border-left: 3px solid #0f172a;
+}
+
+.tmpl-ats-executive .ats-exec-summary {
+  font-size: 0.885rem;
+  line-height: 1.55;
+}
+
+.tmpl-ats-executive .ats-exec-competencies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  font-size: 0.825rem;
+}
+
+.tmpl-ats-executive .comp-box span {
+  color: #0f172a;
+  font-size: 0.75rem;
+}
+
+.tmpl-ats-executive .ats-exec-item {
+  margin-bottom: 12px;
+}
+
+.tmpl-ats-executive .ats-exec-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+
+.tmpl-ats-executive .ats-exec-role {
+  font-size: 0.925rem;
+}
+
+.tmpl-ats-executive .ats-exec-co {
+  color: #334155;
+}
+
+.tmpl-ats-executive .ats-exec-time {
+  font-size: 0.825rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* =========================================================================
+   4. ATS GRADUATE TEMPLATE
+   ========================================================================= */
+.tmpl-ats-graduate {
+  padding: 42px 48px;
+}
+
+.tmpl-ats-graduate .ats-grad-header {
+  border-bottom: 1.5px solid var(--cv-accent);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.tmpl-ats-graduate .ats-grad-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--cv-text);
+}
+
+.tmpl-ats-graduate .ats-grad-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+  margin-bottom: 6px;
+}
+
+.tmpl-ats-graduate .ats-grad-contact {
+  font-size: 0.825rem;
+  color: #64748b;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tmpl-ats-graduate .ats-grad-sec {
+  margin-bottom: 16px;
+}
+
+.tmpl-ats-graduate .ats-grad-sec-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+  border-bottom: 1px solid var(--cv-border-light);
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+}
+
+.tmpl-ats-graduate .ats-grad-text {
+  font-size: 0.885rem;
+  line-height: 1.5;
+}
+
+.tmpl-ats-graduate .ats-grad-item {
+  margin-bottom: 10px;
+}
+
+.tmpl-ats-graduate .ats-grad-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.885rem;
+  margin-bottom: 2px;
+}
+
+.tmpl-ats-graduate .ats-grad-sub {
+  font-size: 0.825rem;
+  color: #475569;
+}
+
+.tmpl-ats-graduate .ats-grad-meta {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tmpl-ats-graduate .ats-grad-skills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.template-creative .creative-lang-chip {
+.tmpl-ats-graduate .grad-skill-chip {
   font-size: 0.8rem;
   background-color: #f1f5f9;
+  border: 1px solid var(--cv-border-light);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+/* =========================================================================
+   5. CORPORATE ELITE TEMPLATE
+   ========================================================================= */
+.tmpl-corp-elite {
+  padding: 0;
+}
+
+.tmpl-corp-elite .elite-header {
+  background-color: var(--cv-accent);
+  color: #ffffff;
+  padding: 32px 48px;
+}
+
+.tmpl-corp-elite .elite-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.tmpl-corp-elite .elite-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+}
+
+.tmpl-corp-elite .elite-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tmpl-corp-elite .elite-name {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.tmpl-corp-elite .elite-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tmpl-corp-elite .elite-contact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.825rem;
+  color: #e2e8f0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 10px;
+}
+
+.tmpl-corp-elite .elite-contact-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tmpl-corp-elite .elite-contact-strip i {
+  width: 13px;
+  height: 13px;
+}
+
+.tmpl-corp-elite .elite-body {
+  padding: 30px 48px 48px;
+}
+
+.tmpl-corp-elite .elite-sec {
+  margin-bottom: 22px;
+}
+
+.tmpl-corp-elite .elite-sec-title {
+  font-size: 0.925rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--cv-accent);
+  border-bottom: 1.5px solid var(--cv-accent);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.tmpl-corp-elite .elite-summary-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.tmpl-corp-elite .elite-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tmpl-corp-elite .elite-entry-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.925rem;
+  font-weight: 700;
+}
+
+.tmpl-corp-elite .elite-co {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+  margin-bottom: 3px;
+}
+
+.tmpl-corp-elite .elite-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.tmpl-corp-elite .elite-col-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--cv-accent);
+  border-bottom: 1px solid var(--cv-border-light);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.tmpl-corp-elite .elite-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmpl-corp-elite .elite-pill {
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  border: 1px solid var(--cv-border-light);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.tmpl-corp-elite .elite-bullet-list {
+  margin-left: 16px;
+  font-size: 0.825rem;
+}
+
+/* =========================================================================
+   6. BUSINESS PROFESSIONAL TEMPLATE
+   ========================================================================= */
+.tmpl-corp-biz {
+  display: flex;
+  min-height: 1123px;
+}
+
+.tmpl-corp-biz .biz-sidebar {
+  width: 240px;
+  background-color: #f8fafc;
+  border-right: 1.5px solid var(--cv-border);
+  padding: 36px 20px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tmpl-corp-biz .biz-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0 auto 10px;
+  border: 2px solid var(--cv-accent);
+}
+
+.tmpl-corp-biz .biz-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tmpl-corp-biz .biz-side-title {
+  font-size: 0.825rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cv-accent);
+  border-bottom: 1px solid var(--cv-border);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+.tmpl-corp-biz .biz-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #334155;
+}
+
+.tmpl-corp-biz .biz-contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  word-break: break-all;
+}
+
+.tmpl-corp-biz .biz-contact-list i {
+  width: 13px;
+  height: 13px;
+  color: var(--cv-accent);
+}
+
+.tmpl-corp-biz .biz-skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.tmpl-corp-biz .biz-skill-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tmpl-corp-biz .biz-lang-list, .tmpl-corp-biz .biz-cert-list {
+  list-style: none;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tmpl-corp-biz .biz-main {
+  flex: 1;
+  padding: 36px 36px;
+}
+
+.tmpl-corp-biz .biz-header {
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.tmpl-corp-biz .biz-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tmpl-corp-biz .biz-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+
+.tmpl-corp-biz .biz-sec {
+  margin-bottom: 20px;
+}
+
+.tmpl-corp-biz .biz-sec-title {
+  font-size: 0.925rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0f172a;
+  border-bottom: 1px solid var(--cv-border-light);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+.tmpl-corp-biz .biz-entry {
+  margin-bottom: 12px;
+}
+
+.tmpl-corp-biz .biz-entry-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.tmpl-corp-biz .biz-entry-co {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+  margin-bottom: 3px;
+}
+
+/* =========================================================================
+   7. MODERN CORPORATE TEMPLATE
+   ========================================================================= */
+.tmpl-corp-mod {
+  padding: 40px 48px;
+}
+
+.tmpl-corp-mod .modcorp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.tmpl-corp-mod .modcorp-name {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tmpl-corp-mod .modcorp-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+
+.tmpl-corp-mod .modcorp-header-right {
+  font-size: 0.8rem;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: right;
+}
+
+.tmpl-corp-mod .modcorp-header-right div {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.tmpl-corp-mod .modcorp-header-right i {
+  width: 12px;
+  height: 12px;
+}
+
+.tmpl-corp-mod .modcorp-sec {
+  margin-bottom: 20px;
+}
+
+.tmpl-corp-mod .modcorp-sec-head {
+  font-size: 0.925rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.tmpl-corp-mod .modcorp-timeline {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--cv-border-light);
+  margin-left: 6px;
+  padding-left: 18px;
+  gap: 14px;
+}
+
+.tmpl-corp-mod .modcorp-item {
+  position: relative;
+}
+
+.tmpl-corp-mod .modcorp-point {
+  position: absolute;
+  left: -23px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--cv-accent);
+}
+
+.tmpl-corp-mod .modcorp-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tmpl-corp-mod .modcorp-co {
+  font-size: 0.85rem;
+  color: var(--cv-accent);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.tmpl-corp-mod .modcorp-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmpl-corp-mod .modcorp-chip {
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--cv-border-light);
+}
+
+/* =========================================================================
+   8. SENIOR EXECUTIVE TEMPLATE
+   ========================================================================= */
+.tmpl-corp-senior {
+  padding: 44px 50px;
+}
+
+.tmpl-corp-senior .senior-header {
+  text-align: center;
+  border-bottom: 3px double #0f172a;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.tmpl-corp-senior .senior-crest {
+  font-size: 0.725rem;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+  color: var(--cv-accent);
+  margin-bottom: 4px;
+}
+
+.tmpl-corp-senior .senior-name {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tmpl-corp-senior .senior-sub {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.tmpl-corp-senior .senior-contacts {
+  font-size: 0.825rem;
+  color: #64748b;
+}
+
+.tmpl-corp-senior .senior-sec {
+  margin-bottom: 20px;
+}
+
+.tmpl-corp-senior .senior-sec-title {
+  font-size: 0.925rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid #0f172a;
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+}
+
+.tmpl-corp-senior .senior-comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.tmpl-corp-senior .senior-item {
+  margin-bottom: 14px;
+}
+
+.tmpl-corp-senior .senior-item-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.tmpl-corp-senior .senior-role {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.tmpl-corp-senior .senior-co {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+
+.tmpl-corp-senior .senior-time {
+  font-size: 0.825rem;
+  color: #64748b;
+}
+
+/* =========================================================================
+   9. EDITORIAL MINIMAL TEMPLATE
+   ========================================================================= */
+.tmpl-creative-editorial {
+  padding: 48px 56px;
+  font-family: var(--font-serif);
+}
+
+.tmpl-creative-editorial .edit-header {
+  border-bottom: 1px solid #0f172a;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.tmpl-creative-editorial .edit-meta-num {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.tmpl-creative-editorial .edit-name {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.tmpl-creative-editorial .edit-title {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--cv-accent);
+  margin-bottom: 10px;
+}
+
+.tmpl-creative-editorial .edit-contact-line {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: #64748b;
+  display: flex;
+  gap: 16px;
+}
+
+.tmpl-creative-editorial .edit-sec {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+.tmpl-creative-editorial .edit-sec-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.tmpl-creative-editorial .edit-large-p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.tmpl-creative-editorial .edit-entry {
+  margin-bottom: 14px;
+}
+
+.tmpl-creative-editorial .edit-entry-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.tmpl-creative-editorial .edit-inst {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--cv-accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.tmpl-creative-editorial .edit-skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmpl-creative-editorial .edit-skill-badge {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+/* =========================================================================
+   10. CREATIVE STUDIO TEMPLATE
+   ========================================================================= */
+.tmpl-creative-studio {
+  padding: 40px 48px;
+}
+
+.tmpl-creative-studio .studio-header {
+  margin-bottom: 24px;
+  border-bottom: 1.5px solid #0f172a;
+  padding-bottom: 16px;
+}
+
+.tmpl-creative-studio .studio-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.tmpl-creative-studio .studio-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cv-accent);
+}
+
+.tmpl-creative-studio .studio-name {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tmpl-creative-studio .studio-role {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.tmpl-creative-studio .studio-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--cv-accent);
+}
+
+.tmpl-creative-studio .studio-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tmpl-creative-studio .studio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.tmpl-creative-studio .studio-chip i {
+  width: 13px;
+  height: 13px;
+  color: var(--cv-accent);
+}
+
+.tmpl-creative-studio .studio-sec {
+  margin-bottom: 22px;
+}
+
+.tmpl-creative-studio .studio-head {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cv-accent);
+  margin-bottom: 10px;
+}
+
+.tmpl-creative-studio .studio-projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tmpl-creative-studio .studio-proj-card {
+  border: 1px solid var(--cv-border-light);
+  border-radius: 6px;
+  padding: 12px;
+  background-color: #fafbfc;
+}
+
+.tmpl-creative-studio .studio-proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.tmpl-creative-studio .studio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.tmpl-creative-studio .studio-tags span {
+  font-size: 0.725rem;
+  background-color: #ffffff;
+  border: 1px solid var(--cv-border-light);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.tmpl-creative-studio .studio-item {
+  margin-bottom: 12px;
+}
+
+.tmpl-creative-studio .studio-item-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.925rem;
+}
+
+.tmpl-creative-studio .studio-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+
+.tmpl-creative-studio .studio-skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmpl-creative-studio .studio-skill-tag {
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  border: 1px solid var(--cv-border-light);
   padding: 4px 10px;
   border-radius: 4px;
+}
+
+/* =========================================================================
+   11. TECH PROFESSIONAL TEMPLATE
+   ========================================================================= */
+.tmpl-creative-tech {
+  padding: 40px 48px;
+}
+
+.tmpl-creative-tech .tech-terminal-badge {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--cv-accent);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tmpl-creative-tech .tech-name {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tmpl-creative-tech .tech-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 10px;
+}
+
+.tmpl-creative-tech .tech-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #475569;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--cv-border);
+  padding-bottom: 12px;
+}
+
+.tmpl-creative-tech .tech-contact-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tmpl-creative-tech .tech-contact-row i {
+  width: 13px;
+  height: 13px;
+  color: var(--cv-accent);
+}
+
+.tmpl-creative-tech .tech-sec {
+  margin-bottom: 20px;
+}
+
+.tmpl-creative-tech .tech-heading {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tmpl-creative-tech .tech-icon {
+  color: var(--cv-accent);
+}
+
+.tmpl-creative-tech .tech-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmpl-creative-tech .tech-chip {
+  background-color: #f1f5f9;
+  border: 1px solid var(--cv-border-light);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.tmpl-creative-tech .tech-card {
+  margin-bottom: 14px;
+  border-left: 2px solid var(--cv-accent);
+  padding-left: 14px;
+}
+
+.tmpl-creative-tech .tech-card-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.tmpl-creative-tech .tech-role {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.tmpl-creative-tech .tech-co {
+  font-size: 0.85rem;
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+
+.tmpl-creative-tech .tech-badge-date {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.tmpl-creative-tech .tech-grid-proj {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tmpl-creative-tech .tech-proj-box {
+  background-color: #f8fafc;
+  border: 1px solid var(--cv-border-light);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+
+.tmpl-creative-tech .proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.tmpl-creative-tech .proj-links a {
+  color: var(--cv-accent);
+}
+
+.tmpl-creative-tech .proj-links i {
+  width: 13px;
+  height: 13px;
+}
+
+.tmpl-creative-tech .tech-stack-tag {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #475569;
+  margin-top: 6px;
+}
+
+/* =========================================================================
+   12. CONTEMPORARY TEMPLATE
+   ========================================================================= */
+.tmpl-creative-contemp {
+  display: flex;
+  min-height: 1123px;
+}
+
+.tmpl-creative-contemp .contemp-sidebar {
+  width: 230px;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 36px 20px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tmpl-creative-contemp .contemp-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  margin-bottom: 8px;
+}
+
+.tmpl-creative-contemp .contemp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tmpl-creative-contemp .contemp-side-head {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.tmpl-creative-contemp .contemp-contacts {
+  font-size: 0.775rem;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tmpl-creative-contemp .contemp-contacts a {
+  color: #93c5fd;
+}
+
+.tmpl-creative-contemp .contemp-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.775rem;
+  color: #e2e8f0;
+}
+
+.tmpl-creative-contemp .contemp-skill-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tmpl-creative-contemp .contemp-main {
+  flex: 1;
+  padding: 36px 36px;
+}
+
+.tmpl-creative-contemp .contemp-header {
+  border-bottom: 2px solid var(--cv-border-light);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.tmpl-creative-contemp .contemp-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+}
+
+.tmpl-creative-contemp .contemp-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+
+.tmpl-creative-contemp .contemp-sec {
+  margin-bottom: 20px;
+}
+
+.tmpl-creative-contemp .contemp-sec-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cv-accent);
+  margin-bottom: 8px;
+}
+
+.tmpl-creative-contemp .contemp-entry {
+  margin-bottom: 12px;
+}
+
+.tmpl-creative-contemp .contemp-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.tmpl-creative-contemp .contemp-co {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* =========================================================================
+   13. ACADEMIC CV TEMPLATE
+   ========================================================================= */
+.tmpl-spec-academic {
+  padding: 44px 50px;
+  font-family: var(--font-serif);
+}
+
+.tmpl-spec-academic .acad-header {
+  text-align: center;
+  border-bottom: 1px solid #0f172a;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.tmpl-spec-academic .acad-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+}
+
+.tmpl-spec-academic .acad-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.tmpl-spec-academic .acad-contact {
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  color: #64748b;
+}
+
+.tmpl-spec-academic .acad-sec {
+  margin-bottom: 20px;
+}
+
+.tmpl-spec-academic .acad-sec-title {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0f172a;
+  border-bottom: 1px solid #0f172a;
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+}
+
+.tmpl-spec-academic .acad-p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.tmpl-spec-academic .acad-entry {
+  margin-bottom: 12px;
+}
+
+.tmpl-spec-academic .acad-entry-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.925rem;
+}
+
+.tmpl-spec-academic .acad-sub {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--cv-accent);
+  margin-bottom: 2px;
+}
+
+.tmpl-spec-academic .acad-ordered-list {
+  margin-left: 20px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.tmpl-spec-academic .acad-bullet-list {
+  margin-left: 18px;
+  font-size: 0.875rem;
+}
+
+/* =========================================================================
+   14. ENGINEERING TEMPLATE
+   ========================================================================= */
+.tmpl-spec-eng {
+  padding: 40px 48px;
+}
+
+.tmpl-spec-eng .eng-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.tmpl-spec-eng .eng-name {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tmpl-spec-eng .eng-disc {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+
+.tmpl-spec-eng .eng-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--cv-border);
+}
+
+.tmpl-spec-eng .eng-specs-strip {
+  background-color: #f1f5f9;
+  border: 1px solid var(--cv-border-light);
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.775rem;
+  color: #334155;
+  margin-bottom: 18px;
+}
+
+.tmpl-spec-eng .eng-sec {
+  margin-bottom: 18px;
+}
+
+.tmpl-spec-eng .eng-sec-bar {
+  background-color: var(--cv-accent);
+  color: #ffffff;
+  font-size: 0.825rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+.tmpl-spec-eng .eng-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.tmpl-spec-eng .eng-matrix-cell {
+  border: 1px solid var(--cv-border-light);
+  padding: 4px 6px;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+.tmpl-spec-eng .eng-entry {
+  margin-bottom: 12px;
+}
+
+.tmpl-spec-eng .eng-entry-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tmpl-spec-eng .eng-co {
+  font-size: 0.85rem;
+  color: var(--cv-accent);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.tmpl-spec-eng .eng-proj-card {
+  border: 1px solid var(--cv-border-light);
+  padding: 10px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.tmpl-spec-eng .eng-proj-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.tmpl-spec-eng .eng-spec-line {
+  font-size: 0.775rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* =========================================================================
+   15. INTERNATIONAL TEMPLATE
+   ========================================================================= */
+.tmpl-spec-intl {
+  padding: 40px 48px;
+}
+
+.tmpl-spec-intl .intl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.tmpl-spec-intl .intl-flag-text {
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cv-accent);
+}
+
+.tmpl-spec-intl .intl-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+}
+
+.tmpl-spec-intl .intl-role {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tmpl-spec-intl .intl-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--cv-border);
+}
+
+.tmpl-spec-intl .intl-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #475569;
+  border-bottom: 1px solid var(--cv-border-light);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.tmpl-spec-intl .intl-sec {
+  margin-bottom: 20px;
+}
+
+.tmpl-spec-intl .intl-sec-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cv-accent);
+  border-bottom: 1px solid var(--cv-border-light);
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+}
+
+.tmpl-spec-intl .intl-entry {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.tmpl-spec-intl .intl-time-col {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.tmpl-spec-intl .intl-co {
+  font-size: 0.85rem;
+  color: var(--cv-accent);
+  margin-bottom: 3px;
+}
+
+.tmpl-spec-intl .intl-lang-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.825rem;
+}
+
+.tmpl-spec-intl .intl-lang-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background-color: #f8fafc;
+  border: 1px solid var(--cv-border-light);
+}
+
+.tmpl-spec-intl .intl-skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmpl-spec-intl .intl-badge {
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  border: 1px solid var(--cv-border-light);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+/* =========================================================================
+   16. ENTRY-LEVEL TEMPLATE
+   ========================================================================= */
+.tmpl-spec-entry {
+  padding: 40px 48px;
+}
+
+.tmpl-spec-entry .entry-header-card {
+  text-align: center;
+  background-color: #f8fafc;
+  border: 1px solid var(--cv-border-light);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.tmpl-spec-entry .entry-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+}
+
+.tmpl-spec-entry .entry-target {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cv-accent);
+  margin-bottom: 6px;
+}
+
+.tmpl-spec-entry .entry-contacts {
+  font-size: 0.825rem;
+  color: #64748b;
+}
+
+.tmpl-spec-entry .entry-sec {
+  margin-bottom: 18px;
+}
+
+.tmpl-spec-entry .entry-sec-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+}
+
+.tmpl-spec-entry .entry-card-item {
+  border: 1px solid var(--cv-border-light);
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.tmpl-spec-entry .entry-card-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.tmpl-spec-entry .entry-card-sub {
+  font-size: 0.825rem;
+  color: #475569;
+}
+
+.tmpl-spec-entry .entry-skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmpl-spec-entry .entry-skill-pill {
+  font-size: 0.8rem;
+  background-color: #f1f5f9;
+  border: 1px solid var(--cv-border-light);
+  padding: 3px 8px;
+  border-radius: 3px;
 }

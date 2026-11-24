@@ -31,10 +31,13 @@ class StateStore {
     if (this.autoSaveTimer) clearTimeout(this.autoSaveTimer);
     this.autoSaveTimer = setTimeout(() => {
       storage.saveData(this.data);
+      const activeId = storage.getActiveProfileId();
+      storage.saveCurrentProfileData(activeId, this.data);
     }, 400);
   }
 
   updatePersonal(field, value) {
+    if (!this.data.personal) this.data.personal = {};
     this.data.personal[field] = value;
     this.notify('personal');
   }
@@ -45,6 +48,7 @@ class StateStore {
   }
 
   updateSetting(field, value) {
+    if (!this.data.settings) this.data.settings = {};
     this.data.settings[field] = value;
     this.notify('settings');
   }
@@ -78,16 +82,55 @@ class StateStore {
     }
   }
 
-  reorderList(listKey, fromIndex, toIndex) {
-    if (!this.data[listKey] || fromIndex < 0 || toIndex < 0) return;
+  moveListItem(listKey, id, direction) {
+    if (!Array.isArray(this.data[listKey])) return;
+    const index = this.data[listKey].findIndex(i => i.id === id);
+    if (index === -1) return;
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= this.data[listKey].length) return;
+
     const items = [...this.data[listKey]];
-    const [moved] = items.splice(fromIndex, 1);
-    items.splice(toIndex, 0, moved);
+    const [moved] = items.splice(index, 1);
+    items.splice(targetIndex, 0, moved);
     this.data[listKey] = items;
     this.notify(listKey);
   }
 
-  // Load new state
+  // Profile Completion Percentage Calculator (0% - 100%)
+  calculateCompletionRate() {
+    let score = 0;
+    const d = this.data;
+
+    // Personal info (max 30 pts)
+    if (d.personal?.fullName?.trim()) score += 8;
+    if (d.personal?.jobTitle?.trim()) score += 6;
+    if (d.personal?.email?.trim()) score += 6;
+    if (d.personal?.phone?.trim()) score += 5;
+    if (d.personal?.location?.trim()) score += 5;
+
+    // Summary (max 15 pts)
+    if (d.summary?.trim() && d.summary.length > 30) score += 15;
+    else if (d.summary?.trim()) score += 8;
+
+    // Experience (max 25 pts)
+    if (d.experience?.length >= 2) score += 25;
+    else if (d.experience?.length === 1) score += 15;
+
+    // Education (max 15 pts)
+    if (d.education?.length >= 1) score += 15;
+
+    // Skills (max 10 pts)
+    if (d.skills?.length >= 4) score += 10;
+    else if (d.skills?.length >= 1) score += 5;
+
+    // Bonus items (Projects, Certifications, Awards, etc: max 5 pts)
+    const hasBonus = (d.projects?.length || 0) + (d.certifications?.length || 0) + (d.awards?.length || 0);
+    if (hasBonus > 0) score += 5;
+
+    return Math.min(100, score);
+  }
+
+  // Load new state completely
   setState(newData) {
     this.data = JSON.parse(JSON.stringify(newData));
     storage.saveData(this.data);

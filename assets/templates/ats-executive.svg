@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="100%" height="100%">
+  <rect width="210" height="297" fill="#ffffff" />
+  <rect x="20" y="18" width="170" height="1" fill="#0f172a" />
+  <rect x="55" y="24" width="100" height="8" rx="1" fill="#0f172a" />
+  <rect x="70" y="35" width="70" height="4" rx="1" fill="#475569" />
+  <rect x="40" y="42" width="130" height="2" rx="1" fill="#94a3b8" />
+  <rect x="20" y="48" width="170" height="1" fill="#0f172a" />
+
+  <!-- Section with bar -->
+  <rect x="20" y="56" width="170" height="6" fill="#f1f5f9" />
+  <rect x="20" y="56" width="3" height="6" fill="#0f172a" />
+  <rect x="26" y="58" width="80" height="2.5" rx="1" fill="#0f172a" />
+  <rect x="20" y="66" width="170" height="2" rx="1" fill="#64748b" />
+
+  <!-- Competencies 3 col -->
+  <rect x="20" y="76" width="170" height="6" fill="#f1f5f9" />
+  <rect x="20" y="76" width="3" height="6" fill="#0f172a" />
+  <rect x="26" y="78" width="85" height="2.5" rx="1" fill="#0f172a" />
+  <rect x="20" y="86" width="50" height="4" rx="1" fill="#e2e8f0" />
+  <rect x="80" y="86" width="50" height="4" rx="1" fill="#e2e8f0" />
+  <rect x="140" y="86" width="50" height="4" rx="1" fill="#e2e8f0" />
+
+  <!-- Experience -->
+  <rect x="20" y="100" width="170" height="6" fill="#f1f5f9" />
+  <rect x="20" y="100" width="3" height="6" fill="#0f172a" />
+  <rect x="26" y="102" width="75" height="2.5" rx="1" fill="#0f172a" />
+  <rect x="20" y="110" width="90" height="3" rx="1" fill="#1e293b" />
+  <rect x="150" y="110" width="40" height="2.5" rx="1" fill="#64748b" />
+  <rect x="20" y="116" width="160" height="2" rx="1" fill="#94a3b8" />
+</svg>
