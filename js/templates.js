@@ -13,6 +13,15 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+function safeUrl(url) {
+  if (!url) return '#';
+  const str = String(url).trim();
+  if (/^(javascript|vbscript|data):/i.test(str)) {
+    return '#';
+  }
+  return escapeHtml(str);
+}
+
 function formatDate(dateStr) {
   if (!dateStr) return '';
   if (dateStr.length === 4) return dateStr; // Just year
@@ -60,8 +69,8 @@ export const templates = {
             ${personal.email ? `<span>${escapeHtml(personal.email)}</span>` : ''}
             ${personal.phone ? `<span>• ${escapeHtml(personal.phone)}</span>` : ''}
             ${personal.location ? `<span>• ${escapeHtml(personal.location)}</span>` : ''}
-            ${personal.linkedin ? `<span>• <a href="${escapeHtml(personal.linkedin)}" target="_blank">${escapeHtml(personal.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</a></span>` : ''}
-            ${personal.github ? `<span>• <a href="${escapeHtml(personal.github)}" target="_blank">${escapeHtml(personal.github.replace(/^https?:\/\/(www\.)?/, ''))}</a></span>` : ''}
+            ${personal.linkedin ? `<span>• <a href="${safeUrl(personal.linkedin)}" target="_blank">${escapeHtml(personal.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</a></span>` : ''}
+            ${personal.github ? `<span>• <a href="${safeUrl(personal.github)}" target="_blank">${escapeHtml(personal.github.replace(/^https?:\/\/(www\.)?/, ''))}</a></span>` : ''}
           </div>
         </header>
 
@@ -552,7 +561,7 @@ export const templates = {
               ${personal.email ? `<li><i data-lucide="mail"></i><span>${escapeHtml(personal.email)}</span></li>` : ''}
               ${personal.phone ? `<li><i data-lucide="phone"></i><span>${escapeHtml(personal.phone)}</span></li>` : ''}
               ${personal.location ? `<li><i data-lucide="map-pin"></i><span>${escapeHtml(personal.location)}</span></li>` : ''}
-              ${personal.linkedin ? `<li><i data-lucide="linkedin"></i><a href="${escapeHtml(personal.linkedin)}" target="_blank">LinkedIn</a></li>` : ''}
+              ${personal.linkedin ? `<li><i data-lucide="linkedin"></i><a href="${safeUrl(personal.linkedin)}" target="_blank">LinkedIn</a></li>` : ''}
             </ul>
           </div>
 
@@ -915,7 +924,7 @@ export const templates = {
                 <div class="studio-proj-card">
                   <div class="studio-proj-top">
                     <h4>${escapeHtml(proj.name)}</h4>
-                    ${proj.projectUrl ? `<a href="${escapeHtml(proj.projectUrl)}" target="_blank"><i data-lucide="external-link"></i></a>` : ''}
+                    ${proj.projectUrl ? `<a href="${safeUrl(proj.projectUrl)}" target="_blank"><i data-lucide="external-link"></i></a>` : ''}
                   </div>
                   <p>${escapeHtml(proj.description || '')}</p>
                   ${proj.technologies ? `<div class="studio-tags">${proj.technologies.split(',').map(t => `<span>${escapeHtml(t.trim())}</span>`).join('')}</div>` : ''}
@@ -971,7 +980,7 @@ export const templates = {
             <div class="tech-contact-row">
               ${personal.email ? `<span><i data-lucide="mail"></i>${escapeHtml(personal.email)}</span>` : ''}
               ${personal.location ? `<span><i data-lucide="map-pin"></i>${escapeHtml(personal.location)}</span>` : ''}
-              ${personal.github ? `<span><i data-lucide="github"></i><a href="${escapeHtml(personal.github)}" target="_blank">${escapeHtml(personal.github.replace(/^https?:\/\/(www\.)?/, ''))}</a></span>` : ''}
+              ${personal.github ? `<span><i data-lucide="github"></i><a href="${safeUrl(personal.github)}" target="_blank">${escapeHtml(personal.github.replace(/^https?:\/\/(www\.)?/, ''))}</a></span>` : ''}
               ${personal.website ? `<span><i data-lucide="globe"></i>${escapeHtml(personal.website)}</span>` : ''}
             </div>
           </div>
@@ -1020,8 +1029,8 @@ export const templates = {
                   <div class="proj-head">
                     <strong>${escapeHtml(proj.name)}</strong>
                     <div class="proj-links">
-                      ${proj.projectUrl ? `<a href="${escapeHtml(proj.projectUrl)}" target="_blank"><i data-lucide="external-link"></i></a>` : ''}
-                      ${proj.githubUrl ? `<a href="${escapeHtml(proj.githubUrl)}" target="_blank"><i data-lucide="github"></i></a>` : ''}
+                      ${proj.projectUrl ? `<a href="${safeUrl(proj.projectUrl)}" target="_blank"><i data-lucide="external-link"></i></a>` : ''}
+                      ${proj.githubUrl ? `<a href="${safeUrl(proj.githubUrl)}" target="_blank"><i data-lucide="github"></i></a>` : ''}
                     </div>
                   </div>
                   <p>${escapeHtml(proj.description || '')}</p>
@@ -1061,7 +1070,7 @@ export const templates = {
             ${personal.email ? `<div>${escapeHtml(personal.email)}</div>` : ''}
             ${personal.phone ? `<div>${escapeHtml(personal.phone)}</div>` : ''}
             ${personal.location ? `<div>${escapeHtml(personal.location)}</div>` : ''}
-            ${personal.linkedin ? `<div><a href="${escapeHtml(personal.linkedin)}" target="_blank">LinkedIn</a></div>` : ''}
+            ${personal.linkedin ? `<div><a href="${safeUrl(personal.linkedin)}" target="_blank">LinkedIn</a></div>` : ''}
           </div>
 
           ${skills?.length > 0 ? `
@@ -1197,7 +1206,7 @@ export const templates = {
               ${publications.map(pub => `
                 <li>
                   "${escapeHtml(pub.title)}", <em>${escapeHtml(pub.publisher)}</em>, ${escapeHtml(pub.date)}.
-                  ${pub.url ? `<a href="${escapeHtml(pub.url)}" target="_blank">[DOI / Link]</a>` : ''}
+                  ${pub.url ? `<a href="${safeUrl(pub.url)}" target="_blank">[DOI / Link]</a>` : ''}
                 </li>
               `).join('')}
             </ol>

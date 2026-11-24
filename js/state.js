@@ -130,9 +130,9 @@ class StateStore {
     return Math.min(100, score);
   }
 
-  // Load new state completely
+  // Load new state completely with sanitization
   setState(newData) {
-    this.data = JSON.parse(JSON.stringify(newData));
+    this.data = storage.sanitizeData(JSON.parse(JSON.stringify(newData)));
     storage.saveData(this.data);
     this.notify('all');
   }

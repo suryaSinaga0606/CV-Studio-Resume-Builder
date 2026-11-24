@@ -95,6 +95,11 @@ export const formController = {
         const file = e.target.files[0];
         if (!file) return;
 
+        if (!file.type.startsWith('image/')) {
+          alert('Format file tidak didukung. Harap pilih file gambar (JPEG, PNG, WebP).');
+          return;
+        }
+
         if (file.size > 2 * 1024 * 1024) {
           alert('Ukuran foto maksimal 2MB.');
           return;

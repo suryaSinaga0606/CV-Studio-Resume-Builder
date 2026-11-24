@@ -18,3 +18,7 @@ yarn-error.log*
 # Netlify
 .netlify/
 
+# Local Audit Runs & Test Artifacts
+audit_run/
+
+
