@@ -619,6 +619,13 @@
 
 /* A4 Sheet Dimensions */
 .cv-sheet-container {
+  --cv-accent: #1e3a8a;
+  --cv-accent-soft: rgba(30, 58, 138, 0.12);
+  --cv-accent-medium: rgba(30, 58, 138, 0.28);
+  --cv-text: #0f172a;
+  --cv-text-light: #475569;
+  --cv-border: #cbd5e1;
+  --cv-border-light: #e2e8f0;
   width: 794px;
   min-height: 1123px;
   background-color: #ffffff;
@@ -684,6 +691,26 @@
 .color-palette-btn.active {
   box-shadow: 0 0 0 2px var(--brand-primary);
   transform: scale(1.1);
+}
+
+.color-custom-btn {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(#ef4444, #f59e0b, #10b981, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+}
+
+.color-custom-btn input[type="color"] {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  cursor: pointer;
 }
 
 /* Modals */

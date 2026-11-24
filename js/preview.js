@@ -3,6 +3,7 @@
  */
 import { store } from './state.js';
 import { templates } from './templates.js';
+import { FONT_OPTIONS } from './config.js';
 
 class PreviewManager {
   constructor() {
@@ -52,19 +53,24 @@ class PreviewManager {
   applyStyles(settings) {
     if (!this.sheetElement) return;
 
-    // Set accent color
-    const accent = settings.accentColor || '#4f46e5';
+    // 1. Accent color
+    const accent = settings.accentColor || '#1e3a8a';
     this.sheetElement.style.setProperty('--cv-accent', accent);
-    
-    // Calculate light tint for backgrounds
-    this.sheetElement.style.setProperty('--cv-accent-soft', `${accent}15`);
-    this.sheetElement.style.setProperty('--cv-accent-medium', `${accent}35`);
+    this.sheetElement.style.setProperty('--cv-accent-soft', `${accent}18`);
+    this.sheetElement.style.setProperty('--cv-accent-medium', `${accent}38`);
 
-    // Set Font Family
+    // 2. Font family
     const font = settings.fontFamily || 'Inter';
-    this.sheetElement.style.fontFamily = `'${font}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+    const fontObj = FONT_OPTIONS.find(f => f.id === font);
+    const fontVal = fontObj ? fontObj.fontFamily : `'${font}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
 
-    // Set Font Size multiplier
+    this.sheetElement.style.fontFamily = fontVal;
+    this.sheetElement.style.setProperty('--cv-font-family', fontVal);
+    this.sheetElement.style.setProperty('--font-sans', fontVal);
+    this.sheetElement.style.setProperty('--font-heading', fontVal);
+    this.sheetElement.style.setProperty('--font-serif', fontVal);
+
+    // 3. Font Size multiplier
     const fontSizeMap = {
       small: '13px',
       medium: '14.5px',
@@ -72,7 +78,7 @@ class PreviewManager {
     };
     this.sheetElement.style.fontSize = fontSizeMap[settings.fontSize] || '14.5px';
 
-    // Set Spacing
+    // 4. Spacing
     const spacingMap = {
       compact: '0.85',
       normal: '1',
@@ -84,12 +90,32 @@ class PreviewManager {
   render() {
     if (!this.sheetElement) return;
     const state = store.getState();
-    const templateName = state.settings?.template || 'modern';
+    const templateName = state.settings?.template || 'ats-classic';
 
+    const renderer = templates[templateName] || templates['corp-elite'] || templates['ats-classic'];
+    if (typeof renderer === 'function') {
+      this.sheetElement.innerHTML = renderer(state);
+    }
+
+    // Apply styles to sheet container and inner template
     this.applyStyles(state.settings || {});
 
-    const renderer = templates[templateName] || templates.modern;
-    this.sheetElement.innerHTML = renderer(state);
+    const innerTmpl = this.sheetElement.querySelector('.cv-template');
+    if (innerTmpl) {
+      const accent = state.settings?.accentColor || '#1e3a8a';
+      const font = state.settings?.fontFamily || 'Inter';
+      const fontObj = FONT_OPTIONS.find(f => f.id === font);
+      const fontVal = fontObj ? fontObj.fontFamily : `'${font}', -apple-system, sans-serif`;
+
+      innerTmpl.style.setProperty('--cv-accent', accent);
+      innerTmpl.style.setProperty('--cv-accent-soft', `${accent}18`);
+      innerTmpl.style.setProperty('--cv-accent-medium', `${accent}38`);
+      innerTmpl.style.setProperty('--cv-font-family', fontVal);
+      innerTmpl.style.setProperty('--font-sans', fontVal);
+      innerTmpl.style.setProperty('--font-heading', fontVal);
+      innerTmpl.style.setProperty('--font-serif', fontVal);
+      innerTmpl.style.fontFamily = fontVal;
+    }
 
     // Refresh Lucide icons inside preview
     if (window.lucide && typeof window.lucide.createIcons === 'function') {

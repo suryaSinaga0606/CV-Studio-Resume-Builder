@@ -31,6 +31,8 @@ export const formController = {
       this.updateCompletionIndicator();
       if (source === 'all') {
         this.populateAllFields();
+      } else if (source === 'settings') {
+        this.renderCustomizerSettings();
       }
     });
   },
@@ -812,20 +814,31 @@ export const formController = {
     // 1. Color Palettes
     const colorContainer = document.getElementById('palette-picker-container');
     if (colorContainer) {
+      const isPresetActive = COLOR_PALETTES.some(p => p.value === settings.accentColor);
       colorContainer.innerHTML = COLOR_PALETTES.map(p => `
         <button type="button" class="color-palette-btn ${settings.accentColor === p.value ? 'active' : ''}" 
           style="background-color: ${p.value}" 
           title="${p.name}" 
           data-color="${p.value}">
         </button>
-      `).join('');
+      `).join('') + `
+        <label class="color-palette-btn color-custom-btn ${!isPresetActive && settings.accentColor ? 'active' : ''}" title="Warna Kustom">
+          <input type="color" id="custom-accent-color" value="${settings.accentColor || '#1e3a8a'}" />
+        </label>
+      `;
 
-      colorContainer.querySelectorAll('.color-palette-btn').forEach(btn => {
+      colorContainer.querySelectorAll('.color-palette-btn[data-color]').forEach(btn => {
         btn.onclick = () => {
           store.updateSetting('accentColor', btn.dataset.color);
-          this.renderCustomizerSettings();
         };
       });
+
+      const customInput = document.getElementById('custom-accent-color');
+      if (customInput) {
+        customInput.oninput = (e) => {
+          store.updateSetting('accentColor', e.target.value);
+        };
+      }
     }
 
     // 2. Font Selector
