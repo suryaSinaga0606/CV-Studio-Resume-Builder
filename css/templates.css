@@ -1606,10 +1606,11 @@
   padding-bottom: 3px;
   margin-bottom: 10px;
 }
-  color: #0f172a;
-  border-bottom: 1px solid #0f172a;
-  padding-bottom: 3px;
-  margin-bottom: 10px;
+
+color: #0f172a;
+border-bottom: 1px solid #0f172a;
+padding-bottom: 3px;
+margin-bottom: 10px;
 }
 
 .tmpl-spec-academic .acad-p {
@@ -1962,28 +1963,78 @@
   box-sizing: border-box;
 }
 
-.ats-entry, .ats-entry-row, .ats-mod-item, .ats-exec-item, .ats-grad-item,
-.elite-entry, .biz-entry, .modcorp-item, .senior-item,
-.edit-entry, .studio-item, .tech-card, .contemp-entry,
-.acad-entry, .eng-entry, .intl-entry, .entry-card-item,
-.ats-section-title, .ats-mod-sec-title, .ats-exec-heading, .ats-grad-sec-title,
-.elite-sec-title, .biz-sec-title, .modcorp-sec-title, .senior-sec-title,
-.edit-sec-title, .studio-sec-title, .tech-sec-title, .contemp-sec-title,
-.acad-sec-title, .eng-sec-bar, .intl-sec-title, .entry-sec-title,
-.section-title, .cv-section, .entry-item, .dynamic-card,
-.studio-proj-card, .tech-proj-box, .eng-proj-card, .acad-entry,
-.ats-bullet-list, .elite-bullet-list, .studio-list, .acad-ordered-list,
-.acad-bullet-list, .contemp-skill-item, .intl-lang-row, .eng-matrix {
+.ats-entry,
+.ats-entry-row,
+.ats-mod-item,
+.ats-exec-item,
+.ats-grad-item,
+.elite-entry,
+.biz-entry,
+.modcorp-item,
+.senior-item,
+.edit-entry,
+.studio-item,
+.tech-card,
+.contemp-entry,
+.acad-entry,
+.eng-entry,
+.intl-entry,
+.entry-card-item,
+.ats-section-title,
+.ats-mod-sec-title,
+.ats-exec-heading,
+.ats-grad-sec-title,
+.elite-sec-title,
+.biz-sec-title,
+.modcorp-sec-title,
+.senior-sec-title,
+.edit-sec-title,
+.studio-sec-title,
+.tech-sec-title,
+.contemp-sec-title,
+.acad-sec-title,
+.eng-sec-bar,
+.intl-sec-title,
+.entry-sec-title,
+.section-title,
+.cv-section,
+.entry-item,
+.dynamic-card,
+.studio-proj-card,
+.tech-proj-box,
+.eng-proj-card,
+.acad-entry,
+.ats-bullet-list,
+.elite-bullet-list,
+.studio-list,
+.acad-ordered-list,
+.acad-bullet-list,
+.contemp-skill-item,
+.intl-lang-row,
+.eng-matrix {
   page-break-inside: avoid !important;
   break-inside: avoid !important;
 }
 
 /* Headings should avoid orphan page breaks at the bottom of a page */
-.ats-section-title, .ats-mod-sec-title, .ats-exec-heading, .ats-grad-sec-title,
-.elite-sec-title, .biz-sec-title, .modcorp-sec-title, .senior-sec-title,
-.edit-sec-title, .studio-sec-title, .tech-sec-title, .contemp-sec-title,
-.acad-sec-title, .eng-sec-bar, .intl-sec-title, .entry-sec-title,
-.cv-section h2, .cv-section h3 {
+.ats-section-title,
+.ats-mod-sec-title,
+.ats-exec-heading,
+.ats-grad-sec-title,
+.elite-sec-title,
+.biz-sec-title,
+.modcorp-sec-title,
+.senior-sec-title,
+.edit-sec-title,
+.studio-sec-title,
+.tech-sec-title,
+.contemp-sec-title,
+.acad-sec-title,
+.eng-sec-bar,
+.intl-sec-title,
+.entry-sec-title,
+.cv-section h2,
+.cv-section h3 {
   page-break-after: avoid !important;
   break-after: avoid !important;
 }
@@ -1993,4 +2044,3 @@
   box-shadow: none !important;
   border-radius: 0 !important;
 }
-
