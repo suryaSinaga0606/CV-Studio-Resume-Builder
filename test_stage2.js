@@ -46,10 +46,20 @@ requiredFiles.forEach(file => {
 });
 
 // 2. Load configurations and templates
-import { TEMPLATES } from './js/config.js';
-import { templates } from './js/templates.js';
+import { TEMPLATES, DENSITY_OPTIONS, CV_LABELS, EMPTY_CV_DATA } from './js/config.js';
+import { templates, formatRichText } from './js/templates.js';
 
 assert(TEMPLATES.length === 16, `Exactly 16 templates configured in config.js (found ${TEMPLATES.length})`);
+assert(DENSITY_OPTIONS.length === 3, 'DENSITY_OPTIONS has 3 density levels (compact, normal, relaxed)');
+assert(CV_LABELS.en && CV_LABELS.id, 'CV_LABELS dictionary contains both EN and ID translations');
+assert(EMPTY_CV_DATA.settings.language === 'id' && EMPTY_CV_DATA.settings.showPhoto === true && EMPTY_CV_DATA.settings.density === 'normal', 'EMPTY_CV_DATA includes language, showPhoto, and density defaults');
+
+// 2b. Test XSS-Safe Rich Text Formatter
+const xssInput = '• Pencapaian **45% lebih cepat** <script>alert(1)</script>\n- Item kedua dengan **bold**\nParagraf biasa **tebal** & <img src=x onerror=alert(1)>';
+const richHtml = formatRichText(xssInput);
+assert(!richHtml.includes('<script>') && !richHtml.includes('<img'), 'formatRichText strictly escapes HTML/XSS payloads');
+assert(richHtml.includes('<strong>45% lebih cepat</strong>') && richHtml.includes('<strong>bold</strong>'), 'formatRichText converts **...** into <strong>...</strong>');
+assert(richHtml.includes('<ul class="desc-list"><li>') && richHtml.includes('<p class="desc-text">'), 'formatRichText groups consecutive bullets into <ul><li> and paragraphs into <p>');
 
 // 3. Verify each template function exists & test rendering
 const mockData = {
@@ -165,6 +175,19 @@ TEMPLATES.forEach(tmpl => {
   // Render with empty data (robustness check)
   const emptyHtml = fn({ personal: {} });
   assert(typeof emptyHtml === 'string' && emptyHtml.length > 50, `Template ${tmpl.id} handles empty data gracefully without throwing`);
+
+  // Verify EN vs ID language switching
+  const enHtml = fn({ ...mockData, settings: { language: 'en', showPhoto: true } });
+  const idHtml = fn({ ...mockData, settings: { language: 'id', showPhoto: true } });
+  assert(enHtml !== idHtml, `Template ${tmpl.id} dynamically switches labels between EN and ID`);
+});
+
+// Verify Show Photo toggle on photo-supporting templates
+const photoTemplates = ['corp-elite', 'corp-business', 'creative-studio', 'creative-contemporary', 'spec-engineering', 'spec-international'];
+photoTemplates.forEach(id => {
+  const withPhoto = templates[id]({ ...mockData, settings: { showPhoto: true } });
+  const withoutPhoto = templates[id]({ ...mockData, settings: { showPhoto: false } });
+  assert(withPhoto.includes('<img ') && !withoutPhoto.includes('<img '), `Template ${id} respects showPhoto toggle without mutating personal.photo`);
 });
 
 // 4. Test ATS Linear Extraction Order on ATS Templates

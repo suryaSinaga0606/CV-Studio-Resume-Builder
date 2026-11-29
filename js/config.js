@@ -21,6 +21,158 @@ export const FONT_OPTIONS = [
   { id: 'Roboto', name: 'Roboto (Standard Corporate Sans)', fontFamily: "'Roboto', sans-serif" }
 ];
 
+export const DENSITY_OPTIONS = [
+  { id: 'compact', name: 'Compact (Padat)', fontScale: '0.92', spacingScale: '0.82', fontSize: '13.2px' },
+  { id: 'normal', name: 'Normal (Standar)', fontScale: '1', spacingScale: '1', fontSize: '14.5px' },
+  { id: 'relaxed', name: 'Relaxed (Lega)', fontScale: '1.06', spacingScale: '1.15', fontSize: '15.4px' }
+];
+
+export const CV_LABELS = {
+  en: {
+    fullNamePlaceholder: 'Full Name',
+    jobTitlePlaceholder: 'Professional Title',
+    present: 'Present',
+    inField: 'in',
+    gpa: 'GPA',
+    techStack: 'Technologies',
+    contact: 'CONTACT',
+    summary: 'PROFESSIONAL SUMMARY',
+    executiveSummary: 'EXECUTIVE LEADERSHIP PROFILE',
+    careerObjective: 'CAREER OBJECTIVE',
+    researchStatement: 'RESEARCH STATEMENT & INTERESTS',
+    technicalProfile: 'TECHNICAL PROFILE & CORE FOCUS',
+    aboutMe: 'ABOUT ME',
+    overview: 'OVERVIEW',
+    profile: 'PROFILE',
+    experience: 'WORK EXPERIENCE',
+    executiveExperience: 'EXECUTIVE EXPERIENCE & CAREER TRAJECTORY',
+    internshipExperience: 'INTERNSHIP & WORK EXPERIENCE',
+    academicAppointments: 'ACADEMIC & TEACHING APPOINTMENTS',
+    engineeringExperience: 'ENGINEERING & PRODUCTION EXPERIENCE',
+    occupationalExperience: 'OCCUPATIONAL EXPERIENCE',
+    workHistory: 'WORK HISTORY',
+    education: 'EDUCATION',
+    educationCredentials: 'EDUCATION & CREDENTIALS',
+    educationAcademic: 'EDUCATION & ACADEMIC BACKGROUND',
+    educationTraining: 'EDUCATION & TRAINING',
+    academicDegrees: 'ACADEMIC DEGREES',
+    skills: 'TECHNICAL & PROFESSIONAL SKILLS',
+    coreCompetencies: 'CORE COMPETENCIES & EXPERTISE',
+    coreSkills: 'CORE SKILLS',
+    skillsMatrix: 'ENGINEERING SKILLS MATRIX',
+    digitalSkills: 'DIGITAL & TECHNICAL SKILLS',
+    toolboxSkills: 'TOOLBOX & SKILLS',
+    techStackCaps: 'TECH STACK & CAPABILITIES',
+    projects: 'KEY PROJECTS',
+    academicProjects: 'ACADEMIC & CAPSTONE PROJECTS',
+    featuredWorks: 'FEATURED WORKS',
+    featuredRepos: 'FEATURED REPOSITORIES & PROJECTS',
+    engineeringProjects: 'KEY ENGINEERING PROJECTS & ARCHITECTURES',
+    certifications: 'CERTIFICATIONS',
+    certificationsAwards: 'CERTIFICATIONS & AWARDS',
+    awards: 'HONORS & AWARDS',
+    leadershipAwards: 'HONORS & LEADERSHIP AWARDS',
+    honorsFellowships: 'HONORS, AWARDS & FELLOWSHIPS',
+    languages: 'LANGUAGES',
+    languageCompetences: 'LANGUAGE COMPETENCES',
+    organizations: 'ORGANIZATIONS & LEADERSHIP',
+    campusOrganizations: 'CAMPUS ORGANIZATIONS & LEADERSHIP',
+    volunteering: 'VOLUNTEER EXPERIENCE',
+    publications: 'PEER-REVIEWED PUBLICATIONS',
+    references: 'PROFESSIONAL REFERENCES',
+    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    skillLevels: {
+      'Expert': 'Expert',
+      'Advanced': 'Advanced',
+      'Intermediate': 'Intermediate',
+      'Beginner': 'Beginner',
+      'Ahli': 'Expert',
+      'Mahir': 'Advanced',
+      'Menengah': 'Intermediate',
+      'Pemula': 'Beginner'
+    },
+    langLevels: {
+      'Native / Bilingual': 'Native / Bilingual',
+      'Native': 'Native',
+      'Professional': 'Professional Working',
+      'Fluent': 'Fluent',
+      'Intermediate': 'Intermediate',
+      'Elementary': 'Elementary',
+      'Bahasa Ibu': 'Native',
+      'Fasih': 'Fluent',
+      'Aktif': 'Professional'
+    }
+  },
+  id: {
+    fullNamePlaceholder: 'Nama Lengkap',
+    jobTitlePlaceholder: 'Profesi / Posisi',
+    present: 'Sekarang',
+    inField: '—',
+    gpa: 'IPK',
+    techStack: 'Teknologi',
+    contact: 'KONTAK',
+    summary: 'RINGKASAN PROFESIONAL',
+    executiveSummary: 'PROFIL KEPEMIMPINAN EKSEKUTIF',
+    careerObjective: 'TUJUAN KARIER',
+    researchStatement: 'PERNYATAAN & MINAT RISET',
+    technicalProfile: 'PROFIL TEKNIS & FOKUS UTAMA',
+    aboutMe: 'TENTANG SAYA',
+    overview: 'RINGKASAN PROFIL',
+    profile: 'PROFIL',
+    experience: 'PENGALAMAN KERJA',
+    executiveExperience: 'PENGALAMAN EKSEKUTIF & REKAM JEJAK',
+    internshipExperience: 'PENGALAMAN MAGANG & KERJA',
+    academicAppointments: 'PENGALAMAN AKADEMIK & PENGAJARAN',
+    engineeringExperience: 'PENGALAMAN ENGINEERING & PRODUKSI',
+    occupationalExperience: 'RIWAYAT PEKERJAAN PROFESIONAL',
+    workHistory: 'RIWAYAT KERJA',
+    education: 'PENDIDIKAN',
+    educationCredentials: 'PENDIDIKAN & KUALIFIKASI',
+    educationAcademic: 'PENDIDIKAN & LATAR BELAKANG AKADEMIK',
+    educationTraining: 'PENDIDIKAN & PELATIHAN',
+    academicDegrees: 'GELAR AKADEMIK',
+    skills: 'KEAHLIAN TEKNIS & PROFESIONAL',
+    coreCompetencies: 'KOMPETENSI INTI & KEAHLIAN',
+    coreSkills: 'KEAHLIAN UTAMA',
+    skillsMatrix: 'MATRIKS KEAHLIAN TEKNIK',
+    digitalSkills: 'KEAHLIAN DIGITAL & TEKNIS',
+    toolboxSkills: 'PERANGKAT & KEAHLIAN',
+    techStackCaps: 'TECH STACK & KOMPETENSI',
+    projects: 'PROYEK UNGGULAN',
+    academicProjects: 'PROYEK AKADEMIK & TUGAS AKHIR',
+    featuredWorks: 'KARYA & PORTOFOLIO UNGGULAN',
+    featuredRepos: 'REPOSITORI & PROYEK UNGGULAN',
+    engineeringProjects: 'PROYEK REKAYASA & ARSITEKTUR SISTEM',
+    certifications: 'SERTIFIKASI',
+    certificationsAwards: 'SERTIFIKASI & PENGHARGAAN',
+    awards: 'PENGHARGAAN & PRESTASI',
+    leadershipAwards: 'PENGHARGAAN & KEPEMIMPINAN',
+    honorsFellowships: 'PENGHARGAAN, HIBAH & BEASISWA',
+    languages: 'BAHASA',
+    languageCompetences: 'KEMAHIRAN BAHASA',
+    organizations: 'PENGALAMAN ORGANISASI',
+    campusOrganizations: 'ORGANISASI & KEPEMIMPINAN',
+    volunteering: 'KEGIATAN SUKARELAWAN',
+    publications: 'PUBLIKASI ILMIAH',
+    references: 'REFERENSI PROFESIONAL',
+    months: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+    skillLevels: {
+      'Expert': 'Ahli (Expert)',
+      'Advanced': 'Mahir (Advanced)',
+      'Intermediate': 'Menengah',
+      'Beginner': 'Pemula'
+    },
+    langLevels: {
+      'Native / Bilingual': 'Bahasa Ibu / Bilingual',
+      'Native': 'Bahasa Ibu',
+      'Professional': 'Profesional Aktif',
+      'Fluent': 'Fasih',
+      'Intermediate': 'Menengah',
+      'Elementary': 'Dasar'
+    }
+  }
+};
+
 export const TEMPLATE_CATEGORIES = [
   { id: 'all', name: 'Semua Template' },
   { id: 'ats', name: 'ATS-Friendly' },
@@ -213,7 +365,10 @@ export const EMPTY_CV_DATA = {
     accentColor: '#1e3a8a',
     fontFamily: 'Inter',
     fontSize: 'medium',
-    spacing: 'normal'
+    spacing: 'normal',
+    density: 'normal',
+    language: 'id',
+    showPhoto: true
   }
 };
 
@@ -372,6 +527,9 @@ export const DEMO_CV_DATA = {
     accentColor: '#1e3a8a',
     fontFamily: 'Inter',
     fontSize: 'medium',
-    spacing: 'normal'
+    spacing: 'normal',
+    density: 'normal',
+    language: 'id',
+    showPhoto: true
   }
 };

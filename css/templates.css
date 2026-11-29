@@ -9,6 +9,8 @@
   --cv-text-light: #475569;
   --cv-border: #cbd5e1;
   --cv-border-light: #e2e8f0;
+  --cv-font-scale: 1;
+  --cv-spacing-scale: 1;
 
   font-family: inherit;
   width: 100%;
@@ -16,7 +18,7 @@
   box-sizing: border-box;
   background-color: #ffffff;
   color: var(--cv-text);
-  line-height: 1.5;
+  line-height: calc(1.48 * var(--cv-spacing-scale, 1));
   position: relative;
   word-wrap: break-word;
 }
@@ -42,23 +44,120 @@
 }
 
 .desc-list {
-  margin: 4px 0 0 16px;
+  margin: calc(3px * var(--cv-spacing-scale, 1)) 0 calc(3px * var(--cv-spacing-scale, 1)) 16px;
   padding: 0;
   list-style-type: disc;
 }
 
 .desc-list li {
-  margin-bottom: 3px;
-  font-size: 0.885em;
+  margin-bottom: calc(2.5px * var(--cv-spacing-scale, 1));
+  font-size: calc(0.885rem * var(--cv-font-scale, 1));
   color: var(--cv-text);
-  line-height: 1.45;
+  line-height: calc(1.42 * var(--cv-spacing-scale, 1));
 }
 
 .desc-text {
-  font-size: 0.885em;
+  font-size: calc(0.885rem * var(--cv-font-scale, 1));
   color: var(--cv-text);
-  line-height: 1.45;
-  margin-top: 3px;
+  line-height: calc(1.45 * var(--cv-spacing-scale, 1));
+  margin-top: calc(2.5px * var(--cv-spacing-scale, 1));
+  margin-bottom: calc(2.5px * var(--cv-spacing-scale, 1));
+}
+
+/* =========================================================================
+   DENSITY CONTROL OVERRIDES (COMPACT / NORMAL / RELAXED)
+   ========================================================================= */
+.cv-template[data-density="compact"] {
+  line-height: 1.35;
+}
+
+.cv-template[data-density="compact"].tmpl-ats-classic,
+.cv-template[data-density="compact"].tmpl-ats-modern,
+.cv-template[data-density="compact"].tmpl-ats-executive,
+.cv-template[data-density="compact"].tmpl-ats-graduate,
+.cv-template[data-density="compact"].tmpl-corp-modern,
+.cv-template[data-density="compact"].tmpl-corp-senior,
+.cv-template[data-density="compact"].tmpl-creative-editorial,
+.cv-template[data-density="compact"].tmpl-creative-studio,
+.cv-template[data-density="compact"].tmpl-creative-tech,
+.cv-template[data-density="compact"].tmpl-spec-academic,
+.cv-template[data-density="compact"].tmpl-spec-engineering,
+.cv-template[data-density="compact"].tmpl-spec-international,
+.cv-template[data-density="compact"].tmpl-spec-entry,
+.cv-template[data-density="compact"] .elite-body,
+.cv-template[data-density="compact"] .biz-main,
+.cv-template[data-density="compact"] .contemp-main {
+  padding-top: 26px !important;
+  padding-bottom: 26px !important;
+}
+
+.cv-template[data-density="compact"] section,
+.cv-template[data-density="compact"] .ats-section,
+.cv-template[data-density="compact"] .ats-mod-section,
+.cv-template[data-density="compact"] .ats-exec-sec,
+.cv-template[data-density="compact"] .ats-grad-sec,
+.cv-template[data-density="compact"] .elite-sec,
+.cv-template[data-density="compact"] .biz-sec,
+.cv-template[data-density="compact"] .modcorp-sec,
+.cv-template[data-density="compact"] .senior-sec,
+.cv-template[data-density="compact"] .edit-sec,
+.cv-template[data-density="compact"] .studio-sec,
+.cv-template[data-density="compact"] .tech-sec,
+.cv-template[data-density="compact"] .contemp-sec,
+.cv-template[data-density="compact"] .acad-sec,
+.cv-template[data-density="compact"] .eng-sec,
+.cv-template[data-density="compact"] .intl-sec,
+.cv-template[data-density="compact"] .entry-sec {
+  margin-bottom: 11px !important;
+}
+
+.cv-template[data-density="compact"] .ats-entries,
+.cv-template[data-density="compact"] .elite-entries,
+.cv-template[data-density="compact"] .studio-entries {
+  gap: 8px !important;
+}
+
+.cv-template[data-density="compact"] .ats-entry,
+.cv-template[data-density="compact"] .ats-mod-item,
+.cv-template[data-density="compact"] .ats-exec-item,
+.cv-template[data-density="compact"] .ats-grad-item,
+.cv-template[data-density="compact"] .elite-entry,
+.cv-template[data-density="compact"] .biz-entry,
+.cv-template[data-density="compact"] .modcorp-item,
+.cv-template[data-density="compact"] .senior-item,
+.cv-template[data-density="compact"] .edit-entry,
+.cv-template[data-density="compact"] .studio-item,
+.cv-template[data-density="compact"] .tech-card,
+.cv-template[data-density="compact"] .contemp-entry,
+.cv-template[data-density="compact"] .acad-entry,
+.cv-template[data-density="compact"] .eng-entry,
+.cv-template[data-density="compact"] .intl-entry,
+.cv-template[data-density="compact"] .entry-card-item {
+  margin-bottom: 7px !important;
+}
+
+.cv-template[data-density="relaxed"] {
+  line-height: 1.62;
+}
+
+.cv-template[data-density="relaxed"] section,
+.cv-template[data-density="relaxed"] .ats-section,
+.cv-template[data-density="relaxed"] .ats-mod-section,
+.cv-template[data-density="relaxed"] .ats-exec-sec,
+.cv-template[data-density="relaxed"] .ats-grad-sec,
+.cv-template[data-density="relaxed"] .elite-sec,
+.cv-template[data-density="relaxed"] .biz-sec,
+.cv-template[data-density="relaxed"] .modcorp-sec,
+.cv-template[data-density="relaxed"] .senior-sec,
+.cv-template[data-density="relaxed"] .edit-sec,
+.cv-template[data-density="relaxed"] .studio-sec,
+.cv-template[data-density="relaxed"] .tech-sec,
+.cv-template[data-density="relaxed"] .contemp-sec,
+.cv-template[data-density="relaxed"] .acad-sec,
+.cv-template[data-density="relaxed"] .eng-sec,
+.cv-template[data-density="relaxed"] .intl-sec,
+.cv-template[data-density="relaxed"] .entry-sec {
+  margin-bottom: 24px !important;
 }
 
 /* =========================================================================

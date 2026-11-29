@@ -1,9 +1,11 @@
 /**
  * CV Studio - 16 Professional Template HTML Renderers
  * Pure Semantic, High-Precision HTML for 16 Distinct Layouts Across 4 Categories
+ * Features: XSS-Safe Rich Text (**Bold** & Bullets), EN/ID Localization, Show Photo Toggle
  */
+import { CV_LABELS } from './config.js';
 
-function escapeHtml(str) {
+export function escapeHtml(str) {
   if (!str) return '';
   return String(str)
     .replace(/&/g, '&amp;')
@@ -13,7 +15,7 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-function safeUrl(url) {
+export function safeUrl(url) {
   if (!url) return '#';
   const str = String(url).trim();
   if (/^(javascript|vbscript|data):/i.test(str)) {
@@ -22,31 +24,127 @@ function safeUrl(url) {
   return escapeHtml(str);
 }
 
-function formatDate(dateStr) {
+/**
+ * Apply inline **Bold** after strict XSS escaping
+ */
+export function formatInlineRichText(text) {
+  if (!text) return '';
+  const escaped = escapeHtml(text);
+  return escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+/**
+ * XSS-Safe Rich Text Formatter:
+ * 1. Escapes all HTML entities via escapeHtml() FIRST.
+ * 2. Converts **text** into <strong>text</strong>.
+ * 3. Groups consecutive lines starting with "• ", "- ", or "* " into <ul class="desc-list"><li>...</li></ul>.
+ */
+export function formatRichText(text) {
+  if (!text) return '';
+  const rawLines = String(text).split('\n');
+  const blocks = [];
+  let currentList = [];
+
+  const flushList = () => {
+    if (currentList.length > 0) {
+      blocks.push(`<ul class="desc-list">${currentList.map(item => `<li>${item}</li>`).join('')}</ul>`);
+      currentList = [];
+    }
+  };
+
+  rawLines.forEach(rawLine => {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      flushList();
+      return;
+    }
+
+    const bulletMatch = trimmed.match(/^[•\-\*]\s*(.+)$/);
+    if (bulletMatch) {
+      const formattedItem = formatInlineRichText(bulletMatch[1].trim());
+      currentList.push(formattedItem);
+    } else {
+      flushList();
+      blocks.push(`<p class="desc-text">${formatInlineRichText(trimmed)}</p>`);
+    }
+  });
+
+  flushList();
+  return blocks.join('');
+}
+
+function renderDescription(desc) {
+  return formatRichText(desc);
+}
+
+function getTemplateContext(data) {
+  const langCode = data?.settings?.language === 'en' ? 'en' : 'id';
+  const L = CV_LABELS[langCode] || CV_LABELS.id;
+  const showPhoto = data?.settings?.showPhoto !== false;
+  const photoUrl = showPhoto && data?.personal?.photo ? data.personal.photo : '';
+  return { langCode, L, showPhoto, photoUrl };
+}
+
+function formatDate(dateStr, L) {
   if (!dateStr) return '';
   if (dateStr.length === 4) return dateStr; // Just year
   const parts = dateStr.split('-');
   if (parts.length >= 2) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const months = L?.months || ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     const monthIndex = parseInt(parts[1], 10) - 1;
     if (monthIndex >= 0 && monthIndex < 12) {
       return `${months[monthIndex]} ${parts[0]}`;
     }
   }
-  return dateStr;
+  return escapeHtml(dateStr);
 }
 
-function renderDescription(desc) {
-  if (!desc) return '';
-  const lines = desc.split('\n').filter(l => l.trim().length > 0);
-  if (lines.length === 1 && !lines[0].startsWith('•') && !lines[0].startsWith('-')) {
-    return `<p class="desc-text">${escapeHtml(lines[0])}</p>`;
+function tSkill(level, L) {
+  if (!level) return '';
+  return L?.skillLevels?.[level] || level;
+}
+
+function tLang(level, L) {
+  if (!level) return '';
+  return L?.langLevels?.[level] || level;
+}
+
+function renderSupplementarySections(data, L, secClass = 'ats-section', titleClass = 'ats-section-title') {
+  const { volunteering, customSections } = data;
+  let html = '';
+
+  if (volunteering?.length > 0) {
+    html += `
+      <section class="${secClass}">
+        <h2 class="${titleClass}">${L.volunteering}</h2>
+        <div class="ats-entries">
+          ${volunteering.map(vol => `
+            <div class="ats-entry">
+              <div class="ats-entry-row">
+                <span class="ats-entry-role"><strong>${escapeHtml(vol.role)}</strong>${vol.organization ? `, ${escapeHtml(vol.organization)}` : ''}</span>
+                ${(vol.startYear || vol.endYear) ? `<span class="ats-entry-date">${escapeHtml(vol.startYear || '')}${vol.endYear ? ` – ${escapeHtml(vol.endYear)}` : ''}</span>` : ''}
+              </div>
+              ${vol.description ? `<div class="ats-entry-desc">${formatRichText(vol.description)}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `;
   }
-  const lis = lines.map(line => {
-    const clean = line.replace(/^[•\-\*]\s*/, '').trim();
-    return `<li>${escapeHtml(clean)}</li>`;
-  }).join('');
-  return `<ul class="desc-list">${lis}</ul>`;
+
+  if (customSections?.length > 0) {
+    customSections.forEach(sec => {
+      if (!sec.title && !sec.content) return;
+      html += `
+        <section class="${secClass}">
+          <h2 class="${titleClass}">${escapeHtml((sec.title || 'Custom Section').toUpperCase())}</h2>
+          <div class="ats-entry-desc">${formatRichText(sec.content)}</div>
+        </section>
+      `;
+    });
+  }
+
+  return html;
 }
 
 export const templates = {
@@ -59,12 +157,13 @@ export const templates = {
    * 100% text-standard, single column, clean linear flow, no parsing barriers
    */
   'ats-classic'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications, languages, awards, organizations } = data;
+    const { personal = {}, summary, experience, education, skills, projects, certifications, languages, awards, organizations } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-ats-classic">
         <header class="ats-header">
-          <h1 class="ats-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-          <div class="ats-title">${escapeHtml(personal.jobTitle || 'Profesi / Posisi')}</div>
+          <h1 class="ats-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <div class="ats-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           <div class="ats-contact-line">
             ${personal.email ? `<span>${escapeHtml(personal.email)}</span>` : ''}
             ${personal.phone ? `<span>• ${escapeHtml(personal.phone)}</span>` : ''}
@@ -76,20 +175,20 @@ export const templates = {
 
         ${summary ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">PROFESSIONAL SUMMARY</h2>
-            <p class="ats-paragraph">${escapeHtml(summary)}</p>
+            <h2 class="ats-section-title">${L.summary}</h2>
+            <div class="ats-paragraph">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${experience?.length > 0 ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">WORK EXPERIENCE</h2>
+            <h2 class="ats-section-title">${L.experience}</h2>
             <div class="ats-entries">
               ${experience.map(exp => `
                 <div class="ats-entry">
                   <div class="ats-entry-row">
                     <span class="ats-entry-role"><strong>${escapeHtml(exp.position)}</strong>, ${escapeHtml(exp.company)}</span>
-                    <span class="ats-entry-date">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                    <span class="ats-entry-date">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                   </div>
                   <div class="ats-entry-desc">${renderDescription(exp.description)}</div>
                 </div>
@@ -100,15 +199,15 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">EDUCATION</h2>
+            <h2 class="ats-section-title">${L.education}</h2>
             <div class="ats-entries">
               ${education.map(edu => `
                 <div class="ats-entry">
                   <div class="ats-entry-row">
-                    <span class="ats-entry-role"><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `in ${escapeHtml(edu.field)}` : ''}, ${escapeHtml(edu.institution)}</span>
+                    <span class="ats-entry-role"><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}, ${escapeHtml(edu.institution)}</span>
                     <span class="ats-entry-date">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                   </div>
-                  ${edu.gpa ? `<div class="ats-meta">GPA / IPK: ${escapeHtml(edu.gpa)}</div>` : ''}
+                  ${edu.gpa ? `<div class="ats-meta">${L.gpa}: ${escapeHtml(edu.gpa)}</div>` : ''}
                   ${edu.description ? `<div class="ats-entry-desc">${renderDescription(edu.description)}</div>` : ''}
                 </div>
               `).join('')}
@@ -118,16 +217,16 @@ export const templates = {
 
         ${skills?.length > 0 ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">TECHNICAL & PROFESSIONAL SKILLS</h2>
+            <h2 class="ats-section-title">${L.skills}</h2>
             <p class="ats-skills-line">
-              ${skills.map(s => `<strong>${escapeHtml(s.name)}</strong>${s.level ? ` (${escapeHtml(s.level)})` : ''}`).join(' • ')}
+              ${skills.map(s => `<strong>${escapeHtml(s.name)}</strong>${s.level ? ` (${escapeHtml(tSkill(s.level, L))})` : ''}`).join(' • ')}
             </p>
           </section>
         ` : ''}
 
         ${projects?.length > 0 ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">KEY PROJECTS</h2>
+            <h2 class="ats-section-title">${L.projects}</h2>
             <div class="ats-entries">
               ${projects.map(proj => `
                 <div class="ats-entry">
@@ -135,8 +234,8 @@ export const templates = {
                     <span class="ats-entry-role"><strong>${escapeHtml(proj.name)}</strong></span>
                     ${proj.projectUrl ? `<span class="ats-entry-date">${escapeHtml(proj.projectUrl)}</span>` : ''}
                   </div>
-                  <p class="ats-paragraph">${escapeHtml(proj.description || '')}</p>
-                  ${proj.technologies ? `<div class="ats-meta">Technologies: ${escapeHtml(proj.technologies)}</div>` : ''}
+                  <div class="ats-entry-desc">${formatRichText(proj.description || '')}</div>
+                  ${proj.technologies ? `<div class="ats-meta">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
                 </div>
               `).join('')}
             </div>
@@ -145,28 +244,47 @@ export const templates = {
 
         ${certifications?.length > 0 ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">CERTIFICATIONS</h2>
+            <h2 class="ats-section-title">${L.certifications}</h2>
             <ul class="ats-bullet-list">
-              ${certifications.map(c => `<li><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.issuer)} (${formatDate(c.issueDate)})</li>`).join('')}
+              ${certifications.map(c => `<li><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.issuer)} (${formatDate(c.issueDate, L)})</li>`).join('')}
             </ul>
           </section>
         ` : ''}
 
         ${awards?.length > 0 ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">HONORS & AWARDS</h2>
+            <h2 class="ats-section-title">${L.awards}</h2>
             <ul class="ats-bullet-list">
               ${awards.map(a => `<li><strong>${escapeHtml(a.title)}</strong>, ${escapeHtml(a.issuer)} (${escapeHtml(a.year)})</li>`).join('')}
             </ul>
           </section>
         ` : ''}
 
-        ${languages?.length > 0 ? `
+        ${organizations?.length > 0 ? `
           <section class="ats-section">
-            <h2 class="ats-section-title">LANGUAGES</h2>
-            <p class="ats-paragraph">${languages.map(l => `${escapeHtml(l.name)} (${escapeHtml(l.level || 'Fluent')})`).join(', ')}</p>
+            <h2 class="ats-section-title">${L.organizations}</h2>
+            <div class="ats-entries">
+              ${organizations.map(org => `
+                <div class="ats-entry">
+                  <div class="ats-entry-row">
+                    <span class="ats-entry-role"><strong>${escapeHtml(org.role)}</strong>, ${escapeHtml(org.name)}</span>
+                    <span class="ats-entry-date">${escapeHtml(org.startYear || '')}${org.endYear ? ` – ${escapeHtml(org.endYear)}` : ''}</span>
+                  </div>
+                  ${org.description ? `<div class="ats-entry-desc">${formatRichText(org.description)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
           </section>
         ` : ''}
+
+        ${languages?.length > 0 ? `
+          <section class="ats-section">
+            <h2 class="ats-section-title">${L.languages}</h2>
+            <p class="ats-paragraph">${languages.map(l => `${escapeHtml(l.name)} (${escapeHtml(tLang(l.level || 'Fluent', L))})`).join(', ')}</p>
+          </section>
+        ` : ''}
+
+        ${renderSupplementarySections(data, L, 'ats-section', 'ats-section-title')}
       </div>
     `;
   },
@@ -176,12 +294,13 @@ export const templates = {
    * Clean divider lines, right-aligned dates, category-grouped skills
    */
   'ats-modern'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
+    const { personal = {}, summary, experience, education, skills, projects, certifications, languages } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-ats-modern">
         <header class="ats-mod-header">
-          <h1 class="ats-mod-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-          <p class="ats-mod-title">${escapeHtml(personal.jobTitle || 'Profesi / Posisi')}</p>
+          <h1 class="ats-mod-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <p class="ats-mod-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</p>
           <div class="ats-mod-contacts">
             ${personal.email ? `<span>${escapeHtml(personal.email)}</span>` : ''}
             ${personal.phone ? `<span>| ${escapeHtml(personal.phone)}</span>` : ''}
@@ -192,19 +311,19 @@ export const templates = {
 
         ${summary ? `
           <section class="ats-mod-section">
-            <h2 class="ats-mod-sec-title"><span>SUMMARY</span></h2>
-            <p class="ats-mod-text">${escapeHtml(summary)}</p>
+            <h2 class="ats-mod-sec-title"><span>${L.summary}</span></h2>
+            <div class="ats-mod-text">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${experience?.length > 0 ? `
           <section class="ats-mod-section">
-            <h2 class="ats-mod-sec-title"><span>EXPERIENCE</span></h2>
+            <h2 class="ats-mod-sec-title"><span>${L.experience}</span></h2>
             ${experience.map(exp => `
               <div class="ats-mod-item">
                 <div class="ats-mod-top">
                   <div class="ats-mod-role"><strong>${escapeHtml(exp.position)}</strong> | ${escapeHtml(exp.company)}</div>
-                  <div class="ats-mod-date">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</div>
+                  <div class="ats-mod-date">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</div>
                 </div>
                 <div class="ats-mod-body">${renderDescription(exp.description)}</div>
               </div>
@@ -214,15 +333,31 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="ats-mod-section">
-            <h2 class="ats-mod-sec-title"><span>EDUCATION</span></h2>
+            <h2 class="ats-mod-sec-title"><span>${L.education}</span></h2>
             ${education.map(edu => `
               <div class="ats-mod-item">
                 <div class="ats-mod-top">
-                  <div class="ats-mod-role"><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `in ${escapeHtml(edu.field)}` : ''} | ${escapeHtml(edu.institution)}</div>
+                  <div class="ats-mod-role"><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''} | ${escapeHtml(edu.institution)}</div>
                   <div class="ats-mod-date">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</div>
                 </div>
-                ${edu.gpa ? `<div class="ats-mod-meta">IPK / GPA: ${escapeHtml(edu.gpa)}</div>` : ''}
+                ${edu.gpa ? `<div class="ats-mod-meta">${L.gpa}: ${escapeHtml(edu.gpa)}</div>` : ''}
                 ${edu.description ? `<div class="ats-mod-body">${renderDescription(edu.description)}</div>` : ''}
+              </div>
+            `).join('')}
+          </section>
+        ` : ''}
+
+        ${projects?.length > 0 ? `
+          <section class="ats-mod-section">
+            <h2 class="ats-mod-sec-title"><span>${L.projects}</span></h2>
+            ${projects.map(proj => `
+              <div class="ats-mod-item">
+                <div class="ats-mod-top">
+                  <div class="ats-mod-role"><strong>${escapeHtml(proj.name)}</strong></div>
+                  ${proj.projectUrl ? `<div class="ats-mod-date">${escapeHtml(proj.projectUrl)}</div>` : ''}
+                </div>
+                <div class="ats-mod-body">${formatRichText(proj.description || '')}</div>
+                ${proj.technologies ? `<div class="ats-mod-meta">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
               </div>
             `).join('')}
           </section>
@@ -230,9 +365,9 @@ export const templates = {
 
         ${skills?.length > 0 ? `
           <section class="ats-mod-section">
-            <h2 class="ats-mod-sec-title"><span>SKILLS</span></h2>
+            <h2 class="ats-mod-sec-title"><span>${L.skills}</span></h2>
             <div class="ats-mod-skills-grid">
-              ${skills.map(s => `<div class="ats-mod-skill-item"><strong>${escapeHtml(s.name)}</strong>: ${escapeHtml(s.level || 'Competent')}</div>`).join('')}
+              ${skills.map(s => `<div class="ats-mod-skill-item"><strong>${escapeHtml(s.name)}</strong>: ${escapeHtml(tSkill(s.level || 'Advanced', L))}</div>`).join('')}
             </div>
           </section>
         ` : ''}
@@ -241,7 +376,7 @@ export const templates = {
           <div class="ats-mod-two-col">
             ${certifications?.length > 0 ? `
               <div>
-                <h3 class="ats-mod-sub-title">CERTIFICATIONS</h3>
+                <h3 class="ats-mod-sub-title">${L.certifications}</h3>
                 <ul class="ats-mod-list">
                   ${certifications.map(c => `<li><strong>${escapeHtml(c.name)}</strong> (${escapeHtml(c.issuer)})</li>`).join('')}
                 </ul>
@@ -249,14 +384,16 @@ export const templates = {
             ` : ''}
             ${languages?.length > 0 ? `
               <div>
-                <h3 class="ats-mod-sub-title">LANGUAGES</h3>
+                <h3 class="ats-mod-sub-title">${L.languages}</h3>
                 <ul class="ats-mod-list">
-                  ${languages.map(l => `<li><strong>${escapeHtml(l.name)}</strong>: ${escapeHtml(l.level || 'Fluent')}</li>`).join('')}
+                  ${languages.map(l => `<li><strong>${escapeHtml(l.name)}</strong>: ${escapeHtml(tLang(l.level || 'Fluent', L))}</li>`).join('')}
                 </ul>
               </div>
             ` : ''}
           </div>
         ` : ''}
+
+        ${renderSupplementarySections(data, L, 'ats-mod-section', 'ats-mod-sec-title')}
       </div>
     `;
   },
@@ -266,12 +403,13 @@ export const templates = {
    * High-level managerial ATS resume with Core Competencies Matrix
    */
   'ats-executive'(data) {
-    const { personal, summary, experience, education, skills, certifications, awards, references } = data;
+    const { personal = {}, summary, experience, education, skills, certifications, awards, references } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-ats-executive">
         <header class="ats-exec-header">
-          <h1 class="ats-exec-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-          <div class="ats-exec-title">${escapeHtml(personal.jobTitle || 'Executive Title')}</div>
+          <h1 class="ats-exec-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <div class="ats-exec-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           <div class="ats-exec-contacts">
             <span>${escapeHtml(personal.location || '')}</span> •
             <span>${escapeHtml(personal.email || '')}</span> •
@@ -282,14 +420,14 @@ export const templates = {
 
         ${summary ? `
           <section class="ats-exec-sec">
-            <h2 class="ats-exec-heading">EXECUTIVE LEADERSHIP PROFILE</h2>
-            <p class="ats-exec-summary">${escapeHtml(summary)}</p>
+            <h2 class="ats-exec-heading">${L.executiveSummary}</h2>
+            <div class="ats-exec-summary">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${skills?.length > 0 ? `
           <section class="ats-exec-sec">
-            <h2 class="ats-exec-heading">CORE COMPETENCIES & EXPERTISE</h2>
+            <h2 class="ats-exec-heading">${L.coreCompetencies}</h2>
             <div class="ats-exec-competencies">
               ${skills.map(s => `<div class="comp-box"><span>■</span> ${escapeHtml(s.name)}</div>`).join('')}
             </div>
@@ -298,12 +436,12 @@ export const templates = {
 
         ${experience?.length > 0 ? `
           <section class="ats-exec-sec">
-            <h2 class="ats-exec-heading">EXECUTIVE EXPERIENCE & CAREER TRAJECTORY</h2>
+            <h2 class="ats-exec-heading">${L.executiveExperience}</h2>
             ${experience.map(exp => `
               <div class="ats-exec-item">
                 <div class="ats-exec-top">
                   <div><strong class="ats-exec-role">${escapeHtml(exp.position)}</strong> | <span class="ats-exec-co">${escapeHtml(exp.company)}</span></div>
-                  <div class="ats-exec-time">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</div>
+                  <div class="ats-exec-time">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</div>
                 </div>
                 <div class="ats-exec-desc">${renderDescription(exp.description)}</div>
               </div>
@@ -313,35 +451,39 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="ats-exec-sec">
-            <h2 class="ats-exec-heading">EDUCATION & CREDENTIALS</h2>
+            <h2 class="ats-exec-heading">${L.educationCredentials}</h2>
             ${education.map(edu => `
               <div class="ats-exec-item">
                 <div class="ats-exec-top">
-                  <div><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `in ${escapeHtml(edu.field)}` : ''} | ${escapeHtml(edu.institution)}</div>
+                  <div><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''} | ${escapeHtml(edu.institution)}</div>
                   <div class="ats-exec-time">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</div>
                 </div>
+                ${edu.description ? `<div class="ats-exec-desc">${renderDescription(edu.description)}</div>` : ''}
               </div>
             `).join('')}
           </section>
         ` : ''}
 
-        ${awards?.length > 0 ? `
+        ${(awards?.length > 0 || certifications?.length > 0) ? `
           <section class="ats-exec-sec">
-            <h2 class="ats-exec-heading">HONORS & LEADERSHIP AWARDS</h2>
+            <h2 class="ats-exec-heading">${L.leadershipAwards}</h2>
             <ul class="ats-bullet-list">
-              ${awards.map(a => `<li><strong>${escapeHtml(a.title)}</strong> — ${escapeHtml(a.issuer)} (${escapeHtml(a.year)})</li>`).join('')}
+              ${(awards || []).map(a => `<li><strong>${escapeHtml(a.title)}</strong> — ${escapeHtml(a.issuer)} (${escapeHtml(a.year)})</li>`).join('')}
+              ${(certifications || []).map(c => `<li><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.issuer)}</li>`).join('')}
             </ul>
           </section>
         ` : ''}
 
         ${references?.length > 0 ? `
           <section class="ats-exec-sec">
-            <h2 class="ats-exec-heading">PROFESSIONAL REFERENCES</h2>
+            <h2 class="ats-exec-heading">${L.references}</h2>
             <div class="ats-exec-competencies">
-              ${references.map(r => `<div><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.position)} - ${escapeHtml(r.company)})</div>`).join('')}
+              ${references.map(r => `<div><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.position)}${r.company ? ` - ${escapeHtml(r.company)}` : ''})</div>`).join('')}
             </div>
           </section>
         ` : ''}
+
+        ${renderSupplementarySections(data, L, 'ats-exec-sec', 'ats-exec-heading')}
       </div>
     `;
   },
@@ -351,12 +493,13 @@ export const templates = {
    * Education and campus achievements positioned at the top for early-career
    */
   'ats-graduate'(data) {
-    const { personal, summary, education, experience, skills, projects, organizations, certifications } = data;
+    const { personal = {}, summary, education, experience, skills, projects, organizations } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-ats-graduate">
         <header class="ats-grad-header">
-          <h1 class="ats-grad-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-          <div class="ats-grad-title">${escapeHtml(personal.jobTitle || 'Graduate Candidate')}</div>
+          <h1 class="ats-grad-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <div class="ats-grad-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           <div class="ats-grad-contact">
             <span>${escapeHtml(personal.email || '')}</span> |
             <span>${escapeHtml(personal.phone || '')}</span> |
@@ -367,21 +510,21 @@ export const templates = {
 
         ${summary ? `
           <section class="ats-grad-sec">
-            <h2 class="ats-grad-sec-title">CAREER OBJECTIVE</h2>
-            <p class="ats-grad-text">${escapeHtml(summary)}</p>
+            <h2 class="ats-grad-sec-title">${L.careerObjective}</h2>
+            <div class="ats-grad-text">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${education?.length > 0 ? `
           <section class="ats-grad-sec">
-            <h2 class="ats-grad-sec-title">EDUCATION & ACADEMIC BACKGROUND</h2>
+            <h2 class="ats-grad-sec-title">${L.educationAcademic}</h2>
             ${education.map(edu => `
               <div class="ats-grad-item">
                 <div class="ats-grad-row">
                   <strong>${escapeHtml(edu.institution)}</strong>
                   <span>${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                 </div>
-                <div class="ats-grad-sub">${escapeHtml(edu.degree)} ${edu.field ? `in ${escapeHtml(edu.field)}` : ''} ${edu.gpa ? `(IPK/GPA: <strong>${escapeHtml(edu.gpa)}</strong>)` : ''}</div>
+                <div class="ats-grad-sub">${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''} ${edu.gpa ? `(${L.gpa}: <strong>${escapeHtml(edu.gpa)}</strong>)` : ''}</div>
                 ${edu.description ? `<div class="ats-grad-desc">${renderDescription(edu.description)}</div>` : ''}
               </div>
             `).join('')}
@@ -390,12 +533,12 @@ export const templates = {
 
         ${experience?.length > 0 ? `
           <section class="ats-grad-sec">
-            <h2 class="ats-grad-sec-title">INTERNSHIP & WORK EXPERIENCE</h2>
+            <h2 class="ats-grad-sec-title">${L.internshipExperience}</h2>
             ${experience.map(exp => `
               <div class="ats-grad-item">
                 <div class="ats-grad-row">
                   <strong>${escapeHtml(exp.position)}</strong> — ${escapeHtml(exp.company)}
-                  <span>${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                  <span>${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                 </div>
                 <div class="ats-grad-desc">${renderDescription(exp.description)}</div>
               </div>
@@ -405,15 +548,15 @@ export const templates = {
 
         ${projects?.length > 0 ? `
           <section class="ats-grad-sec">
-            <h2 class="ats-grad-sec-title">ACADEMIC & CAPSTONE PROJECTS</h2>
+            <h2 class="ats-grad-sec-title">${L.academicProjects}</h2>
             ${projects.map(proj => `
               <div class="ats-grad-item">
                 <div class="ats-grad-row">
                   <strong>${escapeHtml(proj.name)}</strong>
                   ${proj.projectUrl ? `<span>${escapeHtml(proj.projectUrl)}</span>` : ''}
                 </div>
-                <p class="ats-grad-text">${escapeHtml(proj.description || '')}</p>
-                ${proj.technologies ? `<div class="ats-grad-meta">Tech Stack: ${escapeHtml(proj.technologies)}</div>` : ''}
+                <div class="ats-grad-desc">${formatRichText(proj.description || '')}</div>
+                ${proj.technologies ? `<div class="ats-grad-meta">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
               </div>
             `).join('')}
           </section>
@@ -421,7 +564,7 @@ export const templates = {
 
         ${skills?.length > 0 ? `
           <section class="ats-grad-sec">
-            <h2 class="ats-grad-sec-title">CORE SKILLS</h2>
+            <h2 class="ats-grad-sec-title">${L.coreSkills}</h2>
             <div class="ats-grad-skills">
               ${skills.map(s => `<span class="grad-skill-chip">${escapeHtml(s.name)}</span>`).join('')}
             </div>
@@ -430,18 +573,20 @@ export const templates = {
 
         ${organizations?.length > 0 ? `
           <section class="ats-grad-sec">
-            <h2 class="ats-grad-sec-title">CAMPUS ORGANIZATIONS & LEADERSHIP</h2>
+            <h2 class="ats-grad-sec-title">${L.campusOrganizations}</h2>
             ${organizations.map(org => `
               <div class="ats-grad-item">
                 <div class="ats-grad-row">
                   <strong>${escapeHtml(org.role)}</strong>, ${escapeHtml(org.name)}
-                  <span>${escapeHtml(org.startYear || '')} – ${escapeHtml(org.endYear || '')}</span>
+                  <span>${escapeHtml(org.startYear || '')}${org.endYear ? ` – ${escapeHtml(org.endYear)}` : ''}</span>
                 </div>
-                <p class="ats-grad-text">${escapeHtml(org.description || '')}</p>
+                ${org.description ? `<div class="ats-grad-desc">${formatRichText(org.description)}</div>` : ''}
               </div>
             `).join('')}
           </section>
         ` : ''}
+
+        ${renderSupplementarySections(data, L, 'ats-grad-sec', 'ats-grad-sec-title')}
       </div>
     `;
   },
@@ -456,15 +601,16 @@ export const templates = {
    * Deep navy header strip, crisp serif/sans contrast, executive presence
    */
   'corp-elite'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications, languages, awards } = data;
+    const { personal = {}, summary, experience, education, skills, projects, certifications, awards, organizations } = data;
+    const { L, photoUrl } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-corp-elite">
         <header class="elite-header">
           <div class="elite-header-content">
-            ${personal.photo ? `<div class="elite-avatar"><img src="${escapeHtml(personal.photo)}" alt="${escapeHtml(personal.fullName)}" /></div>` : ''}
+            ${photoUrl ? `<div class="elite-avatar"><img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(personal.fullName)}" /></div>` : ''}
             <div>
-              <h1 class="elite-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-              <div class="elite-title">${escapeHtml(personal.jobTitle || 'Executive Title')}</div>
+              <h1 class="elite-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+              <div class="elite-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
             </div>
           </div>
           <div class="elite-contact-strip">
@@ -478,20 +624,20 @@ export const templates = {
         <div class="elite-body">
           ${summary ? `
             <section class="elite-sec">
-              <h2 class="elite-sec-title">RINGKASAN EKSEKUTIF</h2>
-              <p class="elite-summary-text">${escapeHtml(summary)}</p>
+              <h2 class="elite-sec-title">${L.summary}</h2>
+              <div class="elite-summary-text">${formatRichText(summary)}</div>
             </section>
           ` : ''}
 
           ${experience?.length > 0 ? `
             <section class="elite-sec">
-              <h2 class="elite-sec-title">PENGALAMAN PROFESIONAL</h2>
+              <h2 class="elite-sec-title">${L.experience}</h2>
               <div class="elite-entries">
                 ${experience.map(exp => `
                   <div class="elite-entry">
                     <div class="elite-entry-top">
                       <span class="elite-role">${escapeHtml(exp.position)}</span>
-                      <span class="elite-date">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Sekarang' : formatDate(exp.endDate)}</span>
+                      <span class="elite-date">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                     </div>
                     <div class="elite-co">${escapeHtml(exp.company)}</div>
                     <div class="elite-desc">${renderDescription(exp.description)}</div>
@@ -503,16 +649,34 @@ export const templates = {
 
           ${education?.length > 0 ? `
             <section class="elite-sec">
-              <h2 class="elite-sec-title">RIWAYAT PENDIDIKAN</h2>
+              <h2 class="elite-sec-title">${L.education}</h2>
               <div class="elite-entries">
                 ${education.map(edu => `
                   <div class="elite-entry">
                     <div class="elite-entry-top">
-                      <span class="elite-role">${escapeHtml(edu.degree)} ${edu.field ? `— ${escapeHtml(edu.field)}` : ''}</span>
+                      <span class="elite-role">${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</span>
                       <span class="elite-date">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                     </div>
-                    <div class="elite-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• IPK: ${escapeHtml(edu.gpa)}` : ''}</div>
+                    <div class="elite-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• ${L.gpa}: ${escapeHtml(edu.gpa)}` : ''}</div>
                     ${edu.description ? `<div class="elite-desc">${renderDescription(edu.description)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          ${projects?.length > 0 ? `
+            <section class="elite-sec">
+              <h2 class="elite-sec-title">${L.projects}</h2>
+              <div class="elite-entries">
+                ${projects.map(proj => `
+                  <div class="elite-entry">
+                    <div class="elite-entry-top">
+                      <span class="elite-role">${escapeHtml(proj.name)}</span>
+                      ${proj.projectUrl ? `<span class="elite-date">${escapeHtml(proj.projectUrl)}</span>` : ''}
+                    </div>
+                    ${proj.technologies ? `<div class="elite-co">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
+                    <div class="elite-desc">${formatRichText(proj.description || '')}</div>
                   </div>
                 `).join('')}
               </div>
@@ -522,16 +686,16 @@ export const templates = {
           <div class="elite-two-col">
             ${skills?.length > 0 ? `
               <div class="elite-col-item">
-                <h3 class="elite-col-title">KEAHLIAN &amp; KOMPETENSI</h3>
+                <h3 class="elite-col-title">${L.skills}</h3>
                 <div class="elite-skill-tags">
-                  ${skills.map(s => `<span class="elite-pill">${escapeHtml(s.name)}${s.level ? ` (${escapeHtml(s.level)})` : ''}</span>`).join('')}
+                  ${skills.map(s => `<span class="elite-pill">${escapeHtml(s.name)}${s.level ? ` (${escapeHtml(tSkill(s.level, L))})` : ''}</span>`).join('')}
                 </div>
               </div>
             ` : ''}
 
             ${(certifications?.length > 0 || awards?.length > 0) ? `
               <div class="elite-col-item">
-                <h3 class="elite-col-title">SERTIFIKASI &amp; PENGHARGAAN</h3>
+                <h3 class="elite-col-title">${L.certificationsAwards}</h3>
                 <ul class="elite-bullet-list">
                   ${(certifications || []).map(c => `<li><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.issuer)}</li>`).join('')}
                   ${(awards || []).map(a => `<li><strong>${escapeHtml(a.title)}</strong> (${escapeHtml(a.year)})</li>`).join('')}
@@ -539,6 +703,25 @@ export const templates = {
               </div>
             ` : ''}
           </div>
+
+          ${organizations?.length > 0 ? `
+            <section class="elite-sec" style="margin-top: 16px;">
+              <h2 class="elite-sec-title">${L.organizations}</h2>
+              <div class="elite-entries">
+                ${organizations.map(org => `
+                  <div class="elite-entry">
+                    <div class="elite-entry-top">
+                      <span class="elite-role">${escapeHtml(org.role)} — ${escapeHtml(org.name)}</span>
+                      <span class="elite-date">${escapeHtml(org.startYear || '')}${org.endYear ? ` – ${escapeHtml(org.endYear)}` : ''}</span>
+                    </div>
+                    ${org.description ? `<div class="elite-desc">${formatRichText(org.description)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          ${renderSupplementarySections(data, L, 'elite-sec', 'elite-sec-title')}
         </div>
       </div>
     `;
@@ -549,14 +732,15 @@ export const templates = {
    * Corporate 2-column with high information density for consulting & finance
    */
   'corp-business'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
+    const { personal = {}, summary, experience, education, skills, projects, certifications, languages } = data;
+    const { L, photoUrl } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-corp-biz tmpl-corp-business">
         <aside class="biz-sidebar">
-          ${personal.photo ? `<div class="biz-avatar"><img src="${escapeHtml(personal.photo)}" alt="" /></div>` : ''}
+          ${photoUrl ? `<div class="biz-avatar"><img src="${escapeHtml(photoUrl)}" alt="" /></div>` : ''}
           
           <div class="biz-side-sec">
-            <h3 class="biz-side-title">KONTAK</h3>
+            <h3 class="biz-side-title">${L.contact}</h3>
             <ul class="biz-contact-list">
               ${personal.email ? `<li><i data-lucide="mail"></i><span>${escapeHtml(personal.email)}</span></li>` : ''}
               ${personal.phone ? `<li><i data-lucide="phone"></i><span>${escapeHtml(personal.phone)}</span></li>` : ''}
@@ -567,12 +751,12 @@ export const templates = {
 
           ${skills?.length > 0 ? `
             <div class="biz-side-sec">
-              <h3 class="biz-side-title">KOMPETENSI</h3>
+              <h3 class="biz-side-title">${L.coreSkills}</h3>
               <div class="biz-skill-list">
                 ${skills.map(s => `
                   <div class="biz-skill-item">
                     <span>${escapeHtml(s.name)}</span>
-                    <small>${escapeHtml(s.level || '')}</small>
+                    <small>${escapeHtml(tSkill(s.level || '', L))}</small>
                   </div>
                 `).join('')}
               </div>
@@ -581,16 +765,16 @@ export const templates = {
 
           ${languages?.length > 0 ? `
             <div class="biz-side-sec">
-              <h3 class="biz-side-title">BAHASA</h3>
+              <h3 class="biz-side-title">${L.languages}</h3>
               <ul class="biz-lang-list">
-                ${languages.map(l => `<li><strong>${escapeHtml(l.name)}</strong>: ${escapeHtml(l.level || 'Aktif')}</li>`).join('')}
+                ${languages.map(l => `<li><strong>${escapeHtml(l.name)}</strong>: ${escapeHtml(tLang(l.level || 'Fluent', L))}</li>`).join('')}
               </ul>
             </div>
           ` : ''}
 
           ${certifications?.length > 0 ? `
             <div class="biz-side-sec">
-              <h3 class="biz-side-title">SERTIFIKASI</h3>
+              <h3 class="biz-side-title">${L.certifications}</h3>
               <ul class="biz-cert-list">
                 ${certifications.map(c => `<li><strong>${escapeHtml(c.name)}</strong><br><small>${escapeHtml(c.issuer)}</small></li>`).join('')}
               </ul>
@@ -600,25 +784,25 @@ export const templates = {
 
         <main class="biz-main">
           <header class="biz-header">
-            <h1 class="biz-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-            <div class="biz-title">${escapeHtml(personal.jobTitle || 'Profesi / Posisi')}</div>
+            <h1 class="biz-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+            <div class="biz-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           </header>
 
           ${summary ? `
             <section class="biz-sec">
-              <h2 class="biz-sec-title">PROFIL PROFESIONAL</h2>
-              <p class="biz-p">${escapeHtml(summary)}</p>
+              <h2 class="biz-sec-title">${L.summary}</h2>
+              <div class="biz-p">${formatRichText(summary)}</div>
             </section>
           ` : ''}
 
           ${experience?.length > 0 ? `
             <section class="biz-sec">
-              <h2 class="biz-sec-title">RIWAYAT KARIER</h2>
+              <h2 class="biz-sec-title">${L.experience}</h2>
               ${experience.map(exp => `
                 <div class="biz-entry">
                   <div class="biz-entry-header">
                     <strong>${escapeHtml(exp.position)}</strong>
-                    <span class="biz-entry-date">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Sekarang' : formatDate(exp.endDate)}</span>
+                    <span class="biz-entry-date">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                   </div>
                   <div class="biz-entry-co">${escapeHtml(exp.company)}</div>
                   <div class="biz-entry-desc">${renderDescription(exp.description)}</div>
@@ -629,19 +813,37 @@ export const templates = {
 
           ${education?.length > 0 ? `
             <section class="biz-sec">
-              <h2 class="biz-sec-title">PENDIDIKAN</h2>
+              <h2 class="biz-sec-title">${L.education}</h2>
               ${education.map(edu => `
                 <div class="biz-entry">
                   <div class="biz-entry-header">
-                    <strong>${escapeHtml(edu.degree)} ${edu.field ? `— ${escapeHtml(edu.field)}` : ''}</strong>
+                    <strong>${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</strong>
                     <span class="biz-entry-date">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                   </div>
-                  <div class="biz-entry-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• IPK: ${escapeHtml(edu.gpa)}` : ''}</div>
+                  <div class="biz-entry-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• ${L.gpa}: ${escapeHtml(edu.gpa)}` : ''}</div>
                   ${edu.description ? `<div class="biz-entry-desc">${renderDescription(edu.description)}</div>` : ''}
                 </div>
               `).join('')}
             </section>
           ` : ''}
+
+          ${projects?.length > 0 ? `
+            <section class="biz-sec">
+              <h2 class="biz-sec-title">${L.projects}</h2>
+              ${projects.map(proj => `
+                <div class="biz-entry">
+                  <div class="biz-entry-header">
+                    <strong>${escapeHtml(proj.name)}</strong>
+                    ${proj.projectUrl ? `<span class="biz-entry-date">${escapeHtml(proj.projectUrl)}</span>` : ''}
+                  </div>
+                  ${proj.technologies ? `<div class="biz-entry-co">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
+                  <div class="biz-entry-desc">${formatRichText(proj.description || '')}</div>
+                </div>
+              `).join('')}
+            </section>
+          ` : ''}
+
+          ${renderSupplementarySections(data, L, 'biz-sec', 'biz-sec-title')}
         </main>
       </div>
     `;
@@ -652,13 +854,14 @@ export const templates = {
    * Clean corporate layout with subtle vertical rule and timeline flow
    */
   'corp-modern'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
+    const { personal = {}, summary, experience, education, skills, projects } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-corp-mod tmpl-corp-modern">
         <header class="modcorp-header">
           <div class="modcorp-header-left">
-            <h1 class="modcorp-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-            <p class="modcorp-title">${escapeHtml(personal.jobTitle || 'Profesi / Posisi')}</p>
+            <h1 class="modcorp-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+            <p class="modcorp-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</p>
           </div>
           <div class="modcorp-header-right">
             ${personal.email ? `<div><i data-lucide="mail"></i>${escapeHtml(personal.email)}</div>` : ''}
@@ -669,14 +872,14 @@ export const templates = {
 
         ${summary ? `
           <section class="modcorp-sec">
-            <h2 class="modcorp-sec-head">RINGKASAN EKSEKUTIF</h2>
-            <p class="modcorp-text">${escapeHtml(summary)}</p>
+            <h2 class="modcorp-sec-head">${L.summary}</h2>
+            <div class="modcorp-text">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${experience?.length > 0 ? `
           <section class="modcorp-sec">
-            <h2 class="modcorp-sec-head">PENGALAMAN KERJA</h2>
+            <h2 class="modcorp-sec-head">${L.experience}</h2>
             <div class="modcorp-timeline">
               ${experience.map(exp => `
                 <div class="modcorp-item">
@@ -684,7 +887,7 @@ export const templates = {
                   <div class="modcorp-card">
                     <div class="modcorp-top">
                       <span class="modcorp-role">${escapeHtml(exp.position)}</span>
-                      <span class="modcorp-date">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Sekarang' : formatDate(exp.endDate)}</span>
+                      <span class="modcorp-date">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                     </div>
                     <div class="modcorp-co">${escapeHtml(exp.company)}</div>
                     <div class="modcorp-desc">${renderDescription(exp.description)}</div>
@@ -697,18 +900,39 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="modcorp-sec">
-            <h2 class="modcorp-sec-head">PENDIDIKAN</h2>
+            <h2 class="modcorp-sec-head">${L.education}</h2>
             <div class="modcorp-timeline">
               ${education.map(edu => `
                 <div class="modcorp-item">
                   <div class="modcorp-point"></div>
                   <div class="modcorp-card">
                     <div class="modcorp-top">
-                      <span class="modcorp-role">${escapeHtml(edu.degree)} ${edu.field ? `— ${escapeHtml(edu.field)}` : ''}</span>
+                      <span class="modcorp-role">${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</span>
                       <span class="modcorp-date">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                     </div>
-                    <div class="modcorp-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• IPK: ${escapeHtml(edu.gpa)}` : ''}</div>
+                    <div class="modcorp-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• ${L.gpa}: ${escapeHtml(edu.gpa)}` : ''}</div>
                     ${edu.description ? `<div class="modcorp-desc">${renderDescription(edu.description)}</div>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        ${projects?.length > 0 ? `
+          <section class="modcorp-sec">
+            <h2 class="modcorp-sec-head">${L.projects}</h2>
+            <div class="modcorp-timeline">
+              ${projects.map(proj => `
+                <div class="modcorp-item">
+                  <div class="modcorp-point"></div>
+                  <div class="modcorp-card">
+                    <div class="modcorp-top">
+                      <span class="modcorp-role">${escapeHtml(proj.name)}</span>
+                      ${proj.projectUrl ? `<span class="modcorp-date">${escapeHtml(proj.projectUrl)}</span>` : ''}
+                    </div>
+                    ${proj.technologies ? `<div class="modcorp-co">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
+                    <div class="modcorp-desc">${formatRichText(proj.description || '')}</div>
                   </div>
                 </div>
               `).join('')}
@@ -718,12 +942,14 @@ export const templates = {
 
         ${skills?.length > 0 ? `
           <section class="modcorp-sec">
-            <h2 class="modcorp-sec-head">KEAHLIAN &amp; KOMPETENSI</h2>
+            <h2 class="modcorp-sec-head">${L.skills}</h2>
             <div class="modcorp-skills">
-              ${skills.map(s => `<span class="modcorp-chip">${escapeHtml(s.name)}${s.level ? ` (${escapeHtml(s.level)})` : ''}</span>`).join('')}
+              ${skills.map(s => `<span class="modcorp-chip">${escapeHtml(s.name)}${s.level ? ` (${escapeHtml(tSkill(s.level, L))})` : ''}</span>`).join('')}
             </div>
           </section>
         ` : ''}
+
+        ${renderSupplementarySections(data, L, 'modcorp-sec', 'modcorp-sec-head')}
       </div>
     `;
   },
@@ -733,13 +959,14 @@ export const templates = {
    * C-Level & Boardroom format with executive summary and key metrics
    */
   'corp-senior'(data) {
-    const { personal, summary, experience, education, skills, organizations, references } = data;
+    const { personal = {}, summary, experience, education, skills } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-corp-senior">
         <header class="senior-header">
           <div class="senior-crest">EXECUTIVE RESUME</div>
-          <h1 class="senior-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-          <div class="senior-sub">${escapeHtml(personal.jobTitle || 'Chief Executive Officer / VP')}</div>
+          <h1 class="senior-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <div class="senior-sub">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           <div class="senior-contacts">
             <span>${escapeHtml(personal.location || '')}</span> |
             <span>${escapeHtml(personal.email || '')}</span> |
@@ -750,14 +977,14 @@ export const templates = {
 
         ${summary ? `
           <section class="senior-sec">
-            <h2 class="senior-sec-title">EXECUTIVE PROFILE & STRATEGIC VISION</h2>
-            <p class="senior-summary">${escapeHtml(summary)}</p>
+            <h2 class="senior-sec-title">${L.executiveSummary}</h2>
+            <div class="senior-summary">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${skills?.length > 0 ? `
           <section class="senior-sec">
-            <h2 class="senior-sec-title">AREAS OF EXPERTISE & BOARD COMPETENCIES</h2>
+            <h2 class="senior-sec-title">${L.coreCompetencies}</h2>
             <div class="senior-comp-grid">
               ${skills.map(s => `<div class="senior-comp-item">• <strong>${escapeHtml(s.name)}</strong></div>`).join('')}
             </div>
@@ -766,7 +993,7 @@ export const templates = {
 
         ${experience?.length > 0 ? `
           <section class="senior-sec">
-            <h2 class="senior-sec-title">EXECUTIVE LEADERSHIP & ACHIEVEMENTS</h2>
+            <h2 class="senior-sec-title">${L.executiveExperience}</h2>
             ${experience.map(exp => `
               <div class="senior-item">
                 <div class="senior-item-head">
@@ -774,7 +1001,7 @@ export const templates = {
                     <h3 class="senior-role">${escapeHtml(exp.position)}</h3>
                     <div class="senior-co">${escapeHtml(exp.company)}</div>
                   </div>
-                  <span class="senior-time">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                  <span class="senior-time">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                 </div>
                 <div class="senior-desc">${renderDescription(exp.description)}</div>
               </div>
@@ -784,20 +1011,23 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="senior-sec">
-            <h2 class="senior-sec-title">EDUCATION & POST-GRADUATE QUALIFICATIONS</h2>
+            <h2 class="senior-sec-title">${L.educationCredentials}</h2>
             ${education.map(edu => `
               <div class="senior-item">
                 <div class="senior-item-head">
                   <div>
-                    <h3 class="senior-role">${escapeHtml(edu.degree)} ${edu.field ? `— ${escapeHtml(edu.field)}` : ''}</h3>
+                    <h3 class="senior-role">${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</h3>
                     <div class="senior-co">${escapeHtml(edu.institution)}</div>
                   </div>
                   <span class="senior-time">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                 </div>
+                ${edu.description ? `<div class="senior-desc">${renderDescription(edu.description)}</div>` : ''}
               </div>
             `).join('')}
           </section>
         ` : ''}
+
+        ${renderSupplementarySections(data, L, 'senior-sec', 'senior-sec-title')}
       </div>
     `;
   },
@@ -812,13 +1042,14 @@ export const templates = {
    * Inspired by high-end design editorial with serif typography and generous white space
    */
   'creative-editorial'(data) {
-    const { personal, summary, experience, education, skills, projects, languages } = data;
+    const { personal = {}, summary, experience, education, skills, projects } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-creative-editorial">
         <header class="edit-header">
           <div class="edit-meta-num">N° 01 / RESUME</div>
-          <h1 class="edit-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-          <p class="edit-title">${escapeHtml(personal.jobTitle || 'Creative & Strategy Lead')}</p>
+          <h1 class="edit-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <p class="edit-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</p>
           <div class="edit-contact-line">
             ${personal.email ? `<span>${escapeHtml(personal.email)}</span>` : ''}
             ${personal.phone ? `<span>${escapeHtml(personal.phone)}</span>` : ''}
@@ -829,22 +1060,22 @@ export const templates = {
 
         ${summary ? `
           <section class="edit-sec">
-            <div class="edit-sec-label">PROFIL</div>
+            <div class="edit-sec-label">${L.profile}</div>
             <div class="edit-sec-content">
-              <p class="edit-large-p">${escapeHtml(summary)}</p>
+              <div class="edit-large-p">${formatRichText(summary)}</div>
             </div>
           </section>
         ` : ''}
 
         ${experience?.length > 0 ? `
           <section class="edit-sec">
-            <div class="edit-sec-label">PENGALAMAN</div>
+            <div class="edit-sec-label">${L.experience}</div>
             <div class="edit-sec-content">
               ${experience.map(exp => `
                 <div class="edit-entry">
                   <div class="edit-entry-top">
                     <span class="edit-pos"><strong>${escapeHtml(exp.position)}</strong></span>
-                    <span class="edit-dates">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                    <span class="edit-dates">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                   </div>
                   <div class="edit-inst">${escapeHtml(exp.company)}</div>
                   <div class="edit-desc">${renderDescription(exp.description)}</div>
@@ -856,15 +1087,34 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="edit-sec">
-            <div class="edit-sec-label">PENDIDIKAN</div>
+            <div class="edit-sec-label">${L.education}</div>
             <div class="edit-sec-content">
               ${education.map(edu => `
                 <div class="edit-entry">
                   <div class="edit-entry-top">
-                    <span class="edit-pos"><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `in ${escapeHtml(edu.field)}` : ''}</span>
+                    <span class="edit-pos"><strong>${escapeHtml(edu.degree)}</strong> ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</span>
                     <span class="edit-dates">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                   </div>
                   <div class="edit-inst">${escapeHtml(edu.institution)}</div>
+                  ${edu.description ? `<div class="edit-desc">${renderDescription(edu.description)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        ${projects?.length > 0 ? `
+          <section class="edit-sec">
+            <div class="edit-sec-label">${L.projects}</div>
+            <div class="edit-sec-content">
+              ${projects.map(proj => `
+                <div class="edit-entry">
+                  <div class="edit-entry-top">
+                    <span class="edit-pos"><strong>${escapeHtml(proj.name)}</strong></span>
+                    ${proj.projectUrl ? `<span class="edit-dates">${escapeHtml(proj.projectUrl)}</span>` : ''}
+                  </div>
+                  ${proj.technologies ? `<div class="edit-inst">${escapeHtml(proj.technologies)}</div>` : ''}
+                  <div class="edit-desc">${formatRichText(proj.description || '')}</div>
                 </div>
               `).join('')}
             </div>
@@ -873,7 +1123,7 @@ export const templates = {
 
         ${skills?.length > 0 ? `
           <section class="edit-sec">
-            <div class="edit-sec-label">KEAHLIAN</div>
+            <div class="edit-sec-label">${L.coreSkills}</div>
             <div class="edit-sec-content">
               <div class="edit-skills-row">
                 ${skills.map(s => `<span class="edit-skill-badge">${escapeHtml(s.name)}</span>`).join('')}
@@ -890,17 +1140,18 @@ export const templates = {
    * Asymmetric studio card format with highlighted project showcase
    */
   'creative-studio'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications } = data;
+    const { personal = {}, summary, experience, education, skills, projects } = data;
+    const { L, photoUrl } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-creative-studio">
         <header class="studio-header">
           <div class="studio-top">
             <div>
               <span class="studio-badge">PORTFOLIO &amp; RESUME</span>
-              <h1 class="studio-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-              <div class="studio-role">${escapeHtml(personal.jobTitle || 'Creative Director')}</div>
+              <h1 class="studio-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+              <div class="studio-role">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
             </div>
-            ${personal.photo ? `<div class="studio-avatar"><img src="${escapeHtml(personal.photo)}" alt="" /></div>` : ''}
+            ${photoUrl ? `<div class="studio-avatar"><img src="${escapeHtml(photoUrl)}" alt="" /></div>` : ''}
           </div>
           <div class="studio-contacts">
             ${personal.email ? `<span class="studio-chip"><i data-lucide="mail"></i>${escapeHtml(personal.email)}</span>` : ''}
@@ -911,14 +1162,14 @@ export const templates = {
 
         ${summary ? `
           <section class="studio-sec">
-            <div class="studio-head">ABOUT ME</div>
-            <p class="studio-text">${escapeHtml(summary)}</p>
+            <div class="studio-head">${L.aboutMe}</div>
+            <div class="studio-text">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${projects?.length > 0 ? `
           <section class="studio-sec">
-            <div class="studio-head">FEATURED WORKS</div>
+            <div class="studio-head">${L.featuredWorks}</div>
             <div class="studio-projects-grid">
               ${projects.map(proj => `
                 <div class="studio-proj-card">
@@ -926,7 +1177,7 @@ export const templates = {
                     <h4>${escapeHtml(proj.name)}</h4>
                     ${proj.projectUrl ? `<a href="${safeUrl(proj.projectUrl)}" target="_blank"><i data-lucide="external-link"></i></a>` : ''}
                   </div>
-                  <p>${escapeHtml(proj.description || '')}</p>
+                  <div class="studio-desc">${formatRichText(proj.description || '')}</div>
                   ${proj.technologies ? `<div class="studio-tags">${proj.technologies.split(',').map(t => `<span>${escapeHtml(t.trim())}</span>`).join('')}</div>` : ''}
                 </div>
               `).join('')}
@@ -936,13 +1187,13 @@ export const templates = {
 
         ${experience?.length > 0 ? `
           <section class="studio-sec">
-            <div class="studio-head">EXPERIENCE</div>
+            <div class="studio-head">${L.experience}</div>
             <div class="studio-entries">
               ${experience.map(exp => `
                 <div class="studio-item">
                   <div class="studio-item-top">
                     <strong>${escapeHtml(exp.position)}</strong>
-                    <span class="studio-pill">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                    <span class="studio-pill">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                   </div>
                   <div class="studio-co">${escapeHtml(exp.company)}</div>
                   <div class="studio-desc">${renderDescription(exp.description)}</div>
@@ -952,9 +1203,27 @@ export const templates = {
           </section>
         ` : ''}
 
+        ${education?.length > 0 ? `
+          <section class="studio-sec">
+            <div class="studio-head">${L.education}</div>
+            <div class="studio-entries">
+              ${education.map(edu => `
+                <div class="studio-item">
+                  <div class="studio-item-top">
+                    <strong>${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</strong>
+                    <span class="studio-pill">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
+                  </div>
+                  <div class="studio-co">${escapeHtml(edu.institution)}</div>
+                  ${edu.description ? `<div class="studio-desc">${renderDescription(edu.description)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
         ${skills?.length > 0 ? `
           <section class="studio-sec">
-            <div class="studio-head">TOOLBOX &amp; SKILLS</div>
+            <div class="studio-head">${L.toolboxSkills}</div>
             <div class="studio-skills-cloud">
               ${skills.map(s => `<span class="studio-skill-tag">${escapeHtml(s.name)}</span>`).join('')}
             </div>
@@ -969,14 +1238,15 @@ export const templates = {
    * Software Engineer / Architect format with code style, GitHub badges, and tech stack lines
    */
   'creative-tech'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
+    const { personal = {}, summary, experience, education, skills, projects } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-creative-tech">
         <header class="tech-header">
           <div class="tech-header-left">
             <div class="tech-terminal-badge">&gt; dev.resume // 2026</div>
-            <h1 class="tech-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-            <p class="tech-title">${escapeHtml(personal.jobTitle || 'Full Stack Engineer')}</p>
+            <h1 class="tech-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+            <p class="tech-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</p>
             <div class="tech-contact-row">
               ${personal.email ? `<span><i data-lucide="mail"></i>${escapeHtml(personal.email)}</span>` : ''}
               ${personal.location ? `<span><i data-lucide="map-pin"></i>${escapeHtml(personal.location)}</span>` : ''}
@@ -988,23 +1258,23 @@ export const templates = {
 
         ${summary ? `
           <section class="tech-sec">
-            <h2 class="tech-heading"><span class="tech-icon">#</span> OVERVIEW</h2>
-            <p class="tech-summary">${escapeHtml(summary)}</p>
+            <h2 class="tech-heading"><span class="tech-icon">#</span> ${L.overview}</h2>
+            <div class="tech-summary">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${skills?.length > 0 ? `
           <section class="tech-sec">
-            <h2 class="tech-heading"><span class="tech-icon">#</span> TECH STACK &amp; CAPABILITIES</h2>
+            <h2 class="tech-heading"><span class="tech-icon">#</span> ${L.techStackCaps}</h2>
             <div class="tech-chips-wrap">
-              ${skills.map(s => `<span class="tech-chip"><code>${escapeHtml(s.name)}</code>${s.level ? `<small>${escapeHtml(s.level)}</small>` : ''}</span>`).join('')}
+              ${skills.map(s => `<span class="tech-chip"><code>${escapeHtml(s.name)}</code>${s.level ? `<small>${escapeHtml(tSkill(s.level, L))}</small>` : ''}</span>`).join('')}
             </div>
           </section>
         ` : ''}
 
         ${experience?.length > 0 ? `
           <section class="tech-sec">
-            <h2 class="tech-heading"><span class="tech-icon">#</span> WORK HISTORY</h2>
+            <h2 class="tech-heading"><span class="tech-icon">#</span> ${L.workHistory}</h2>
             ${experience.map(exp => `
               <div class="tech-card">
                 <div class="tech-card-top">
@@ -1012,7 +1282,7 @@ export const templates = {
                     <h3 class="tech-role">${escapeHtml(exp.position)}</h3>
                     <div class="tech-co">@${escapeHtml(exp.company)}</div>
                   </div>
-                  <span class="tech-badge-date">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Current' : formatDate(exp.endDate)}</span>
+                  <span class="tech-badge-date">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                 </div>
                 <div class="tech-body">${renderDescription(exp.description)}</div>
               </div>
@@ -1022,7 +1292,7 @@ export const templates = {
 
         ${projects?.length > 0 ? `
           <section class="tech-sec">
-            <h2 class="tech-heading"><span class="tech-icon">#</span> FEATURED REPOSITORIES &amp; PROJECTS</h2>
+            <h2 class="tech-heading"><span class="tech-icon">#</span> ${L.featuredRepos}</h2>
             <div class="tech-grid-proj">
               ${projects.map(proj => `
                 <div class="tech-proj-box">
@@ -1033,7 +1303,7 @@ export const templates = {
                       ${proj.githubUrl ? `<a href="${safeUrl(proj.githubUrl)}" target="_blank"><i data-lucide="github"></i></a>` : ''}
                     </div>
                   </div>
-                  <p>${escapeHtml(proj.description || '')}</p>
+                  <div class="tech-body">${formatRichText(proj.description || '')}</div>
                   ${proj.technologies ? `<div class="tech-stack-tag">stack: [${escapeHtml(proj.technologies)}]</div>` : ''}
                 </div>
               `).join('')}
@@ -1043,10 +1313,10 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="tech-sec">
-            <h2 class="tech-heading"><span class="tech-icon">#</span> EDUCATION</h2>
+            <h2 class="tech-heading"><span class="tech-icon">#</span> ${L.education}</h2>
             ${education.map(edu => `
               <div class="tech-edu-line">
-                <strong>${escapeHtml(edu.degree)} ${edu.field ? `in ${escapeHtml(edu.field)}` : ''}</strong> — ${escapeHtml(edu.institution)} (${escapeHtml(edu.startYear || '')} - ${escapeHtml(edu.endYear || '')})
+                <strong>${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</strong> — ${escapeHtml(edu.institution)} (${escapeHtml(edu.startYear || '')} - ${escapeHtml(edu.endYear || '')})
               </div>
             `).join('')}
           </section>
@@ -1060,12 +1330,13 @@ export const templates = {
    * Clean modern split layout with contrast header and fluid typography
    */
   'creative-contemporary'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications, languages } = data;
+    const { personal = {}, summary, experience, education, skills, projects, languages } = data;
+    const { L, photoUrl } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-creative-contemp tmpl-creative-contemporary">
         <aside class="contemp-sidebar">
-          ${personal.photo ? `<div class="contemp-avatar"><img src="${escapeHtml(personal.photo)}" alt="" /></div>` : ''}
-          <h2 class="contemp-side-head">CONTACT</h2>
+          ${photoUrl ? `<div class="contemp-avatar"><img src="${escapeHtml(photoUrl)}" alt="" /></div>` : ''}
+          <h2 class="contemp-side-head">${L.contact}</h2>
           <div class="contemp-contacts">
             ${personal.email ? `<div>${escapeHtml(personal.email)}</div>` : ''}
             ${personal.phone ? `<div>${escapeHtml(personal.phone)}</div>` : ''}
@@ -1074,41 +1345,41 @@ export const templates = {
           </div>
 
           ${skills?.length > 0 ? `
-            <h2 class="contemp-side-head">SKILLS</h2>
+            <h2 class="contemp-side-head">${L.coreSkills}</h2>
             <div class="contemp-skills">
-              ${skills.map(s => `<div class="contemp-skill-item"><span>${escapeHtml(s.name)}</span><small>${escapeHtml(s.level || '')}</small></div>`).join('')}
+              ${skills.map(s => `<div class="contemp-skill-item"><span>${escapeHtml(s.name)}</span><small>${escapeHtml(tSkill(s.level || '', L))}</small></div>`).join('')}
             </div>
           ` : ''}
 
           ${languages?.length > 0 ? `
-            <h2 class="contemp-side-head">LANGUAGES</h2>
+            <h2 class="contemp-side-head">${L.languages}</h2>
             <div class="contemp-contacts">
-              ${languages.map(l => `<div><strong>${escapeHtml(l.name)}</strong>: ${escapeHtml(l.level || 'Fluent')}</div>`).join('')}
+              ${languages.map(l => `<div><strong>${escapeHtml(l.name)}</strong>: ${escapeHtml(tLang(l.level || 'Fluent', L))}</div>`).join('')}
             </div>
           ` : ''}
         </aside>
 
         <main class="contemp-main">
           <header class="contemp-header">
-            <h1 class="contemp-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-            <div class="contemp-title">${escapeHtml(personal.jobTitle || 'Creative Professional')}</div>
+            <h1 class="contemp-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+            <div class="contemp-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           </header>
 
           ${summary ? `
             <section class="contemp-sec">
-              <h2 class="contemp-sec-title">PROFILE</h2>
-              <p class="contemp-p">${escapeHtml(summary)}</p>
+              <h2 class="contemp-sec-title">${L.profile}</h2>
+              <div class="contemp-p">${formatRichText(summary)}</div>
             </section>
           ` : ''}
 
           ${experience?.length > 0 ? `
             <section class="contemp-sec">
-              <h2 class="contemp-sec-title">EXPERIENCE</h2>
+              <h2 class="contemp-sec-title">${L.experience}</h2>
               ${experience.map(exp => `
                 <div class="contemp-entry">
                   <div class="contemp-top">
                     <strong>${escapeHtml(exp.position)}</strong>
-                    <span>${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                    <span>${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                   </div>
                   <div class="contemp-co">${escapeHtml(exp.company)}</div>
                   <div class="contemp-desc">${renderDescription(exp.description)}</div>
@@ -1119,14 +1390,31 @@ export const templates = {
 
           ${education?.length > 0 ? `
             <section class="contemp-sec">
-              <h2 class="contemp-sec-title">EDUCATION</h2>
+              <h2 class="contemp-sec-title">${L.education}</h2>
               ${education.map(edu => `
                 <div class="contemp-entry">
                   <div class="contemp-top">
-                    <strong>${escapeHtml(edu.degree)}</strong>
+                    <strong>${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</strong>
                     <span>${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                   </div>
                   <div class="contemp-co">${escapeHtml(edu.institution)}</div>
+                  ${edu.description ? `<div class="contemp-desc">${renderDescription(edu.description)}</div>` : ''}
+                </div>
+              `).join('')}
+            </section>
+          ` : ''}
+
+          ${projects?.length > 0 ? `
+            <section class="contemp-sec">
+              <h2 class="contemp-sec-title">${L.projects}</h2>
+              ${projects.map(proj => `
+                <div class="contemp-entry">
+                  <div class="contemp-top">
+                    <strong>${escapeHtml(proj.name)}</strong>
+                    ${proj.projectUrl ? `<span>${escapeHtml(proj.projectUrl)}</span>` : ''}
+                  </div>
+                  ${proj.technologies ? `<div class="contemp-co">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
+                  <div class="contemp-desc">${formatRichText(proj.description || '')}</div>
                 </div>
               `).join('')}
             </section>
@@ -1146,12 +1434,13 @@ export const templates = {
    * Complete academic curriculum vitae format: Publications, Research, Honors
    */
   'spec-academic'(data) {
-    const { personal, summary, education, experience, publications, awards, certifications, languages } = data;
+    const { personal = {}, summary, education, experience, publications, awards, languages } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-spec-academic">
         <header class="acad-header">
-          <h1 class="acad-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}, Ph.D.</h1>
-          <div class="acad-title">${escapeHtml(personal.jobTitle || 'Faculty Member & Senior Researcher')}</div>
+          <h1 class="acad-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <div class="acad-title">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           <div class="acad-contact">
             ${personal.location ? `<span>${escapeHtml(personal.location)}</span> • ` : ''}
             ${personal.email ? `<span>Email: ${escapeHtml(personal.email)}</span> • ` : ''}
@@ -1162,21 +1451,21 @@ export const templates = {
 
         ${summary ? `
           <section class="acad-sec">
-            <h2 class="acad-sec-title">RESEARCH STATEMENT & INTERESTS</h2>
-            <p class="acad-p">${escapeHtml(summary)}</p>
+            <h2 class="acad-sec-title">${L.researchStatement}</h2>
+            <div class="acad-p">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${education?.length > 0 ? `
           <section class="acad-sec">
-            <h2 class="acad-sec-title">EDUCATION</h2>
+            <h2 class="acad-sec-title">${L.education}</h2>
             ${education.map(edu => `
               <div class="acad-entry">
                 <div class="acad-entry-top">
-                  <strong>${escapeHtml(edu.degree)} ${edu.field ? `in ${escapeHtml(edu.field)}` : ''}</strong>
+                  <strong>${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</strong>
                   <span>${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                 </div>
-                <div class="acad-sub">${escapeHtml(edu.institution)} ${edu.gpa ? `(GPA: ${escapeHtml(edu.gpa)})` : ''}</div>
+                <div class="acad-sub">${escapeHtml(edu.institution)} ${edu.gpa ? `(${L.gpa}: ${escapeHtml(edu.gpa)})` : ''}</div>
                 ${edu.description ? `<div class="acad-desc">${renderDescription(edu.description)}</div>` : ''}
               </div>
             `).join('')}
@@ -1185,12 +1474,12 @@ export const templates = {
 
         ${experience?.length > 0 ? `
           <section class="acad-sec">
-            <h2 class="acad-sec-title">ACADEMIC & TEACHING APPOINTMENTS</h2>
+            <h2 class="acad-sec-title">${L.academicAppointments}</h2>
             ${experience.map(exp => `
               <div class="acad-entry">
                 <div class="acad-entry-top">
                   <strong>${escapeHtml(exp.position)}</strong>
-                  <span>${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                  <span>${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                 </div>
                 <div class="acad-sub">${escapeHtml(exp.company)}</div>
                 <div class="acad-desc">${renderDescription(exp.description)}</div>
@@ -1201,7 +1490,7 @@ export const templates = {
 
         ${publications?.length > 0 ? `
           <section class="acad-sec">
-            <h2 class="acad-sec-title">PEER-REVIEWED PUBLICATIONS</h2>
+            <h2 class="acad-sec-title">${L.publications}</h2>
             <ol class="acad-ordered-list">
               ${publications.map(pub => `
                 <li>
@@ -1215,7 +1504,7 @@ export const templates = {
 
         ${awards?.length > 0 ? `
           <section class="acad-sec">
-            <h2 class="acad-sec-title">HONORS, AWARDS & FELLOWSHIPS</h2>
+            <h2 class="acad-sec-title">${L.honorsFellowships}</h2>
             <ul class="acad-bullet-list">
               ${awards.map(a => `<li><strong>${escapeHtml(a.title)}</strong>, ${escapeHtml(a.issuer)} (${escapeHtml(a.year)})</li>`).join('')}
             </ul>
@@ -1224,10 +1513,12 @@ export const templates = {
 
         ${languages?.length > 0 ? `
           <section class="acad-sec">
-            <h2 class="acad-sec-title">LANGUAGES</h2>
-            <p class="acad-p">${languages.map(l => `${escapeHtml(l.name)} (${escapeHtml(l.level || 'Fluent')})`).join(', ')}</p>
+            <h2 class="acad-sec-title">${L.languages}</h2>
+            <p class="acad-p">${languages.map(l => `${escapeHtml(l.name)} (${escapeHtml(tLang(l.level || 'Fluent', L))})`).join(', ')}</p>
           </section>
         ` : ''}
+
+        ${renderSupplementarySections(data, L, 'acad-sec', 'acad-sec-title')}
       </div>
     `;
   },
@@ -1237,16 +1528,17 @@ export const templates = {
    * Structured technical format with engineering discipline, project specs, & patents
    */
   'spec-engineering'(data) {
-    const { personal, summary, experience, education, skills, projects, certifications } = data;
+    const { personal = {}, summary, experience, education, skills, projects } = data;
+    const { L, photoUrl } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-spec-eng tmpl-spec-engineering">
         <header class="eng-header">
           <div class="eng-header-top">
             <div>
-              <h1 class="eng-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-              <div class="eng-disc">${escapeHtml(personal.jobTitle || 'Lead Systems / DevOps Engineer')}</div>
+              <h1 class="eng-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+              <div class="eng-disc">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
             </div>
-            ${personal.photo ? `<div class="eng-avatar"><img src="${escapeHtml(personal.photo)}" alt="" /></div>` : ''}
+            ${photoUrl ? `<div class="eng-avatar"><img src="${escapeHtml(photoUrl)}" alt="" /></div>` : ''}
           </div>
           <div class="eng-specs-strip">
             <span><strong>EMAIL:</strong> ${escapeHtml(personal.email || '')}</span>
@@ -1258,19 +1550,19 @@ export const templates = {
 
         ${summary ? `
           <section class="eng-sec">
-            <div class="eng-sec-bar">TECHNICAL PROFILE &amp; CORE FOCUS</div>
-            <p class="eng-summary">${escapeHtml(summary)}</p>
+            <div class="eng-sec-bar">${L.technicalProfile}</div>
+            <div class="eng-summary">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${skills?.length > 0 ? `
           <section class="eng-sec">
-            <div class="eng-sec-bar">ENGINEERING SKILLS MATRIX</div>
+            <div class="eng-sec-bar">${L.skillsMatrix}</div>
             <div class="eng-matrix">
               ${skills.map(s => `
                 <div class="eng-matrix-cell">
                   <strong>${escapeHtml(s.name)}</strong>
-                  <span>${escapeHtml(s.level || 'Proficient')}</span>
+                  <span>${escapeHtml(tSkill(s.level || 'Advanced', L))}</span>
                 </div>
               `).join('')}
             </div>
@@ -1279,12 +1571,12 @@ export const templates = {
 
         ${experience?.length > 0 ? `
           <section class="eng-sec">
-            <div class="eng-sec-bar">ENGINEERING &amp; PRODUCTION EXPERIENCE</div>
+            <div class="eng-sec-bar">${L.engineeringExperience}</div>
             ${experience.map(exp => `
               <div class="eng-entry">
                 <div class="eng-entry-head">
                   <span class="eng-role">${escapeHtml(exp.position)}</span>
-                  <span class="eng-dates">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</span>
+                  <span class="eng-dates">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                 </div>
                 <div class="eng-co">${escapeHtml(exp.company)}</div>
                 <div class="eng-desc">${renderDescription(exp.description)}</div>
@@ -1295,15 +1587,15 @@ export const templates = {
 
         ${projects?.length > 0 ? `
           <section class="eng-sec">
-            <div class="eng-sec-bar">KEY ENGINEERING PROJECTS &amp; ARCHITECTURES</div>
+            <div class="eng-sec-bar">${L.engineeringProjects}</div>
             ${projects.map(proj => `
               <div class="eng-proj-card">
                 <div class="eng-proj-top">
                   <strong>${escapeHtml(proj.name)}</strong>
                   ${proj.projectUrl ? `<span>${escapeHtml(proj.projectUrl)}</span>` : ''}
                 </div>
-                <p>${escapeHtml(proj.description || '')}</p>
-                ${proj.technologies ? `<div class="eng-spec-line">Spec / Tools: ${escapeHtml(proj.technologies)}</div>` : ''}
+                <div class="eng-desc">${formatRichText(proj.description || '')}</div>
+                ${proj.technologies ? `<div class="eng-spec-line">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
               </div>
             `).join('')}
           </section>
@@ -1311,14 +1603,15 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="eng-sec">
-            <div class="eng-sec-bar">ACADEMIC DEGREES</div>
+            <div class="eng-sec-bar">${L.academicDegrees}</div>
             ${education.map(edu => `
               <div class="eng-entry">
                 <div class="eng-entry-head">
-                  <span class="eng-role">${escapeHtml(edu.degree)} ${edu.field ? `in ${escapeHtml(edu.field)}` : ''}</span>
+                  <span class="eng-role">${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''}</span>
                   <span class="eng-dates">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                 </div>
-                <div class="eng-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• GPA: ${escapeHtml(edu.gpa)}` : ''}</div>
+                <div class="eng-co">${escapeHtml(edu.institution)} ${edu.gpa ? `• ${L.gpa}: ${escapeHtml(edu.gpa)}` : ''}</div>
+                ${edu.description ? `<div class="eng-desc">${renderDescription(edu.description)}</div>` : ''}
               </div>
             `).join('')}
           </section>
@@ -1332,38 +1625,39 @@ export const templates = {
    * Global/Europass compliant standard with multilingual matrix and international mobility
    */
   'spec-international'(data) {
-    const { personal, summary, experience, education, languages, skills, certifications } = data;
+    const { personal = {}, summary, experience, education, languages, skills } = data;
+    const { L, photoUrl } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-spec-intl tmpl-spec-international">
         <header class="intl-header">
           <div class="intl-title-block">
             <div class="intl-flag-text">GLOBAL MOBILITY RESUME</div>
-            <h1 class="intl-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-            <div class="intl-role">${escapeHtml(personal.jobTitle || 'International Business Specialist')}</div>
+            <h1 class="intl-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+            <div class="intl-role">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           </div>
-          ${personal.photo ? `<div class="intl-avatar"><img src="${escapeHtml(personal.photo)}" alt="" /></div>` : ''}
+          ${photoUrl ? `<div class="intl-avatar"><img src="${escapeHtml(photoUrl)}" alt="" /></div>` : ''}
         </header>
 
         <div class="intl-meta-grid">
-          <div><strong>Address / Location:</strong> ${escapeHtml(personal.location || '')}</div>
+          <div><strong>Location:</strong> ${escapeHtml(personal.location || '')}</div>
           <div><strong>Email:</strong> ${escapeHtml(personal.email || '')}</div>
-          <div><strong>Telephone:</strong> ${escapeHtml(personal.phone || '')}</div>
+          <div><strong>Phone:</strong> ${escapeHtml(personal.phone || '')}</div>
           <div><strong>LinkedIn:</strong> ${escapeHtml(personal.linkedin || '')}</div>
         </div>
 
         ${summary ? `
           <section class="intl-sec">
-            <h2 class="intl-sec-title">PROFESSIONAL PROFILE</h2>
-            <p class="intl-p">${escapeHtml(summary)}</p>
+            <h2 class="intl-sec-title">${L.summary}</h2>
+            <div class="intl-p">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${experience?.length > 0 ? `
           <section class="intl-sec">
-            <h2 class="intl-sec-title">OCCUPATIONAL EXPERIENCE</h2>
+            <h2 class="intl-sec-title">${L.occupationalExperience}</h2>
             ${experience.map(exp => `
               <div class="intl-entry">
-                <div class="intl-time-col">${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Present' : formatDate(exp.endDate)}</div>
+                <div class="intl-time-col">${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</div>
                 <div class="intl-content-col">
                   <strong>${escapeHtml(exp.position)}</strong>
                   <div class="intl-co">${escapeHtml(exp.company)}</div>
@@ -1376,7 +1670,7 @@ export const templates = {
 
         ${education?.length > 0 ? `
           <section class="intl-sec">
-            <h2 class="intl-sec-title">EDUCATION &amp; TRAINING</h2>
+            <h2 class="intl-sec-title">${L.educationTraining}</h2>
             ${education.map(edu => `
               <div class="intl-entry">
                 <div class="intl-time-col">${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</div>
@@ -1392,12 +1686,12 @@ export const templates = {
 
         ${languages?.length > 0 ? `
           <section class="intl-sec">
-            <h2 class="intl-sec-title">LANGUAGE COMPETENCES</h2>
+            <h2 class="intl-sec-title">${L.languageCompetences}</h2>
             <div class="intl-lang-table">
               ${languages.map(l => `
                 <div class="intl-lang-row">
                   <span class="l-name"><strong>${escapeHtml(l.name)}</strong></span>
-                  <span class="l-level">${escapeHtml(l.level || 'Fluent')}</span>
+                  <span class="l-level">${escapeHtml(tLang(l.level || 'Fluent', L))}</span>
                 </div>
               `).join('')}
             </div>
@@ -1406,7 +1700,7 @@ export const templates = {
 
         ${skills?.length > 0 ? `
           <section class="intl-sec">
-            <h2 class="intl-sec-title">DIGITAL &amp; TECHNICAL SKILLS</h2>
+            <h2 class="intl-sec-title">${L.digitalSkills}</h2>
             <div class="intl-skills-cloud">
               ${skills.map(s => `<span class="intl-badge">${escapeHtml(s.name)}</span>`).join('')}
             </div>
@@ -1421,12 +1715,13 @@ export const templates = {
    * Fresh graduate / early-career format emphasizing education, projects, & volunteering
    */
   'spec-entry'(data) {
-    const { personal, summary, education, experience, projects, skills, organizations, volunteering } = data;
+    const { personal = {}, summary, education, experience, projects, skills, organizations } = data;
+    const { L } = getTemplateContext(data);
     return `
       <div class="cv-template tmpl-spec-entry">
         <header class="entry-header-card">
-          <h1 class="entry-name">${escapeHtml(personal.fullName || 'Nama Lengkap')}</h1>
-          <div class="entry-target">${escapeHtml(personal.jobTitle || 'Entry-Level Associate')}</div>
+          <h1 class="entry-name">${escapeHtml(personal.fullName || L.fullNamePlaceholder)}</h1>
+          <div class="entry-target">${escapeHtml(personal.jobTitle || L.jobTitlePlaceholder)}</div>
           <div class="entry-contacts">
             <span>${escapeHtml(personal.email || '')}</span> •
             <span>${escapeHtml(personal.phone || '')}</span> •
@@ -1436,21 +1731,21 @@ export const templates = {
 
         ${summary ? `
           <section class="entry-sec">
-            <h2 class="entry-sec-title">RINGKASAN &amp; TUJUAN KARIER</h2>
-            <p class="entry-p">${escapeHtml(summary)}</p>
+            <h2 class="entry-sec-title">${L.careerObjective}</h2>
+            <div class="entry-p">${formatRichText(summary)}</div>
           </section>
         ` : ''}
 
         ${education?.length > 0 ? `
           <section class="entry-sec">
-            <h2 class="entry-sec-title">PENDIDIKAN UTAMA</h2>
+            <h2 class="entry-sec-title">${L.education}</h2>
             ${education.map(edu => `
               <div class="entry-card-item">
                 <div class="entry-card-head">
                   <strong>${escapeHtml(edu.institution)}</strong>
                   <span>${escapeHtml(edu.startYear || '')} – ${escapeHtml(edu.endYear || '')}</span>
                 </div>
-                <div class="entry-card-sub">${escapeHtml(edu.degree)} ${edu.field ? `— ${escapeHtml(edu.field)}` : ''} ${edu.gpa ? `(IPK: <strong>${escapeHtml(edu.gpa)}</strong>)` : ''}</div>
+                <div class="entry-card-sub">${escapeHtml(edu.degree)} ${edu.field ? `${L.inField} ${escapeHtml(edu.field)}` : ''} ${edu.gpa ? `(${L.gpa}: <strong>${escapeHtml(edu.gpa)}</strong>)` : ''}</div>
                 ${edu.description ? `<div class="entry-card-desc">${renderDescription(edu.description)}</div>` : ''}
               </div>
             `).join('')}
@@ -1459,12 +1754,12 @@ export const templates = {
 
         ${experience?.length > 0 ? `
           <section class="entry-sec">
-            <h2 class="entry-sec-title">PENGALAMAN MAGANG &amp; KERJA</h2>
+            <h2 class="entry-sec-title">${L.internshipExperience}</h2>
             ${experience.map(exp => `
               <div class="entry-card-item">
                 <div class="entry-card-head">
                   <strong>${escapeHtml(exp.position)}</strong>, ${escapeHtml(exp.company)}
-                  <span>${formatDate(exp.startDate)} – ${exp.isCurrent ? 'Sekarang' : formatDate(exp.endDate)}</span>
+                  <span>${formatDate(exp.startDate, L)} – ${exp.isCurrent ? L.present : formatDate(exp.endDate, L)}</span>
                 </div>
                 <div class="entry-card-desc">${renderDescription(exp.description)}</div>
               </div>
@@ -1474,15 +1769,15 @@ export const templates = {
 
         ${projects?.length > 0 ? `
           <section class="entry-sec">
-            <h2 class="entry-sec-title">PROYEK &amp; TUGAS AKHIR</h2>
+            <h2 class="entry-sec-title">${L.academicProjects}</h2>
             ${projects.map(proj => `
               <div class="entry-card-item">
                 <div class="entry-card-head">
                   <strong>${escapeHtml(proj.name)}</strong>
                   ${proj.projectUrl ? `<span>${escapeHtml(proj.projectUrl)}</span>` : ''}
                 </div>
-                <p class="entry-p">${escapeHtml(proj.description || '')}</p>
-                ${proj.technologies ? `<div class="entry-meta">Perkakas: ${escapeHtml(proj.technologies)}</div>` : ''}
+                <div class="entry-card-desc">${formatRichText(proj.description || '')}</div>
+                ${proj.technologies ? `<div class="entry-meta">${L.techStack}: ${escapeHtml(proj.technologies)}</div>` : ''}
               </div>
             `).join('')}
           </section>
@@ -1490,7 +1785,7 @@ export const templates = {
 
         ${skills?.length > 0 ? `
           <section class="entry-sec">
-            <h2 class="entry-sec-title">KEAHLIAN UTAMA</h2>
+            <h2 class="entry-sec-title">${L.coreSkills}</h2>
             <div class="entry-skills-wrap">
               ${skills.map(s => `<span class="entry-skill-pill">${escapeHtml(s.name)}</span>`).join('')}
             </div>
@@ -1499,18 +1794,20 @@ export const templates = {
 
         ${organizations?.length > 0 ? `
           <section class="entry-sec">
-            <h2 class="entry-sec-title">PENGALAMAN ORGANISASI</h2>
+            <h2 class="entry-sec-title">${L.organizations}</h2>
             ${organizations.map(org => `
               <div class="entry-card-item">
                 <div class="entry-card-head">
                   <strong>${escapeHtml(org.role)}</strong>, ${escapeHtml(org.name)}
-                  <span>${escapeHtml(org.startYear || '')} – ${escapeHtml(org.endYear || '')}</span>
+                  <span>${escapeHtml(org.startYear || '')}${org.endYear ? ` – ${escapeHtml(org.endYear)}` : ''}</span>
                 </div>
-                <p class="entry-p">${escapeHtml(org.description || '')}</p>
+                ${org.description ? `<div class="entry-card-desc">${formatRichText(org.description)}</div>` : ''}
               </div>
             `).join('')}
           </section>
         ` : ''}
+
+        ${renderSupplementarySections(data, L, 'entry-sec', 'entry-sec-title')}
       </div>
     `;
   }

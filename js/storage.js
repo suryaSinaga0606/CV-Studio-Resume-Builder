@@ -50,7 +50,15 @@ export const storage = {
       publications: Array.isArray(parsed?.publications) ? parsed.publications : [],
       references: Array.isArray(parsed?.references) ? parsed.references : [],
       customSections: Array.isArray(parsed?.customSections) ? parsed.customSections : [],
-      settings: { ...EMPTY_CV_DATA.settings, ...(parsed?.settings || {}) }
+      settings: {
+        ...EMPTY_CV_DATA.settings,
+        ...(parsed?.settings || {}),
+        language: parsed?.settings?.language === 'en' ? 'en' : 'id',
+        showPhoto: typeof parsed?.settings?.showPhoto === 'boolean' ? parsed.settings.showPhoto : true,
+        density: ['compact', 'normal', 'relaxed'].includes(parsed?.settings?.density)
+          ? parsed.settings.density
+          : (['compact', 'normal', 'relaxed'].includes(parsed?.settings?.spacing) ? parsed.settings.spacing : 'normal')
+      }
     };
 
     const validTemplateIds = [

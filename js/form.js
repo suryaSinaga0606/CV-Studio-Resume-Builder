@@ -3,7 +3,114 @@
  * Supports 12 Dynamic Sections, Reordering, Validation, and Profile Completion
  */
 import { store } from './state.js';
-import { COLOR_PALETTES, FONT_OPTIONS, TEMPLATES } from './config.js';
+import { COLOR_PALETTES, FONT_OPTIONS, DENSITY_OPTIONS, TEMPLATES } from './config.js';
+
+function notifyToast(message, type = 'info') {
+  if (window.cvApp && typeof window.cvApp.showToast === 'function') {
+    window.cvApp.showToast(message, type);
+  } else {
+    alert(message);
+  }
+}
+
+function renderRichTextToolbar() {
+  return `
+    <div class="richtext-toolbar">
+      <button type="button" class="rt-btn" data-rt-action="bullet" title="Sisipkan Bullet Point (•)">
+        <i data-lucide="list"></i> <span>+ Bullet (•)</span>
+      </button>
+      <button type="button" class="rt-btn" data-rt-action="bold" title="Tebalkan teks terpilih (**Bold**)">
+        <i data-lucide="bold"></i> <span>**Bold**</span>
+      </button>
+      <span class="rt-hint">Format: <code>•</code> list &amp; <code>**tebal**</code></span>
+    </div>
+  `;
+}
+
+function applyRichTextAction(textarea, action) {
+  if (!textarea) return;
+  const start = textarea.selectionStart ?? textarea.value.length;
+  const end = textarea.selectionEnd ?? textarea.value.length;
+  const val = textarea.value;
+
+  if (action === 'bullet') {
+    const selected = val.substring(start, end);
+    if (selected.includes('\n')) {
+      const bulleted = selected
+        .split('\n')
+        .map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return line;
+          return /^[•\-\*]\s/.test(trimmed) ? line : `• ${trimmed}`;
+        })
+        .join('\n');
+      textarea.value = val.substring(0, start) + bulleted + val.substring(end);
+      textarea.selectionStart = start;
+      textarea.selectionEnd = start + bulleted.length;
+    } else {
+      const needNewline = start > 0 && val[start - 1] !== '\n';
+      const prefix = needNewline ? '\n• ' : '• ';
+      textarea.value = val.substring(0, start) + prefix + val.substring(end);
+      const cursor = start + prefix.length;
+      textarea.selectionStart = cursor;
+      textarea.selectionEnd = cursor;
+    }
+  } else if (action === 'bold') {
+    const selected = val.substring(start, end) || 'teks tebal';
+    const replacement = `**${selected}**`;
+    textarea.value = val.substring(0, start) + replacement + val.substring(end);
+    textarea.selectionStart = start + 2;
+    textarea.selectionEnd = start + 2 + selected.length;
+  }
+
+  textarea.focus();
+  textarea.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+/**
+ * Compress and resize uploaded image using HTML5 Canvas (max 300x300px, JPEG 0.82)
+ */
+function compressProfilePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Format gambar rusak atau tidak didukung.'));
+      img.onload = () => {
+        const maxDim = 300;
+        let width = img.width || maxDim;
+        let height = img.height || maxDim;
+
+        if (width > height) {
+          if (width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          }
+        } else {
+          if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        // Fill white background for transparent PNGs
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        resolve(compressedDataUrl);
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 export const formController = {
   init() {
@@ -88,32 +195,38 @@ export const formController = {
       }
     });
 
-    // Photo file upload
+    // Photo file upload with automatic HTML5 Canvas compression (300x300px, JPEG 0.82)
     const photoInput = document.getElementById('field-photo');
     const photoRemoveBtn = document.getElementById('btn-remove-photo');
 
     if (photoInput) {
-      photoInput.addEventListener('change', (e) => {
+      photoInput.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
 
-        if (!file.type.startsWith('image/')) {
-          alert('Format file tidak didukung. Harap pilih file gambar (JPEG, PNG, WebP).');
+        if (!file.type || !file.type.startsWith('image/')) {
+          notifyToast('Format file tidak valid. Harap unggah gambar (JPEG, PNG, atau WebP).', 'error');
+          photoInput.value = '';
           return;
         }
 
-        if (file.size > 2 * 1024 * 1024) {
-          alert('Ukuran foto maksimal 2MB.');
+        if (file.size > 5 * 1024 * 1024) {
+          notifyToast('Ukuran file gambar mentah melebihi 5MB. Pilih foto yang lebih kecil.', 'error');
+          photoInput.value = '';
           return;
         }
 
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const base64 = event.target.result;
-          store.updatePersonal('photo', base64);
-          this.updatePhotoPreview(base64);
-        };
-        reader.readAsDataURL(file);
+        try {
+          const compressedBase64 = await compressProfilePhoto(file);
+          store.updatePersonal('photo', compressedBase64);
+          this.updatePhotoPreview(compressedBase64);
+          const approxKb = Math.max(1, Math.round((compressedBase64.length * 0.75) / 1024));
+          notifyToast(`Foto profil berhasil dikompresi & dipasang (~${approxKb} KB)`, 'success');
+        } catch (err) {
+          notifyToast(err.message || 'Gagal memproses foto profil.', 'error');
+        } finally {
+          photoInput.value = '';
+        }
       });
     }
 
@@ -122,6 +235,7 @@ export const formController = {
         store.updatePersonal('photo', '');
         if (photoInput) photoInput.value = '';
         this.updatePhotoPreview('');
+        notifyToast('Foto profil dihapus.', 'info');
       });
     }
   },
@@ -154,6 +268,12 @@ export const formController = {
       summaryInput.addEventListener('input', (e) => {
         store.updateSummary(e.target.value);
       });
+      const summaryGroup = summaryInput.closest('.form-group');
+      if (summaryGroup) {
+        summaryGroup.querySelectorAll('.rt-btn').forEach(btn => {
+          btn.onclick = () => applyRichTextAction(summaryInput, btn.dataset.rtAction);
+        });
+      }
     }
   },
 
@@ -303,6 +423,7 @@ export const formController = {
         </div>
         <div class="form-group">
           <label>Deskripsi &amp; Pencapaian (Gunakan bullet point per baris)</label>
+          ${renderRichTextToolbar()}
           <textarea class="textarea-ctrl" rows="3" data-field="description" placeholder="• Mengurangi waktu build pipelines sebesar 40%&#10;• Memimpin tim engineering 8 orang">${escapeVal(exp.description)}</textarea>
         </div>
       </div>
@@ -360,6 +481,7 @@ export const formController = {
         </div>
         <div class="form-group">
           <label>Catatan Prestasi Akademik (Opsional)</label>
+          ${renderRichTextToolbar()}
           <textarea class="textarea-ctrl" rows="2" data-field="description" placeholder="Cum Laude, skripsi, beasiswa, atau kegiatan kampus">${escapeVal(edu.description)}</textarea>
         </div>
       </div>
@@ -422,6 +544,7 @@ export const formController = {
         </div>
         <div class="form-group">
           <label>Deskripsi Proyek</label>
+          ${renderRichTextToolbar()}
           <textarea class="textarea-ctrl" rows="2" data-field="description" placeholder="Jelaskan kontribusi & hasil konkret proyek">${escapeVal(proj.description)}</textarea>
         </div>
         <div class="form-group">
@@ -582,15 +705,14 @@ export const formController = {
             <input type="text" class="input-ctrl" data-field="role" value="${escapeVal(org.role)}" placeholder="Cth: Ketua Divisi Riset" />
           </div>
         </div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Periode (Tahun)</label>
-            <input type="text" class="input-ctrl" data-field="startYear" value="${escapeVal(org.startYear)}" placeholder="2021 - 2022" />
-          </div>
-          <div class="form-group">
-            <label>Kontribusi &amp; Tanggung Jawab</label>
-            <input type="text" class="input-ctrl" data-field="description" value="${escapeVal(org.description)}" placeholder="Memimpin 15 anggota..." />
-          </div>
+        <div class="form-group">
+          <label>Periode (Tahun)</label>
+          <input type="text" class="input-ctrl" data-field="startYear" value="${escapeVal(org.startYear)}" placeholder="2021 - 2022" />
+        </div>
+        <div class="form-group">
+          <label>Kontribusi &amp; Tanggung Jawab</label>
+          ${renderRichTextToolbar()}
+          <textarea class="textarea-ctrl" rows="2" data-field="description" placeholder="• Memimpin 15 anggota divisi riset...">${escapeVal(org.description)}</textarea>
         </div>
       </div>
     `).join('');
@@ -626,7 +748,8 @@ export const formController = {
         </div>
         <div class="form-group">
           <label>Deskripsi Kontribusi</label>
-          <input type="text" class="input-ctrl" data-field="description" value="${escapeVal(vol.description)}" />
+          ${renderRichTextToolbar()}
+          <textarea class="textarea-ctrl" rows="2" data-field="description" placeholder="• Memberikan pelatihan dasar pemrograman...">${escapeVal(vol.description)}</textarea>
         </div>
       </div>
     `).join('');
@@ -738,6 +861,7 @@ export const formController = {
         </div>
         <div class="form-group">
           <label>Isi Konten</label>
+          ${renderRichTextToolbar()}
           <textarea class="textarea-ctrl" rows="3" data-field="content" placeholder="Tuliskan informasi bebas...">${escapeVal(sec.content)}</textarea>
         </div>
       </div>
@@ -747,6 +871,15 @@ export const formController = {
   },
 
   bindCardEvents(container, listKey) {
+    // Rich Text Helper Buttons (+ Bullet & **Bold**)
+    container.querySelectorAll('.rt-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        const group = e.currentTarget.closest('.form-group');
+        const textarea = group ? group.querySelector('textarea') : null;
+        applyRichTextAction(textarea, e.currentTarget.dataset.rtAction);
+      };
+    });
+
     // Inputs & textareas
     container.querySelectorAll('.input-ctrl, .textarea-ctrl').forEach(input => {
       input.addEventListener('input', (e) => {
@@ -850,6 +983,40 @@ export const formController = {
 
       fontSelect.onchange = (e) => {
         store.updateSetting('fontFamily', e.target.value);
+      };
+    }
+
+    // 3. Density Control (Compact / Normal / Relaxed)
+    const densitySelect = document.getElementById('density-select');
+    if (densitySelect) {
+      const currentDensity = settings.density || 'normal';
+      densitySelect.innerHTML = DENSITY_OPTIONS.map(d => `
+        <option value="${d.id}" ${currentDensity === d.id ? 'selected' : ''}>${d.name}</option>
+      `).join('');
+
+      densitySelect.onchange = (e) => {
+        store.updateSetting('density', e.target.value);
+      };
+    }
+
+    // 4. Language Switcher (EN / ID)
+    const langGroup = document.getElementById('cv-language-toggle');
+    if (langGroup) {
+      const currentLang = settings.language === 'en' ? 'en' : 'id';
+      langGroup.querySelectorAll('.lang-switch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+        btn.onclick = () => {
+          store.updateSetting('language', btn.dataset.lang);
+        };
+      });
+    }
+
+    // 5. Show Photo Toggle
+    const showPhotoCheckbox = document.getElementById('toggle-show-photo');
+    if (showPhotoCheckbox) {
+      showPhotoCheckbox.checked = settings.showPhoto !== false;
+      showPhotoCheckbox.onchange = (e) => {
+        store.updateSetting('showPhoto', e.target.checked);
       };
     }
   }

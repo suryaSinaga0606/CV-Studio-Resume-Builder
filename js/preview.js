@@ -3,7 +3,7 @@
  */
 import { store } from './state.js';
 import { templates } from './templates.js';
-import { FONT_OPTIONS } from './config.js';
+import { FONT_OPTIONS, DENSITY_OPTIONS } from './config.js';
 
 class PreviewManager {
   constructor() {
@@ -70,21 +70,14 @@ class PreviewManager {
     this.sheetElement.style.setProperty('--font-heading', fontVal);
     this.sheetElement.style.setProperty('--font-serif', fontVal);
 
-    // 3. Font Size multiplier
-    const fontSizeMap = {
-      small: '13px',
-      medium: '14.5px',
-      large: '16px'
-    };
-    this.sheetElement.style.fontSize = fontSizeMap[settings.fontSize] || '14.5px';
+    // 3. Density Control (--cv-font-scale & --cv-spacing-scale)
+    const densityId = settings.density || settings.spacing || 'normal';
+    const densityObj = DENSITY_OPTIONS.find(d => d.id === densityId) || DENSITY_OPTIONS[1];
 
-    // 4. Spacing
-    const spacingMap = {
-      compact: '0.85',
-      normal: '1',
-      relaxed: '1.2'
-    };
-    this.sheetElement.style.setProperty('--cv-spacing-scale', spacingMap[settings.spacing] || '1');
+    this.sheetElement.style.fontSize = densityObj.fontSize;
+    this.sheetElement.style.setProperty('--cv-font-scale', densityObj.fontScale);
+    this.sheetElement.style.setProperty('--cv-spacing-scale', densityObj.spacingScale);
+    this.sheetElement.setAttribute('data-density', densityObj.id);
   }
 
   render() {
@@ -106,6 +99,8 @@ class PreviewManager {
       const font = state.settings?.fontFamily || 'Inter';
       const fontObj = FONT_OPTIONS.find(f => f.id === font);
       const fontVal = fontObj ? fontObj.fontFamily : `'${font}', -apple-system, sans-serif`;
+      const densityId = state.settings?.density || state.settings?.spacing || 'normal';
+      const densityObj = DENSITY_OPTIONS.find(d => d.id === densityId) || DENSITY_OPTIONS[1];
 
       innerTmpl.style.setProperty('--cv-accent', accent);
       innerTmpl.style.setProperty('--cv-accent-soft', `${accent}18`);
@@ -114,7 +109,10 @@ class PreviewManager {
       innerTmpl.style.setProperty('--font-sans', fontVal);
       innerTmpl.style.setProperty('--font-heading', fontVal);
       innerTmpl.style.setProperty('--font-serif', fontVal);
+      innerTmpl.style.setProperty('--cv-font-scale', densityObj.fontScale);
+      innerTmpl.style.setProperty('--cv-spacing-scale', densityObj.spacingScale);
       innerTmpl.style.fontFamily = fontVal;
+      innerTmpl.setAttribute('data-density', densityObj.id);
     }
 
     // Refresh Lucide icons inside preview

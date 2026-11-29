@@ -948,6 +948,132 @@
   color: #38bdf8;
 }
 
+/* Rich Text Helper Mini-Toolbar */
+.richtext-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.rt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rt-btn:hover {
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary-light);
+}
+
+.rt-btn i {
+  width: 12px;
+  height: 12px;
+}
+
+.rt-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.rt-hint code {
+  background: var(--bg-tertiary);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+}
+
+/* Toolbar Language Switcher & Photo Toggle */
+.lang-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  overflow: hidden;
+  height: 30px;
+}
+
+.lang-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 0 8px;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-switch-btn.active {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.photo-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.photo-toggle-pill input[type="checkbox"] {
+  accent-color: var(--brand-primary);
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Vector PDF ATS Recommendation Badge */
+.btn-vector-pdf {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ats-rec-badge {
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid #86efac;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .ats-rec-badge {
+  background-color: rgba(22, 101, 52, 0.35);
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.4);
+}
+
 /* Responsive adjustments */
 @media (max-width: 992px) {
   .builder-left-panel {
